@@ -1,0 +1,284 @@
+is_global = true
+build_property.TargetFramework = net10.0
+build_property.TargetFramework = net10.0
+build_property.TargetPlatformMinVersion = 
+build_property.TargetPlatformMinVersion = 
+build_property.UsingMicrosoftNETSdkWeb = true
+build_property.UsingMicrosoftNETSdkWeb = true
+build_property.ProjectTypeGuids = 
+build_property.ProjectTypeGuids = 
+build_property.InvariantGlobalization = 
+build_property.InvariantGlobalization = 
+build_property.PlatformNeutralAssembly = 
+build_property.PlatformNeutralAssembly = 
+build_property.EnforceExtendedAnalyzerRules = 
+build_property.EnforceExtendedAnalyzerRules = 
+build_property._SupportedPlatformList = Linux,macOS,Windows
+build_property._SupportedPlatformList = Linux,macOS,Windows
+build_property.TargetFrameworkIdentifier = .NETCoreApp
+build_property.TargetFrameworkVersion = v10.0
+build_property.EntryPointFilePath = 
+build_property.RootNamespace = Althaf.Web
+build_property.RootNamespace = Althaf.Web
+build_property.ProjectDir = /Users/althaf/Desktop/MyPortfolio/src/Althaf/
+build_property.EnableComHosting = 
+build_property.EnableGeneratedComInterfaceComImportInterop = 
+build_property.RazorLangVersion = 10.0
+build_property.SupportLocalizedComponentNames = 
+build_property.GenerateRazorMetadataSourceChecksumAttributes = 
+build_property.MSBuildProjectDirectory = /Users/althaf/Desktop/MyPortfolio/src/Althaf
+build_property._RazorSourceGeneratorDebug = 
+build_property.EffectiveAnalysisLevelStyle = 10.0
+build_property.EnableCodeStyleSeverity = 
+
+[/Users/althaf/Desktop/MyPortfolio/src/Althaf/Pages/About.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXMvQWJvdXQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/althaf/Desktop/MyPortfolio/src/Althaf/Pages/Admin/Cms/Offerings/OfferingCategoryDetail.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXMvQWRtaW4vQ21zL09mZmVyaW5ncy9PZmZlcmluZ0NhdGVnb3J5RGV0YWlsLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/althaf/Desktop/MyPortfolio/src/Althaf/Pages/Admin/Cms/Offerings/Offerings.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXMvQWRtaW4vQ21zL09mZmVyaW5ncy9PZmZlcmluZ3MuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/althaf/Desktop/MyPortfolio/src/Althaf/Pages/Admin/Cms/Offerings/OfferingServiceDetail.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXMvQWRtaW4vQ21zL09mZmVyaW5ncy9PZmZlcmluZ1NlcnZpY2VEZXRhaWwuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/althaf/Desktop/MyPortfolio/src/Althaf/Pages/Admin/Cms/Offerings/Partials/_CreatePackageForm.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXMvQWRtaW4vQ21zL09mZmVyaW5ncy9QYXJ0aWFscy9fQ3JlYXRlUGFja2FnZUZvcm0uY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/althaf/Desktop/MyPortfolio/src/Althaf/Pages/Admin/Cms/Offerings/Partials/_CreateServiceForm.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXMvQWRtaW4vQ21zL09mZmVyaW5ncy9QYXJ0aWFscy9fQ3JlYXRlU2VydmljZUZvcm0uY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/althaf/Desktop/MyPortfolio/src/Althaf/Pages/Admin/Cms/Offerings/Partials/_EditPackageForm.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXMvQWRtaW4vQ21zL09mZmVyaW5ncy9QYXJ0aWFscy9fRWRpdFBhY2thZ2VGb3JtLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/althaf/Desktop/MyPortfolio/src/Althaf/Pages/Admin/Cms/Offerings/Partials/_EditServiceForm.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXMvQWRtaW4vQ21zL09mZmVyaW5ncy9QYXJ0aWFscy9fRWRpdFNlcnZpY2VGb3JtLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/althaf/Desktop/MyPortfolio/src/Althaf/Pages/Admin/Cms/Portfolios/Partials/_CreateCategoryForm.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXMvQWRtaW4vQ21zL1BvcnRmb2xpb3MvUGFydGlhbHMvX0NyZWF0ZUNhdGVnb3J5Rm9ybS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/althaf/Desktop/MyPortfolio/src/Althaf/Pages/Admin/Cms/Portfolios/Partials/_CreateItemForm.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXMvQWRtaW4vQ21zL1BvcnRmb2xpb3MvUGFydGlhbHMvX0NyZWF0ZUl0ZW1Gb3JtLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/althaf/Desktop/MyPortfolio/src/Althaf/Pages/Admin/Cms/Portfolios/Partials/_EditCategoryForm.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXMvQWRtaW4vQ21zL1BvcnRmb2xpb3MvUGFydGlhbHMvX0VkaXRDYXRlZ29yeUZvcm0uY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/althaf/Desktop/MyPortfolio/src/Althaf/Pages/Admin/Cms/Portfolios/Partials/_EditItemForm.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXMvQWRtaW4vQ21zL1BvcnRmb2xpb3MvUGFydGlhbHMvX0VkaXRJdGVtRm9ybS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/althaf/Desktop/MyPortfolio/src/Althaf/Pages/Admin/Cms/Portfolios/PortfolioCategoryDetail.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXMvQWRtaW4vQ21zL1BvcnRmb2xpb3MvUG9ydGZvbGlvQ2F0ZWdvcnlEZXRhaWwuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/althaf/Desktop/MyPortfolio/src/Althaf/Pages/Admin/Cms/Portfolios/PortfolioProjectDetail.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXMvQWRtaW4vQ21zL1BvcnRmb2xpb3MvUG9ydGZvbGlvUHJvamVjdERldGFpbC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/althaf/Desktop/MyPortfolio/src/Althaf/Pages/Admin/Cms/Portfolios/Portfolios.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXMvQWRtaW4vQ21zL1BvcnRmb2xpb3MvUG9ydGZvbGlvcy5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/althaf/Desktop/MyPortfolio/src/Althaf/Pages/Admin/FileTools/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXMvQWRtaW4vRmlsZVRvb2xzL0luZGV4LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/althaf/Desktop/MyPortfolio/src/Althaf/Pages/Admin/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXMvQWRtaW4vSW5kZXguY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/althaf/Desktop/MyPortfolio/src/Althaf/Pages/Admin/Settings/About/About.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXMvQWRtaW4vU2V0dGluZ3MvQWJvdXQvQWJvdXQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/althaf/Desktop/MyPortfolio/src/Althaf/Pages/Admin/Settings/AuditLog/AuditLog.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXMvQWRtaW4vU2V0dGluZ3MvQXVkaXRMb2cvQXVkaXRMb2cuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/althaf/Desktop/MyPortfolio/src/Althaf/Pages/Admin/Settings/Auth/ActiveSessions.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXMvQWRtaW4vU2V0dGluZ3MvQXV0aC9BY3RpdmVTZXNzaW9ucy5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/althaf/Desktop/MyPortfolio/src/Althaf/Pages/Admin/Settings/Auth/ChangePassword.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXMvQWRtaW4vU2V0dGluZ3MvQXV0aC9DaGFuZ2VQYXNzd29yZC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/althaf/Desktop/MyPortfolio/src/Althaf/Pages/Admin/Settings/Auth/Disable2fa.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXMvQWRtaW4vU2V0dGluZ3MvQXV0aC9EaXNhYmxlMmZhLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/althaf/Desktop/MyPortfolio/src/Althaf/Pages/Admin/Settings/Auth/EnableAuthenticator.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXMvQWRtaW4vU2V0dGluZ3MvQXV0aC9FbmFibGVBdXRoZW50aWNhdG9yLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/althaf/Desktop/MyPortfolio/src/Althaf/Pages/Admin/Settings/Auth/GenerateRecoveryCodes.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXMvQWRtaW4vU2V0dGluZ3MvQXV0aC9HZW5lcmF0ZVJlY292ZXJ5Q29kZXMuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/althaf/Desktop/MyPortfolio/src/Althaf/Pages/Admin/Settings/Auth/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXMvQWRtaW4vU2V0dGluZ3MvQXV0aC9JbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/althaf/Desktop/MyPortfolio/src/Althaf/Pages/Admin/Settings/Auth/ResetAuthenticator.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXMvQWRtaW4vU2V0dGluZ3MvQXV0aC9SZXNldEF1dGhlbnRpY2F0b3IuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/althaf/Desktop/MyPortfolio/src/Althaf/Pages/Admin/Settings/Auth/ShowRecoveryCodes.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXMvQWRtaW4vU2V0dGluZ3MvQXV0aC9TaG93UmVjb3ZlcnlDb2Rlcy5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/althaf/Desktop/MyPortfolio/src/Althaf/Pages/Admin/Settings/Auth/TwoFactorAuthentication.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXMvQWRtaW4vU2V0dGluZ3MvQXV0aC9Ud29GYWN0b3JBdXRoZW50aWNhdGlvbi5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/althaf/Desktop/MyPortfolio/src/Althaf/Pages/Admin/Settings/Guide/Guide.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXMvQWRtaW4vU2V0dGluZ3MvR3VpZGUvR3VpZGUuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/althaf/Desktop/MyPortfolio/src/Althaf/Pages/Admin/Settings/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXMvQWRtaW4vU2V0dGluZ3MvSW5kZXguY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/althaf/Desktop/MyPortfolio/src/Althaf/Pages/Admin/Settings/Language/Language.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXMvQWRtaW4vU2V0dGluZ3MvTGFuZ3VhZ2UvTGFuZ3VhZ2UuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/althaf/Desktop/MyPortfolio/src/Althaf/Pages/Admin/Settings/Notification/Notification.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXMvQWRtaW4vU2V0dGluZ3MvTm90aWZpY2F0aW9uL05vdGlmaWNhdGlvbi5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/althaf/Desktop/MyPortfolio/src/Althaf/Pages/Admin/Settings/Profile/Profile.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXMvQWRtaW4vU2V0dGluZ3MvUHJvZmlsZS9Qcm9maWxlLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/althaf/Desktop/MyPortfolio/src/Althaf/Pages/Admin/Settings/SystemInfra/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXMvQWRtaW4vU2V0dGluZ3MvU3lzdGVtSW5mcmEvSW5kZXguY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/althaf/Desktop/MyPortfolio/src/Althaf/Pages/Admin/Settings/SystemInfra/Infrastructure.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXMvQWRtaW4vU2V0dGluZ3MvU3lzdGVtSW5mcmEvSW5mcmFzdHJ1Y3R1cmUuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/althaf/Desktop/MyPortfolio/src/Althaf/Pages/Admin/Settings/SystemInfra/Storage.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXMvQWRtaW4vU2V0dGluZ3MvU3lzdGVtSW5mcmEvU3RvcmFnZS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/althaf/Desktop/MyPortfolio/src/Althaf/Pages/Admin/Settings/SystemInfra/Traffic.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXMvQWRtaW4vU2V0dGluZ3MvU3lzdGVtSW5mcmEvVHJhZmZpYy5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/althaf/Desktop/MyPortfolio/src/Althaf/Pages/Admin/_Layout.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXMvQWRtaW4vX0xheW91dC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/althaf/Desktop/MyPortfolio/src/Althaf/Pages/Admin/_ViewStart.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXMvQWRtaW4vX1ZpZXdTdGFydC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/althaf/Desktop/MyPortfolio/src/Althaf/Pages/Capabilities.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXMvQ2FwYWJpbGl0aWVzLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/althaf/Desktop/MyPortfolio/src/Althaf/Pages/Contact.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXMvQ29udGFjdC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/althaf/Desktop/MyPortfolio/src/Althaf/Pages/Error.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXMvRXJyb3IuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/althaf/Desktop/MyPortfolio/src/Althaf/Pages/Identity/Login.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXMvSWRlbnRpdHkvTG9naW4uY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/althaf/Desktop/MyPortfolio/src/Althaf/Pages/Identity/LoginWith2fa.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXMvSWRlbnRpdHkvTG9naW5XaXRoMmZhLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/althaf/Desktop/MyPortfolio/src/Althaf/Pages/Identity/LoginWithRecoveryCode.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXMvSWRlbnRpdHkvTG9naW5XaXRoUmVjb3ZlcnlDb2RlLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/althaf/Desktop/MyPortfolio/src/Althaf/Pages/Identity/Logout.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXMvSWRlbnRpdHkvTG9nb3V0LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/althaf/Desktop/MyPortfolio/src/Althaf/Pages/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXMvSW5kZXguY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/althaf/Desktop/MyPortfolio/src/Althaf/Pages/Portfolio.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXMvUG9ydGZvbGlvLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/althaf/Desktop/MyPortfolio/src/Althaf/Pages/Privacy.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXMvUHJpdmFjeS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/althaf/Desktop/MyPortfolio/src/Althaf/Pages/Shared/_Breadcrumbs.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXMvU2hhcmVkL19CcmVhZGNydW1icy5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/althaf/Desktop/MyPortfolio/src/Althaf/Pages/Shared/_DataGrid.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXMvU2hhcmVkL19EYXRhR3JpZC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/althaf/Desktop/MyPortfolio/src/Althaf/Pages/Shared/_DataTable.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXMvU2hhcmVkL19EYXRhVGFibGUuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/althaf/Desktop/MyPortfolio/src/Althaf/Pages/Shared/_Dropdown.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXMvU2hhcmVkL19Ecm9wZG93bi5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/althaf/Desktop/MyPortfolio/src/Althaf/Pages/Shared/_Footer.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXMvU2hhcmVkL19Gb290ZXIuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/althaf/Desktop/MyPortfolio/src/Althaf/Pages/Shared/_FormDrawer.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXMvU2hhcmVkL19Gb3JtRHJhd2VyLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/althaf/Desktop/MyPortfolio/src/Althaf/Pages/Shared/_Header.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXMvU2hhcmVkL19IZWFkZXIuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/althaf/Desktop/MyPortfolio/src/Althaf/Pages/Shared/_MetricCard.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXMvU2hhcmVkL19NZXRyaWNDYXJkLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/althaf/Desktop/MyPortfolio/src/Althaf/Pages/Shared/_PublicLayout.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXMvU2hhcmVkL19QdWJsaWNMYXlvdXQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/althaf/Desktop/MyPortfolio/src/Althaf/Pages/Shared/_Sidebar.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXMvU2hhcmVkL19TaWRlYmFyLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/althaf/Desktop/MyPortfolio/src/Althaf/Pages/Shared/_ValidationScriptsPartial.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXMvU2hhcmVkL19WYWxpZGF0aW9uU2NyaXB0c1BhcnRpYWwuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/althaf/Desktop/MyPortfolio/src/Althaf/Pages/_ViewImports.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXMvX1ZpZXdJbXBvcnRzLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/althaf/Desktop/MyPortfolio/src/Althaf/Pages/_ViewStart.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXMvX1ZpZXdTdGFydC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/althaf/Desktop/MyPortfolio/src/Althaf/Pages/Shared/_Layout.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXMvU2hhcmVkL19MYXlvdXQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = b-mk18u4tf7s

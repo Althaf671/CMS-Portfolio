@@ -1,0 +1,379 @@
+@*
+    Barcelle
+    Copyright (c) 2026
+    Modification, redistribution, and commercial use are prohibited.
+*@
+
+@page "/admin/dashboard/blog-portfolios/categories/{id}"
+
+@using System.Globalization
+@using Althaf.Web.Extensions
+@using Althaf.Web.Infrastructures.Identity
+@using Althaf.Web.Pages.Admin.Cms.Portfolios
+@using Althaf.Web.SharedKernel.Extensions
+@using Althaf.Web.SharedKernel.Models.Views
+
+@model PortfolioCategoryDetailModel
+
+@{
+    var category = Model.Category;
+    var idCulture = CultureInfo.GetCultureInfo("id-ID");
+
+    var canEdit = User.HasPermissions(AppPermissions.Portfolios.Edit);
+    var canDelete = User.HasPermissions(AppPermissions.Portfolios.Delete);
+    var canExport = User.HasPermissions(AppPermissions.Portfolios.Export);
+
+    var tableToolbar = Array.Empty<object>();
+
+    var hasImage = !string.IsNullOrWhiteSpace(category.ImageUrl);
+
+    ViewData["Title"] = $"Detail kategori: {category.Name}";
+    ViewData["BreadcrumbLast"] = category.Name;
+}
+
+<div class="item-detail d-flex flex-column gap-4">
+
+    @* Top Action Bar *@
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2">
+        <a href="/admin/dashboard/blog-portfolios" hx-boost="false"
+           class="btn bg-white border d-inline-flex align-items-center gap-2">
+            <i class="ph-duotone ph-arrow-left" style="width: 16px; height: 16px;"></i>
+            <span>Kembali</span>
+        </a>
+
+        <div class="d-flex align-items-stretch gap-2">
+            @if (canEdit)
+            {
+                <button type="button" class="btn btn-primary d-inline-flex align-items-center gap-2"
+                        data-bs-toggle="offcanvas" data-bs-target="#updateCategoryDrawer">
+                    <i class="ph-duotone ph-pencil-simple" style="width: 15px; height: 15px;"></i>
+                    <span>Edit Kategori</span>
+                </button>
+            }
+
+            @if (canDelete)
+            {
+                <div class="dropdown d-flex">
+                    <button type="button"
+                            class="btn bg-white border d-inline-flex align-items-center justify-content-center px-2 h-100"
+                            data-bs-toggle="dropdown" aria-expanded="false" aria-label="Aksi lainnya">
+                        <i class="ph ph-dots-three-vertical" style="width: 16px; height: 16px;"></i>
+                    </button>
+                    <ul class="dropdown-menu dropdown-menu-end shadow-sm">
+                        <li>
+                            <button type="button" class="dropdown-item text-danger d-flex align-items-center gap-2"
+                                    data-bs-toggle="modal" data-bs-target="#deleteCategoryModal">
+                                <i class="ph-duotone ph-trash text-danger" style="width: 15px; height: 15px;"></i>
+                                <span>Hapus Kategori</span>
+                            </button>
+                        </li>
+                    </ul>
+                </div>
+            }
+        </div>
+    </div>
+
+    @* Hero Summary Card *@
+    <section class="card">
+        <div class="card-body p-4 d-flex flex-column gap-4">
+            <div class="d-flex flex-column gap-2">
+                <div class="d-flex flex-wrap align-items-center gap-2">
+                    <h1 class="h4 fw-semibold mb-0">@category.Name</h1>
+                    @if (!string.IsNullOrWhiteSpace(category.ShortCode))
+                    {
+                        <span class="badge text-bg-light border fw-medium font-monospace">@category.ShortCode</span>
+                    }
+                    <span class="badge fw-medium"
+                          style="font-size: 0.8125rem; background: @(category.IsActive ? "#d1e7dd" : "#f3f4f6"); color: @(category.IsActive ? "#0a3622" : "#374151");">
+                        @(category.IsActive ? "Aktif" : "Nonaktif")
+                    </span>
+                    @if (category.IsFeatured)
+                    {
+                        <span class="badge text-bg-light border fw-medium">Unggulan</span>
+                    }
+                    @if (!string.IsNullOrWhiteSpace(category.BadgeText))
+                    {
+                        <span class="badge text-bg-light border fw-medium">@category.BadgeText</span>
+                    }
+                </div>
+                <div class="text-muted small font-monospace">/@category.Slug</div>
+                @if (!string.IsNullOrWhiteSpace(category.TagLine))
+                {
+                    <div class="text-muted small">@category.TagLine</div>
+                }
+            </div>
+
+            <div class="row g-3 pt-3 border-top">
+                <div class="col-6 col-md-4 col-xl-2">
+                    <div class="text-muted small mb-1">Total Projek</div>
+                    <div class="fw-medium d-flex align-items-center gap-2">
+                        <i class="ph-duotone ph-images text-muted"></i>
+                        <span>@Model.CategoryItems.TotalCount projek</span>
+                    </div>
+                </div>
+                <div class="col-6 col-md-4 col-xl-2">
+                    <div class="text-muted small mb-1">Urutan Tampil</div>
+                    <div class="fw-medium d-flex align-items-center gap-2">
+                        <i class="ph-duotone ph-list-numbers text-muted"></i>
+                        <span>#@category.DisplayOrder</span>
+                    </div>
+                </div>
+                <div class="col-6 col-md-4 col-xl-2">
+                    <div class="text-muted small mb-1">Nama Ikon</div>
+                    <div class="fw-medium d-flex align-items-center gap-2">
+                        @if (!string.IsNullOrWhiteSpace(category.IconName))
+                        {
+                            <i class="ph-duotone ph-@category.IconName text-muted"></i>
+                            <span class="font-monospace small">@category.IconName</span>
+                        }
+                        else
+                        {
+                            <span>-</span>
+                        }
+                    </div>
+                </div>
+                <div class="col-6 col-md-4 col-xl-2">
+                    <div class="text-muted small mb-1">Layanan Terkait</div>
+                    <div class="fw-medium d-flex align-items-center gap-2">
+                        <i class="ph-duotone ph-briefcase text-muted"></i>
+                        <span>@(string.IsNullOrWhiteSpace(category.RelatedOfferingCategoryName) ? "-" :
+                                                                                    category.RelatedOfferingCategoryName)</span>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-4 col-xl-2">
+                        <div class="text-muted small mb-1">Status Tampil</div>
+                        <div class="fw-medium d-flex align-items-center gap-2">
+                            <i class="ph-duotone ph-@(category.IsActive ? "check-circle" : "eye-slash") text-muted"></i>
+                            <span>@(category.IsActive ? "Publik" : "Disembunyikan")</span>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-4 col-xl-2">
+                        <div class="text-muted small mb-1">Terakhir Diperbarui</div>
+                        <div class="fw-medium d-flex align-items-center gap-2">
+                            <i class="ph-duotone ph-clock text-muted"></i>
+                            <span>
+                                @(category.UpdatedAt.HasValue
+                                    ? category.UpdatedAt.Value.ToLocalTime().ToString("dd MMM yyyy, HH:mm", idCulture)
+                                    : "-")
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        @* Row 1: Tabbed Content (8) + Thumbnail & Info Pencatatan (4) *@
+        <div class="row g-4">
+            <div class="col-12 col-xl-8 d-flex flex-column">
+                <section class="card flex-grow-1">
+                    <header class="card-header bg-transparent px-4 pt-3 pb-0 border-bottom">
+                        <ul class="nav nav-tabs card-header-tabs" role="tablist">
+                            <li class="nav-item" role="presentation">
+                                <button class="nav-link active" data-bs-toggle="tab" data-bs-target="#pcatTabDesc" type="button" role="tab">
+                                    Deskripsi
+                                </button>
+                            </li>
+                            <li class="nav-item" role="presentation">
+                                <button class="nav-link" data-bs-toggle="tab" data-bs-target="#pcatTabSeo" type="button" role="tab">
+                                    SEO
+                                </button>
+                            </li>
+                        </ul>
+                    </header>
+                    <div class="card-body p-4 tab-content">
+                        <div class="tab-pane fade show active" id="pcatTabDesc" role="tabpanel">
+                            @if (!string.IsNullOrWhiteSpace(category.Description))
+                            {
+                                <div class="rt-content">@Html.Raw(RichTextHelper.ToSafeHtml(category.Description))</div>
+                            }
+                            else
+                            {
+                                <p class="mb-0 text-muted">Tidak ada deskripsi.</p>
+                            }
+                        </div>
+
+                        <div class="tab-pane fade" id="pcatTabSeo" role="tabpanel">
+                            <div class="d-flex flex-column gap-3">
+                                <div>
+                                    <div class="text-muted small mb-1">Meta Title</div>
+                                    <div class="fw-medium">@(string.IsNullOrWhiteSpace(category.MetaTitle) ? "-" : category.MetaTitle)</div>
+                                </div>
+                                <div>
+                                    <div class="text-muted small mb-1">Meta Description</div>
+                                    <div class="text-muted small">@(string.IsNullOrWhiteSpace(category.MetaDescription) ? "-" : category.MetaDescription)</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+                    <aside class="col-12 col-xl-4 d-flex flex-column gap-4">
+                        <section class="card">
+                            <header class="card-header bg-transparent px-4 py-3">
+                                <h2 class="h6 fw-semibold mb-0">Thumbnail Kategori</h2>
+                            </header>
+                            <div>
+                                @if (hasImage)
+                                {
+                                    <button type="button" class="item-detail__image-thumb" data-bs-toggle="modal"
+                                            data-bs-target="#categoryImageModal" aria-label="Lihat gambar kategori">
+                                        <img src="@category.ImageUrl" alt="Gambar @category.Name" loading="lazy" />
+                                        <span class="item-detail__image-thumb-overlay">
+                                            <i class="ph-duotone ph-arrows-out-simple" style="width: 18px; height: 18px;"></i>
+                                            Perbesar
+                                        </span>
+                                    </button>
+                                }
+                                else
+                                {
+                                    <div class="p-4 text-muted small d-flex flex-column align-items-center text-center gap-2">
+                                        <i style="width: 24px; height: 24px;" class="ph-duotone ph-image-broken opacity-50"></i>
+                                        <span>Belum ada gambar kategori.</span>
+                                    </div>
+                                }
+                            </div>
+                        </section>
+
+                        <section class="card">
+                            <header class="card-header bg-transparent px-4 py-3">
+                                <h2 class="h6 fw-semibold mb-0">Info Pencatatan</h2>
+                            </header>
+                            <div class="card-body px-4 py-3 d-flex flex-column gap-2 small">
+                                <div class="d-flex justify-content-between gap-2">
+                                    <span class="text-muted">Dibuat</span>
+                                    <span class="text-end">@category.CreatedAt.ToLocalTime().ToString("dd MMM yyyy, HH:mm",
+                                                                                                                                                                    idCulture)</span>
+                                    </div>
+                                    <div class="d-flex justify-content-between gap-2">
+                                        <span class="text-muted">Diperbarui</span>
+                                        <span class="text-end">
+                                            @(category.UpdatedAt.HasValue
+                                                ? category.UpdatedAt.Value.ToLocalTime().ToString("dd MMM yyyy, HH:mm", idCulture)
+                                                : "-")
+                                        </span>
+                                    </div>
+                                    <div class="d-flex justify-content-between align-items-center gap-2 pt-2 mt-1 border-top">
+                                        <span class="text-muted">Kode ID</span>
+                                        <code class="text-muted" style="font-size: 0.75rem;">@category.Id</code>
+                                    </div>
+                                </div>
+                            </section>
+                        </aside>
+                    </div>
+
+                    @* Row 2: Daftar Projek dalam Kategori (Full Width) *@
+                    <section class="card">
+                        <header class="card-header bg-transparent px-4 py-3">
+                            <h2 class="h6 fw-semibold mb-0">Daftar Projek Portfolio</h2>
+                            <p class="text-muted small mb-0">Semua item projek yang termasuk dalam kategori ini.</p>
+                        </header>
+                        <div class="card-body p-0">
+                            @await Html.PartialAsync(
+                                "~/Pages/Shared/_DataTable.cshtml",
+                                Model.CategoryItems,
+                                new ViewDataDictionary(ViewData)
+                                {
+                                    ["DataTable"] = new
+                                    {
+                                        hide = new[] { "imageUrl", "imageAltText", "portfolioCategoryName" },
+                                        columns = new[]
+                                        {
+                            "title",
+                            "isPublished",
+                            "displayOrder",
+                            "slug",
+                            "createdAt"
+                                        },
+                                        widths = new Dictionary<string, object>
+                                        {
+                                            ["title"] = 250,
+                                            ["isPublished"] = 140,
+                                            ["displayOrder"] = 120,
+                                            ["slug"] = 200,
+                                            ["createdAt"] = 130
+                                        },
+                                        actionsWidth = 140,
+                                        actions = new object[]
+                                        {
+                            new { name = "detail", label = "Detail", icon = "eye", href = "/admin/dashboard/blog-portfolios/items/{id}" }
+                                        },
+                                        borderless = true,
+                                        toolbar = tableToolbar
+                                    }
+                                })
+                        </div>
+                    </section>
+
+                    @if (canDelete)
+                    {
+                        <div class="modal fade" id="deleteCategoryModal" tabindex="-1" aria-labelledby="deleteCategoryModalLabel"
+                             aria-hidden="true">
+                            <div class="modal-dialog">
+                                <div class="modal-content">
+                                    <div class="modal-header">
+                                        <h5 class="modal-title fw-semibold" id="deleteCategoryModalLabel">Hapus kategori?</h5>
+                                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
+                                    </div>
+                                    <div class="modal-body">
+                                        Kategori <strong>@category.Name</strong> akan dihapus. Tindakan ini tidak dapat dibatalkan.
+                                    </div>
+                                    <div class="modal-footer">
+                                        <button type="button" class="btn btn-light" data-bs-dismiss="modal">Batal</button>
+                                        <form id="deleteCategoryForm" method="post" hx-boost="false" asp-page-handler="Delete"
+                                              asp-route-id="@category.Id">
+                                            <button type="submit" class="btn btn-danger">Ya, hapus</button>
+                                        </form>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    }
+
+                    @if (hasImage)
+                    {
+                        <div class="modal fade" id="categoryImageModal" style="margin-top: -2rem;" tabindex="-1" aria-hidden="true">
+                            <div class="modal-dialog item-detail__image-dialog">
+                                <div class="modal-content item-detail__image-modal">
+                                    <header class="modal-header bg-transparent p-3 gap-3">
+                                        <div class="d-flex align-items-center gap-3">
+                                            <span class="item-detail__section-icon">
+                                                <i class="ph-duotone ph-image"></i>
+                                            </span>
+                                            <div>
+                                                <h2 class="h5 fw-semibold mb-1">Gambar kategori</h2>
+                                                <p class="text-muted mb-0" style="font-size: 0.9rem;">@category.Name</p>
+                                            </div>
+                                        </div>
+                                        <button type="button" class="btn-close ms-auto" data-bs-dismiss="modal" aria-label="Tutup"></button>
+                                    </header>
+                                    <div class="modal-body p-3">
+                                        <img src="@category.ImageUrl" alt="Gambar kategori @category.Name"
+                                             class="item-detail__image-full" />
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    }
+
+                    @if (canEdit)
+                    {
+                        @await Html.PartialAsync(
+                            "~/Pages/Shared/_FormDrawer.cshtml",
+                            new FormDrawerViewModel
+                            {
+                                Id = "updateCategoryDrawer",
+                                Title = "Edit Kategori",
+                                Handler = "Edit",
+                                Width = "540px",
+                                Multipart = true,
+                                OpenOnLoad = !ModelState.IsValid,
+                                BodyPartial = "Partials/_EditCategoryForm",
+                                BodyModel = Model
+                            })
+                    }
+                </div>
+
+                @section Scripts {
+
+                }

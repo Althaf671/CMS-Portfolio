@@ -1,0 +1,192 @@
+@{
+    var isDark = ViewData["IsDark"] as bool? == true;
+    var pageName = ViewData["PageName"] as string ?? "home";
+    var pageTitle = ViewData["Title"] as string ?? "Althaf Mulya";
+    var metaDescription = ViewData["Description"] as string ?? "";
+    var canonicalUrl = ViewData["Canonical"] as string ?? "https://althaf-profile.my.id/";
+}
+<!DOCTYPE html>
+<html lang="id" data-bs-theme="@(isDark ? "dark" : "light")">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>@pageTitle</title>
+    @if (!string.IsNullOrWhiteSpace(metaDescription))
+    {
+        <meta name="description" content="@metaDescription" />
+    }
+    <link rel="canonical" href="@canonicalUrl" />
+    <meta name="author" content="Althaf Mulya" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+    <meta name="theme-color" content="@(isDark ? "#121212" : "#000000")" />
+    <meta name="color-scheme" content="@(isDark ? "dark" : "light")" />
+
+    <link rel="icon" type="image/png" sizes="192x192" href="~/assets/favicon.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="~/assets/favicon.png" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+    @* Bootstrap 5 + Custom CSS *@
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/custom.css" asp-append-version="true" />
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js" asp-append-version="true" defer></script>
+    <script type="module" src="~/scripts/public-display/main.js" asp-append-version="true" defer></script>
+
+    @await RenderSectionAsync("Head", required: false)
+</head>
+<body data-page="@pageName" class="d-flex flex-column min-vh-100 @(isDark ? "bg-dark text-light" : "bg-white text-dark")">
+
+    <!-- Sticky Navbar (Bootstrap 5) -->
+    <header class="sticky-top border-bottom @(isDark ? "bg-dark border-secondary" : "bg-white")">
+        <nav class="navbar navbar-expand-md @(isDark ? "navbar-dark" : "navbar-light") py-3">
+            <div class="container">
+                <a asp-page="/Index" class="navbar-brand d-flex align-items-center gap-2 fw-semibold">
+                    <img src="~/assets/signature.png" alt="Althaf Mulya" height="30" class="@(isDark ? "bg-white rounded px-1" : "")" />
+                </a>
+
+                <button
+                    class="navbar-toggler border-0"
+                    type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#publicNavbar"
+                    aria-controls="publicNavbar"
+                    aria-expanded="false"
+                    aria-label="Toggle navigation"
+                >
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <div class="collapse navbar-collapse" id="publicNavbar">
+                    <ul id="nav-items" class="navbar-nav mx-auto gap-md-2 my-2 my-md-0">
+                        <li class="nav-item">
+                            <a asp-page="/Index" class="nav-link fw-medium @(pageName == "home" ? "active fw-semibold" : "")">Home</a>
+                        </li>
+                        <li class="nav-item">
+                            <a asp-page="/About" class="nav-link fw-medium @(pageName == "about" ? "active fw-semibold" : "")">About</a>
+                        </li>
+                        <li class="nav-item">
+                            <a asp-page="/Portfolio" class="nav-link fw-medium @(pageName == "portfolio" ? "active fw-semibold" : "")">Portfolio</a>
+                        </li>
+                        <li class="nav-item">
+                            <a asp-page="/Capabilities" class="nav-link fw-medium @(pageName == "capabilities" ? "active fw-semibold" : "")">Capabilities</a>
+                        </li>
+                        <li class="nav-item">
+                            <a asp-page="/Contact" class="nav-link fw-medium @(pageName == "contact" ? "active fw-semibold" : "")">Contact</a>
+                        </li>
+                    </ul>
+
+                    <div class="d-flex align-items-center gap-2">
+                        <a asp-page="/Contact" class="btn btn-sm rounded-pill px-3 @(isDark ? "btn-light" : "btn-dark")">
+                            Contact Me
+                        </a>
+                        <button
+                            id="play-bg"
+                            type="button"
+                            aria-label="Play background music"
+                            aria-pressed="false"
+                            data-bs-toggle="tooltip"
+                            data-bs-placement="bottom"
+                            title="Putar / Hentikan Musik Latar"
+                            class="btn btn-sm rounded-circle d-inline-flex align-items-center justify-content-center p-2 @(isDark ? "btn-outline-light" : "btn-outline-secondary")"
+                        >
+                            <span id="play-icon" aria-hidden="true" class="d-inline-flex"></span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main container -->
+    <main class="flex-grow-1">
+        @RenderBody()
+    </main>
+
+    <!-- Footer (Company Info, Quick Links, Social Icons, Copyright) -->
+    <footer class="border-top mt-5 pt-5 pb-4 @(isDark ? "border-secondary text-secondary" : "bg-light text-secondary")">
+        <div class="container">
+            <div class="row g-4 pb-4 border-bottom @(isDark ? "border-secondary" : "")">
+                <div class="col-12 col-md-5">
+                    <h5 class="h6 fw-medium mb-2 @(isDark ? "text-light" : "text-dark")">Althaf Mulya</h5>
+                    <p class="small mb-3">
+                        Web Developer &amp; Software Engineer berbasis di Padang, Indonesia. Membangun website, CMS, sistem informasi, dan backend API berbasis ASP.NET Core &amp; .NET.
+                    </p>
+                    <div class="d-flex align-items-center gap-2">
+                        <a href="https://github.com/Althaf671" target="_blank" rel="noopener" class="btn btn-sm @(isDark ? "btn-outline-light" : "btn-outline-dark") rounded-pill px-3" data-bs-toggle="tooltip" title="GitHub">
+                            GitHub
+                        </a>
+                        <a href="https://www.linkedin.com/in/muhammad-althaf-mulya-9a2682319" target="_blank" rel="noopener" class="btn btn-sm @(isDark ? "btn-outline-light" : "btn-outline-dark") rounded-pill px-3" data-bs-toggle="tooltip" title="LinkedIn">
+                            LinkedIn
+                        </a>
+                        <a href="mailto:althafmain@gmail.com" class="btn btn-sm @(isDark ? "btn-outline-light" : "btn-outline-dark") rounded-pill px-3" data-bs-toggle="tooltip" title="Email">
+                            Email
+                        </a>
+                    </div>
+                </div>
+
+                <div class="col-6 col-md-3 offset-md-1">
+                    <h6 class="fw-semibold text-uppercase small mb-3 @(isDark ? "text-light" : "text-dark")">Quick Links</h6>
+                    <ul class="list-unstyled small d-flex flex-column gap-2 mb-0">
+                        <li><a asp-page="/Index" class="text-decoration-none text-secondary">Home</a></li>
+                        <li><a asp-page="/About" class="text-decoration-none text-secondary">About Me</a></li>
+                        <li><a asp-page="/Portfolio" class="text-decoration-none text-secondary">Portfolio</a></li>
+                        <li><a asp-page="/Capabilities" class="text-decoration-none text-secondary">Capabilities &amp; Harga</a></li>
+                        <li><a asp-page="/Contact" class="text-decoration-none text-secondary">Contact</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-6 col-md-3">
+                    <h6 class="fw-semibold text-uppercase small mb-3 @(isDark ? "text-light" : "text-dark")">Kontak</h6>
+                    <ul class="list-unstyled small d-flex flex-column gap-2 mb-0">
+                        <li>Padang, Sumatera Barat, ID</li>
+                        <li><a href="mailto:althafmain@gmail.com" class="text-decoration-none text-secondary">althafmain@gmail.com</a></li>
+                        <li>+62 822-6090-2732</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3 pt-4 small">
+                <div class="d-flex align-items-center gap-2 flex-wrap">
+                    <span id="copyright-icon" class="d-inline-flex"></span>
+                    <span id="copyright-year"></span>
+                    <span>Althaf Mulya. Designing systems, not just writing code.</span>
+                </div>
+
+                <div class="d-flex align-items-center gap-3">
+                    <span id="current-time" class="font-monospace"></span>
+                    <button id="back-to-top" class="btn btn-sm @(isDark ? "btn-outline-light" : "btn-outline-dark") rounded-pill px-3" type="button">
+                        BACK TO TOP <span aria-hidden="true">↑</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Background audio -->
+    <audio id="background-audio" loop preload="auto">
+        <source src="~/assets/castle-town.mp3" type="audio/mpeg" />
+    </audio>
+
+    <!-- Scroll progress (Bootstrap 5 Progress Bar) -->
+    <div class="position-fixed bottom-0 end-0 m-3 px-3 py-2 rounded-pill border shadow-sm d-none d-md-flex align-items-center gap-2 small @(isDark ? "bg-dark border-secondary text-light" : "bg-white text-dark")" style="z-index: 1030;">
+        <span id="scroll-percentage" class="font-monospace">0%</span>
+        <div class="progress" style="width: 48px; height: 4px;">
+            <div id="scroll-progress-bar" class="progress-bar @(isDark ? "bg-light" : "bg-dark")" role="progressbar" aria-label="Scroll progress"></div>
+        </div>
+    </div>
+
+    <!-- Bootstrap 5 Toast (Advanced Component) -->
+    <div class="toast-container position-fixed bottom-0 start-0 p-3" style="z-index: 1080;">
+        <div id="publicToast" class="toast align-items-center text-bg-dark border-0" role="alert" aria-live="assertive" aria-atomic="true">
+            <div class="d-flex">
+                <div id="publicToastBody" class="toast-body small">Notifikasi siap.</div>
+                <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>

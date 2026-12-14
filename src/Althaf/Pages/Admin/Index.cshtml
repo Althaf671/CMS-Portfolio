@@ -1,0 +1,166 @@
+@page "/admin/dashboard"
+
+@model Althaf.Web.Pages.Admin.IndexModel
+
+@{
+    ViewData["Title"] = "Dashboard";
+}
+
+<div class="d-flex flex-column gap-4">
+
+    <!-- Header -->
+    <header class="d-flex align-items-center justify-content-between gap-3 flex-wrap pb-3 border-bottom">
+        <div class="d-flex flex-column gap-1">
+            <h1 class="h4 fw-semibold mb-0">Dashboard</h1>
+            <p class="text-muted mb-0" style="font-size: 0.85rem;">
+                Ringkasan konten CMS Blog Portfolio dan Jasa Developer.
+            </p>
+        </div>
+
+        <div class="d-flex align-items-center gap-2 flex-wrap">
+            <a asp-page="/Index" target="_blank" rel="noopener" class="btn btn-light border d-inline-flex align-items-center gap-2">
+                <i class="ph-duotone ph-globe" style="width: 15px; height: 15px;"></i>
+                <span>Lihat Situs Publik</span>
+            </a>
+            <a href="/admin/dashboard/blog-portfolios" class="btn btn-primary d-inline-flex align-items-center gap-2 shadow-sm">
+                <i class="ph-duotone ph-kanban" style="width: 15px; height: 15px;"></i>
+                <span>Kelola Portfolio</span>
+            </a>
+        </div>
+    </header>
+
+    <!-- Metric Cards (reuse _MetricCard.cshtml) -->
+    @if (Model.MetricItems.Count > 0)
+    {
+        <div class="row g-4">
+            @foreach (var item in Model.MetricItems)
+            {
+                <div class="col-12 col-sm-6 col-lg-3 d-flex">
+                    @await Html.PartialAsync("~/Pages/Shared/_MetricCard.cshtml", item)
+                </div>
+            }
+        </div>
+    }
+
+    <!-- Main Overview Row -->
+    <div class="row g-4">
+        <div class="col-12 col-lg-7 d-flex flex-column">
+            <section class="card flex-grow-1">
+                <div class="card-header bg-transparent d-flex align-items-center justify-content-between py-3 px-4">
+                    <h2 class="h6 fw-semibold mb-0 d-inline-flex align-items-center gap-2">
+                        <i class="ph-duotone ph-kanban text-muted" style="width: 15px; height: 15px;"></i>
+                        <span>Projek Portfolio Terbaru</span>
+                    </h2>
+                    <a href="/admin/dashboard/blog-portfolios" class="text-decoration-none text-muted small">
+                        Lihat semua →
+                    </a>
+                </div>
+
+                <div class="card-body px-4 py-2">
+                    @if (Model.RecentProjects.Count == 0)
+                    {
+                        <p class="text-muted small py-3 mb-0">Belum ada projek portfolio.</p>
+                    }
+                    else
+                    {
+                        <div class="d-flex flex-column">
+                            @foreach (var item in Model.RecentProjects)
+                            {
+                                <div class="d-flex align-items-center justify-content-between gap-3 py-3 border-bottom">
+                                    <div class="text-truncate">
+                                        <a href="/admin/dashboard/blog-portfolios/items/@item.Id" class="fw-medium text-dark text-decoration-none d-block text-truncate" style="font-size: 0.875rem;">
+                                            @item.Title
+                                        </a>
+                                        <span class="text-muted" style="font-size: 0.78rem;">@item.PortfolioCategoryName</span>
+                                    </div>
+                                    <span class="badge fw-medium flex-shrink-0"
+                                          style="font-size: 0.75rem; background: @(item.IsPublished ? "#d1e7dd" : "#f3f4f6"); color: @(item.IsPublished ? "#0a3622" : "#374151");">
+                                        @(item.IsPublished ? "Tayang" : "Draft")
+                                    </span>
+                                </div>
+                            }
+                        </div>
+                    }
+                </div>
+            </section>
+        </div>
+
+        <div class="col-12 col-lg-5 d-flex flex-column gap-4">
+            <section class="card">
+                <div class="card-header bg-transparent d-flex align-items-center justify-content-between py-3 px-4">
+                    <h2 class="h6 fw-semibold mb-0 d-inline-flex align-items-center gap-2">
+                        <i class="ph-duotone ph-briefcase text-muted" style="width: 15px; height: 15px;"></i>
+                        <span>Jasa Developer Terbaru</span>
+                    </h2>
+                    <a href="/admin/dashboard/offerings" class="text-decoration-none text-muted small">
+                        Lihat semua →
+                    </a>
+                </div>
+
+                <div class="card-body px-4 py-2">
+                    @if (Model.RecentServices.Count == 0)
+                    {
+                        <p class="text-muted small py-3 mb-0">Belum ada jasa developer.</p>
+                    }
+                    else
+                    {
+                        <div class="d-flex flex-column">
+                            @foreach (var svc in Model.RecentServices)
+                            {
+                                <div class="d-flex align-items-center justify-content-between gap-3 py-3 border-bottom">
+                                    <div class="text-truncate">
+                                        <a href="/admin/dashboard/offerings/packages/@svc.Id" class="fw-medium text-dark text-decoration-none d-block text-truncate" style="font-size: 0.875rem;">
+                                            @svc.Name
+                                        </a>
+                                        <span class="text-muted" style="font-size: 0.78rem;">@svc.OfferingCategoryName</span>
+                                    </div>
+                                    <span class="badge fw-medium flex-shrink-0"
+                                          style="font-size: 0.75rem; background: @(svc.IsActive ? "#d1e7dd" : "#f3f4f6"); color: @(svc.IsActive ? "#0a3622" : "#374151");">
+                                        @(svc.IsActive ? "Aktif" : "Nonaktif")
+                                    </span>
+                                </div>
+                            }
+                        </div>
+                    }
+                </div>
+            </section>
+
+            <section class="card">
+                <div class="card-header bg-transparent py-3 px-4">
+                    <h2 class="h6 fw-semibold mb-0">Akses Cepat</h2>
+                </div>
+                <div class="card-body px-4 py-2 d-flex flex-column">
+                    <a href="/admin/dashboard/blog-portfolios" class="d-flex align-items-center justify-content-between text-decoration-none text-dark py-2.5 border-bottom small">
+                        <span class="d-inline-flex align-items-center gap-2">
+                            <i class="ph-duotone ph-kanban text-muted" style="width: 15px; height: 15px;"></i>
+                            <span>Blog Portfolio</span>
+                        </span>
+                        <i class="ph-duotone ph-arrow-right text-muted" style="width: 14px; height: 14px;"></i>
+                    </a>
+                    <a href="/admin/dashboard/offerings" class="d-flex align-items-center justify-content-between text-decoration-none text-dark py-2.5 border-bottom small">
+                        <span class="d-inline-flex align-items-center gap-2">
+                            <i class="ph-duotone ph-briefcase text-muted" style="width: 15px; height: 15px;"></i>
+                            <span>Jasa Developer</span>
+                        </span>
+                        <i class="ph-duotone ph-arrow-right text-muted" style="width: 14px; height: 14px;"></i>
+                    </a>
+                    <a href="/admin/dashboard/file-tools" class="d-flex align-items-center justify-content-between text-decoration-none text-dark py-2.5 border-bottom small">
+                        <span class="d-inline-flex align-items-center gap-2">
+                            <i class="ph-duotone ph-file-pdf text-muted" style="width: 15px; height: 15px;"></i>
+                            <span>Utilitas File</span>
+                        </span>
+                        <i class="ph-duotone ph-arrow-right text-muted" style="width: 14px; height: 14px;"></i>
+                    </a>
+                    <a href="/admin/dashboard/settings" class="d-flex align-items-center justify-content-between text-decoration-none text-dark py-2.5 small">
+                        <span class="d-inline-flex align-items-center gap-2">
+                            <i class="ph-duotone ph-gear text-muted" style="width: 15px; height: 15px;"></i>
+                            <span>Pengaturan</span>
+                        </span>
+                        <i class="ph-duotone ph-arrow-right text-muted" style="width: 14px; height: 14px;"></i>
+                    </a>
+                </div>
+            </section>
+        </div>
+    </div>
+
+</div>

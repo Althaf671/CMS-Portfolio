@@ -1,0 +1,10 @@
+{
+    "editor.formatOnSave": true,
+    "files.associations": {
+        "Makefile": "makefile",
+        "*.conf": "nginx"
+    },
+    "[nginx]": {
+        "editor.formatOnSave": false
+    }
+}

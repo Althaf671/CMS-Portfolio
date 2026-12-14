@@ -1,0 +1,114 @@
+@*
+    Barcelle
+    Copyright (c) 2026
+    Modification, redistribution, and commercial use are prohibited.
+*@
+
+@page "/admin/dashboard/settings/system/storage"
+
+@using Althaf.Web.Pages.Admin.Settings.SystemInfra
+
+@model StorageModel
+
+@{
+    ViewData["Title"] = "Penyimpanan Media (Cloudinary)";
+    ViewData["BreadcrumbLast"] = "Penyimpanan Media";
+}
+
+<div class="item-detail d-flex flex-column gap-4">
+
+    @* Page heading *@
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3">
+        <a href="/admin/dashboard/settings/system" hx-boost="false"
+           class="btn bg-white border shadow-sm d-inline-flex align-items-center gap-2 align-self-start">
+            <i class="ph-duotone ph-arrow-left" style="width: 16px; height: 16px;"></i>
+            <span>Kembali</span>
+        </a>
+
+        <div class="d-flex align-items-center gap-2">
+            <span class="badge bg-light text-muted border px-3 py-2">
+                Cache 15 mnt &bull; Data Dummy
+            </span>
+            <button type="button" class="btn bg-white border shadow-sm d-inline-flex align-items-center gap-2" disabled>
+                <i class="ph-duotone ph-arrows-clockwise" style="width: 15px; height: 15px;"></i>
+                <span>Refresh Kuota</span>
+            </button>
+        </div>
+    </div>
+
+    @* Quota Summary *@
+    <div class="row g-3">
+        <div class="col-12 col-md-4">
+            <div class="card h-100 p-4 d-flex flex-column gap-2">
+                <div class="d-flex justify-content-between small">
+                    <span class="text-muted">Credits Terpakai</span>
+                    <span class="fw-semibold">3,2 / 25</span>
+                </div>
+                <div class="progress" style="height: 8px;">
+                    <div class="progress-bar bg-primary" style="width: 13%;"></div>
+                </div>
+                <div class="small text-muted">Plan Free &bull; Reset bulanan</div>
+            </div>
+        </div>
+        <div class="col-12 col-md-4">
+            <div class="card h-100 p-4 d-flex flex-column gap-2">
+                <div class="d-flex justify-content-between small">
+                    <span class="text-muted">Storage</span>
+                    <span class="fw-semibold">1,4 GB</span>
+                </div>
+                <div class="progress" style="height: 8px;">
+                    <div class="progress-bar bg-success" style="width: 18%;"></div>
+                </div>
+                <div class="small text-muted">428 total objek tersimpan</div>
+            </div>
+        </div>
+        <div class="col-12 col-md-4">
+            <div class="card h-100 p-4 d-flex flex-column gap-2">
+                <div class="d-flex justify-content-between small">
+                    <span class="text-muted">Bandwidth (30 Hari)</span>
+                    <span class="fw-semibold">4,8 GB</span>
+                </div>
+                <div class="progress" style="height: 8px;">
+                    <div class="progress-bar bg-info" style="width: 24%;"></div>
+                </div>
+                <div class="small text-muted">Status API: Connected (Dummy)</div>
+            </div>
+        </div>
+    </div>
+
+    @* Asset Browser & Orphan Cleanup Placeholder *@
+    <section class="card">
+        <header
+            class="card-header bg-transparent p-4 d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3">
+            <div class="d-flex align-items-center gap-3">
+                <span class="item-detail__section-icon">
+                    <i class="ph-duotone ph-cloud"></i>
+                </span>
+                <div>
+                    <h1 class="h5 fw-semibold mb-1">Manajemen Aset &amp; Pembersihan File Yatim</h1>
+                    <p class="text-muted mb-0" style="font-size: 0.9rem;">
+                        Jelajahi folder Cloudinary dan deteksi file yang tidak lagi direferensikan di database.
+                    </p>
+                </div>
+            </div>
+
+            <button type="button" class="btn btn-outline-danger btn-sm align-self-start align-self-md-center" disabled>
+                Pindai File Yatim (Dummy)
+            </button>
+        </header>
+
+        <div class="card-body p-4">
+            <div
+                class="text-center text-muted border border-2 border-dashed rounded-4 p-5 d-flex flex-column align-items-center justify-content-center gap-2">
+                <i style="width: 34px; height: 34px;" class="ph-duotone ph-folder-open opacity-50"></i>
+                <p class="fw-medium text-body mb-0">Placeholder Browser Aset Cloudinary</p>
+                <p class="small mb-0" style="max-width: 420px;">
+                    Daftar aset per folder (<span class="font-monospace">portfolios/</span>, <span
+                    class="font-monospace">services/</span>, <span class="font-monospace">tickets/</span>) beserta
+                    aksi hapus akan ditampilkan di sini.
+                </p>
+            </div>
+        </div>
+    </section>
+
+</div>

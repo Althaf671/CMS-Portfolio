@@ -1,0 +1,371 @@
+@*
+    Barcelle
+    Copyright (c) 2026
+    Modification, redistribution, and commercial use are prohibited.
+*@
+
+@page "/admin/dashboard/blog-portfolios/items/{id}"
+
+@using System.Globalization
+@using Althaf.Web.Extensions
+@using Althaf.Web.Infrastructures.Identity
+@using Althaf.Web.SharedKernel.Extensions
+@using Althaf.Web.SharedKernel.Models.Views
+
+@model PortfolioProjectDetailModel
+
+@{
+    var items = Model.Item;
+    var idCulture = CultureInfo.GetCultureInfo("id-ID");
+
+    var canEdit = User.HasPermissions(AppPermissions.Portfolios.Edit);
+    var canDelete = User.HasPermissions(AppPermissions.Portfolios.Delete);
+    var hasImage = !string.IsNullOrWhiteSpace(items.ImageUrl);
+
+    ViewData["Title"] = $"Detail projek portfolio: {items.Title}";
+    ViewData["BreadcrumbLast"] = items.Title;
+}
+
+<div class="item-detail d-flex flex-column gap-4">
+
+    @* Top Action Bar *@
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2">
+        <a href="/admin/dashboard/blog-portfolios" hx-boost="false"
+           class="btn bg-white border d-inline-flex align-items-center gap-2">
+            <i class="ph-duotone ph-arrow-left" style="width: 16px; height: 16px;"></i>
+            <span>Kembali</span>
+        </a>
+
+        <div class="d-flex align-items-stretch gap-2">
+            @if (canEdit)
+            {
+                <button type="button" class="btn btn-primary d-inline-flex align-items-center gap-2"
+                        data-bs-toggle="offcanvas" data-bs-target="#updatePortfolioDrawer">
+                    <i class="ph-duotone ph-pencil-simple" style="width: 15px; height: 15px;"></i>
+                    <span>Edit Portfolio</span>
+                </button>
+            }
+
+            @if (canDelete)
+            {
+                <div class="dropdown d-flex">
+                    <button type="button"
+                            class="btn bg-white border d-inline-flex align-items-center justify-content-center px-2 h-100"
+                            data-bs-toggle="dropdown" aria-expanded="false" aria-label="Aksi lainnya">
+                        <i class="ph-duotone ph-dots-three-vertical" style="width: 16px; height: 16px;"></i>
+                    </button>
+                    <ul class="dropdown-menu dropdown-menu-end shadow-sm">
+                        <li>
+                            <button type="button" class="dropdown-item text-danger d-flex align-items-center gap-2"
+                                    data-bs-toggle="modal" data-bs-target="#deleteItemsModal">
+                                <i class="ph-duotone ph-trash text-danger" style="width: 15px; height: 15px;"></i>
+                                <span>Hapus Portfolio</span>
+                            </button>
+                        </li>
+                    </ul>
+                </div>
+            }
+        </div>
+    </div>
+
+    @* Hero Summary Card *@
+    <section class="card">
+        <div class="card-body p-4 d-flex flex-column gap-4">
+            <div class="d-flex flex-column gap-2">
+                <div class="d-flex flex-wrap align-items-center gap-2">
+                    <h1 class="h4 fw-semibold mb-0">@items.Title</h1>
+                    <span class="px-2 py-1 fw-medium"
+                          style="font-size: 0.8125rem; border-radius: 9999px !important; background: @(items.IsPublished ? "#d1e7dd" : "#f3f4f6"); color: @(items.IsPublished ? "#0a3622" : "#374151");">
+                        @(items.IsPublished ? "Published" : "Draft")
+                    </span>
+                </div>
+                <div class="d-flex flex-wrap align-items-center gap-3 small text-muted">
+                    <a href="/admin/dashboard/blog-portfolios/categories/@Uri.EscapeDataString(items.PortfolioCategoryId)"
+                       hx-boost="false" class="text-muted text-decoration-none d-inline-flex align-items-center gap-1">
+                        <i class="ph-duotone ph-folder" style="width: 14px; height: 14px;"></i>
+                        <span>@items.PortfolioCategoryName</span>
+                        <i class="ph-duotone ph-arrow-up-right" style="width: 13px; height: 13px;"></i>
+                    </a>
+                    <span class="font-monospace">/@items.Slug</span>
+                </div>
+            </div>
+
+            <div class="row g-3 pt-3 border-top">
+                <div class="col-6 col-md-4">
+                    <div class="text-muted small mb-1">Kategori</div>
+                    <div class="fw-medium d-flex align-items-center gap-2">
+                        <i style="width: 15px; height: 15px;" class="ph-duotone ph-tag text-muted"></i>
+                        <span>@items.PortfolioCategoryName</span>
+                    </div>
+                </div>
+                <div class="col-6 col-md-4">
+                    <div class="text-muted small mb-1">Urutan Tampil</div>
+                    <div class="fw-medium d-flex align-items-center gap-2">
+                        <i style="width: 15px; height: 15px;" class="ph-duotone ph-list-numbers text-muted"></i>
+                        <span>Urutan #@items.DisplayOrder</span>
+                    </div>
+                </div>
+                <div class="col-12 col-md-4">
+                    <div class="text-muted small mb-1">Status Publikasi</div>
+                    <div class="fw-medium d-flex align-items-center gap-2">
+                        <i class="ph-duotone ph-@(items.IsPublished ? "globe" : "note-pencil") text-muted"
+                           style="width: 15px; height: 15px;"></i>
+                        <span>@(items.IsPublished ? "Tampil di website" : "Masih draft")</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    @* Main 2-Column Area *@
+    <div class="row g-4">
+        <div class="col-12 col-xl-8 d-flex flex-column">
+            <section class="card flex-grow-1">
+                <header class="card-header bg-transparent px-4 pt-3 pb-0 border-bottom">
+                    <ul class="nav nav-tabs card-header-tabs" role="tablist">
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link active" data-bs-toggle="tab" data-bs-target="#prjTabDesc" type="button" role="tab">
+                                Deskripsi
+                            </button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link" data-bs-toggle="tab" data-bs-target="#prjTabFeatures" type="button" role="tab">
+                                Key Features
+                            </button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link" data-bs-toggle="tab" data-bs-target="#prjTabCaseStudy" type="button" role="tab">
+                                Case Study
+                            </button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link" data-bs-toggle="tab" data-bs-target="#prjTabSeo" type="button" role="tab">
+                                SEO
+                            </button>
+                        </li>
+                    </ul>
+                </header>
+                <div class="card-body p-4 tab-content">
+                    <div class="tab-pane fade show active" id="prjTabDesc" role="tabpanel">
+                        <div class="d-flex flex-column gap-4">
+                            @if (!string.IsNullOrWhiteSpace(items.Description))
+                            {
+                                <div class="rt-content">@Html.Raw(RichTextHelper.ToSafeHtml(items.Description))</div>
+                            }
+                            else
+                            {
+                                <p class="mb-0 text-muted">Tidak ada deskripsi.</p>
+                            }
+
+                            @if (items.TechStack.Count > 0)
+                            {
+                                <div class="pt-3 border-top">
+                                    <div class="small text-muted fw-medium mb-2">Tech Stack</div>
+                                    <div class="d-flex flex-wrap gap-2">
+                                        @foreach (var tech in items.TechStack)
+                                        {
+                                            <span class="badge text-bg-light border fw-medium">@tech</span>
+                                        }
+                                    </div>
+                                </div>
+                            }
+                        </div>
+                    </div>
+
+                    <div class="tab-pane fade" id="prjTabFeatures" role="tabpanel">
+                        @if (!string.IsNullOrWhiteSpace(items.KeyFeatures))
+                        {
+                            <div class="rt-content">@Html.Raw(RichTextHelper.ToSafeHtml(items.KeyFeatures))</div>
+                        }
+                        else
+                        {
+                            <p class="mb-0 text-muted small">Belum ada key features.</p>
+                        }
+                    </div>
+
+                    <div class="tab-pane fade" id="prjTabCaseStudy" role="tabpanel">
+                        @if (!string.IsNullOrWhiteSpace(items.CaseStudy))
+                        {
+                            <div class="rt-content">@Html.Raw(RichTextHelper.ToSafeHtml(items.CaseStudy))</div>
+                        }
+                        else
+                        {
+                            <p class="mb-0 text-muted small">Belum ada case study.</p>
+                        }
+                    </div>
+
+                    <div class="tab-pane fade" id="prjTabSeo" role="tabpanel">
+                        <div class="d-flex flex-column gap-3">
+                            <div>
+                                <div class="text-muted small mb-1">Meta Title</div>
+                                <div class="fw-medium">@(string.IsNullOrWhiteSpace(items.MetaTitle) ? "-" : items.MetaTitle)</div>
+                            </div>
+                            <div>
+                                <div class="text-muted small mb-1">Meta Description</div>
+                                <div class="text-muted small">@(string.IsNullOrWhiteSpace(items.MetaDescription) ? "-" : items.MetaDescription)</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <aside class="col-12 col-xl-4 d-flex flex-column gap-4">
+            <section class="card">
+                <header class="card-header bg-transparent px-4 py-3">
+                    <h2 class="h6 fw-semibold mb-0">Thumbnail Portfolio</h2>
+                </header>
+                <div>
+                    @if (hasImage)
+                    {
+                        <button type="button" class="item-detail__image-thumb" data-bs-toggle="modal"
+                                data-bs-target="#itemImageModal" aria-label="Lihat gambar portfolio">
+                            <img src="@items.ImageUrl" alt="Gambar @items.Title" loading="lazy" />
+                            <span class="item-detail__image-thumb-overlay">
+                                <i class="ph-duotone ph-arrows-out-simple" style="width: 18px; height: 18px;"></i>
+                                Perbesar
+                            </span>
+                        </button>
+                    }
+                    else
+                    {
+                        <div class="p-4 text-muted small d-flex flex-column align-items-center text-center gap-2">
+                            <i style="width: 24px; height: 24px;" class="ph-duotone ph-image-broken opacity-50"></i>
+                            <span>Belum ada gambar portfolio.</span>
+                        </div>
+                    }
+                </div>
+            </section>
+
+            <section class="card">
+                <header class="card-header bg-transparent px-4 py-3">
+                    <h2 class="h6 fw-semibold mb-0">Detail &amp; Tautan</h2>
+                </header>
+                <div class="card-body px-4 py-3 d-flex flex-column gap-2 small">
+                    <div class="d-flex justify-content-between gap-2">
+                        <span class="text-muted">Klien</span>
+                        <span class="text-end fw-medium">@(string.IsNullOrWhiteSpace(items.ClientName) ? "-" : items.ClientName)</span>
+                    </div>
+                    <div class="d-flex justify-content-between gap-2">
+                        <span class="text-muted">Peran</span>
+                        <span class="text-end fw-medium">@(string.IsNullOrWhiteSpace(items.Role) ? "-" : items.Role)</span>
+                    </div>
+                    <div class="d-flex justify-content-between gap-2">
+                        <span class="text-muted">Status</span>
+                        <span class="text-end fw-medium">@items.Status</span>
+                    </div>
+                    @if (items.LiveOrRepoUrl is not null)
+                    {
+                        <div class="d-flex justify-content-between gap-2">
+                            <span class="text-muted">Live / Repo</span>
+                            <a href="@items.LiveOrRepoUrl" target="_blank" rel="noopener noreferrer" class="text-end text-truncate" style="max-width: 180px;">Buka tautan</a>
+                        </div>
+                    }
+                    @if (items.VideoDemoUrl is not null)
+                    {
+                        <div class="d-flex justify-content-between gap-2">
+                            <span class="text-muted">Video Demo</span>
+                            <a href="@items.VideoDemoUrl" target="_blank" rel="noopener noreferrer" class="text-end text-truncate" style="max-width: 180px;">Tonton video</a>
+                        </div>
+                    }
+                </div>
+            </section>
+
+            <section class="card">
+                <header class="card-header bg-transparent px-4 py-3">
+                    <h2 class="h6 fw-semibold mb-0">Info Pencatatan</h2>
+                </header>
+                <div class="card-body px-4 py-3 d-flex flex-column gap-2 small">
+                    <div class="d-flex justify-content-between gap-2">
+                        <span class="text-muted">Dibuat</span>
+                        <span class="text-end">@items.CreatedAt.ToLocalTime().ToString("dd MMM yyyy, HH:mm",
+                                                        idCulture)</span>
+                        </div>
+                        <div class="d-flex justify-content-between gap-2">
+                            <span class="text-muted">Diperbarui</span>
+                            <span class="text-end">
+                                @(items.UpdatedAt.HasValue
+                                    ? items.UpdatedAt.Value.ToLocalTime().ToString("dd MMM yyyy, HH:mm", idCulture)
+                                    : "-")
+                            </span>
+                        </div>
+                        <div class="d-flex justify-content-between align-items-center gap-2 pt-2 mt-1 border-top">
+                            <span class="text-muted">Kode ID</span>
+                            <code class="text-muted" style="font-size: 0.75rem;">@items.Id</code>
+                        </div>
+                    </div>
+                </section>
+            </aside>
+        </div>
+
+        @if (canDelete)
+        {
+            <div class="modal fade" id="deleteItemsModal" tabindex="-1" aria-labelledby="deleteItemsModalLabel"
+                 aria-hidden="true">
+                <div class="modal-dialog">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h5 class="modal-title fw-semibold" id="deleteItemsModalLabel">Hapus projek portfolio?</h5>
+                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
+                        </div>
+                        <div class="modal-body">
+                            Portfolio <strong>@items.Title</strong> akan dihapus. Tindakan ini tidak dapat dibatalkan.
+                        </div>
+                        <div class="modal-footer">
+                            <button type="button" class="btn btn-light" data-bs-dismiss="modal">Batal</button>
+                            <form id="deleteItemsForm" method="post" hx-boost="false" asp-page-handler="Delete"
+                                  asp-route-id="@items.Id">
+                                <button type="submit" class="btn btn-danger">Ya, hapus</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+
+        @if (hasImage)
+        {
+            <div class="modal fade" id="itemImageModal" style="margin-top: -2rem;" tabindex="-1" aria-hidden="true">
+                <div class="modal-dialog item-detail__image-dialog">
+                    <div class="modal-content item-detail__image-modal">
+                        <header class="modal-header bg-transparent p-3 gap-3">
+                            <div class="d-flex align-items-center gap-3">
+                                <span class="item-detail__section-icon">
+                                    <i class="ph-duotone ph-image"></i>
+                                </span>
+                                <div>
+                                    <h2 class="h5 fw-semibold mb-1">Gambar portfolio</h2>
+                                    <p class="text-muted mb-0" style="font-size: 0.9rem;">@items.Title</p>
+                                </div>
+                            </div>
+                            <button type="button" class="btn-close ms-auto" data-bs-dismiss="modal" aria-label="Tutup"></button>
+                        </header>
+                        <div class="modal-body p-3">
+                            <img src="@items.ImageUrl" alt="Gambar item @items.Title" class="item-detail__image-full" />
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+
+        @if (canEdit)
+        {
+            @await Html.PartialAsync(
+                "~/Pages/Shared/_FormDrawer.cshtml",
+                new FormDrawerViewModel
+                {
+                    Id = "updatePortfolioDrawer",
+                    Title = "Edit Portfolio",
+                    Handler = "Edit",
+                    Width = "540px",
+                    Multipart = true,
+                    OpenOnLoad = !ModelState.IsValid,
+                    BodyPartial = "Partials/_EditItemForm",
+                    BodyModel = Model
+                })
+        }
+    </div>
+
+    @section Scripts {
+
+    }

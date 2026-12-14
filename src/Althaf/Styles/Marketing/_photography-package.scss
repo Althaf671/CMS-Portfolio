@@ -1,0 +1,304 @@
+// ==================================================
+// Photography Packages (public list page)
+// Uses CSS custom properties from the design tokens (:root).
+// Compile to wwwroot/css/photography-packages.css
+// ==================================================
+
+@use "../tokens" as t;
+
+.packages-page {
+  // Large radius is local on purpose: :root maps --radius-container to 10px.
+  --pk-radius: 1.25rem;
+
+  // Must equal the real page background, it is used to "cut" the card corner.
+  --notch-bg: var(--color-background-body);
+
+  padding-block: var(--spacing-8) var(--spacing-16);
+  font-family: var(--font-family-base);
+  color: var(--color-text-primary);
+
+  // --- hero ------------------------------------------------------------
+  &__hero {
+    padding: clamp(1.5rem, 4vw, 3rem);
+    background: color-mix(in srgb, var(--color-accent) 12%, #fff);
+    border-radius: var(--pk-radius);
+  }
+
+  &__title {
+    margin: 0;
+    font-family: var(--font-family-heading);
+    font-size: clamp(2.25rem, 1.5rem + 3vw, 3.75rem);
+    font-weight: var(--font-weight-semibold);
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+  }
+
+  &__lead {
+    margin: 0;
+    font-size: clamp(1rem, 0.9rem + 0.4vw, 1.25rem);
+    line-height: 1.6;
+    color: var(--color-text-secondary);
+
+    @media (min-width: 992px) {
+      text-align: end;
+    }
+  }
+
+  &__chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacing-3);
+    margin: clamp(2rem, 5vw, 4rem) 0 0;
+    padding: 0;
+    list-style: none;
+
+    li {
+      padding: var(--spacing-2) var(--spacing-4);
+      font-size: var(--font-size-base);
+      color: var(--color-text-primary);
+      background: rgba(255, 255, 255, 0.5);
+      border: 1px solid color-mix(in srgb, var(--color-accent) 40%, transparent);
+      border-radius: var(--radius-inner);
+    }
+  }
+
+  // --- toolbar ---------------------------------------------------------
+  &__toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-block: var(--spacing-10) var(--spacing-6);
+    padding-top: var(--spacing-5);
+    border-top: 1px solid var(--color-border-emphasized);
+  }
+
+  &__count {
+    font-size: var(--font-size-md);
+    color: var(--color-text-secondary);
+  }
+
+  &__empty {
+    margin-top: var(--spacing-10);
+    padding: var(--spacing-12) var(--spacing-6);
+    text-align: center;
+    color: var(--color-text-secondary);
+    background: var(--color-background-card);
+    border: 1px solid var(--color-border);
+    border-radius: var(--pk-radius);
+  }
+}
+
+// ==================================================
+// Card
+// ==================================================
+
+.package-card {
+  --notch-size: 4.75rem; // button wrapper (the cut-out)
+  --notch-radius: 1.25rem;
+
+  position: relative; // anchor for .stretched-link and the notch
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: var(--spacing-5) var(--spacing-5) 0;
+  overflow: hidden;
+  background: var(--color-background-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--pk-radius);
+  transition:
+    transform var(--motion-medium) var(--easing-standard),
+    box-shadow var(--motion-medium) var(--easing-standard);
+
+  // --- media (organic blob) -------------------------------------------
+  &__media {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    aspect-ratio: 16 / 11;
+    overflow: hidden;
+    color: rgba(255, 255, 255, 0.9);
+    background: linear-gradient(
+      135deg,
+      var(--color-accent),
+      color-mix(in srgb, var(--color-accent) 65%, #000)
+    );
+    transition: border-radius var(--motion-slow) var(--easing-standard);
+    border-radius: 8px;
+  }
+
+  &__image {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  // --- body ------------------------------------------------------------
+  &__body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    padding-top: var(--spacing-5);
+  }
+
+  &__eyebrow {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--spacing-3);
+    margin-bottom: var(--spacing-3);
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-medium);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-text-secondary);
+  }
+
+  &__status {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--spacing-2);
+  }
+
+  &__dot {
+    width: 0.5rem;
+    height: 0.5rem;
+    background: var(--color-accent);
+    border-radius: var(--radius-full);
+  }
+
+  &__title {
+    margin: 0 0 var(--spacing-2);
+    font-family: var(--font-family-heading);
+    font-size: var(--font-size-heading-md);
+    font-weight: var(--font-weight-semibold);
+    line-height: var(--line-height-tight);
+    letter-spacing: -0.01em;
+  }
+
+  &__link {
+    color: inherit;
+    text-decoration: none;
+
+    &:focus-visible {
+      outline: 2px solid var(--color-accent);
+      outline-offset: -2px;
+      border-radius: var(--pk-radius);
+    }
+  }
+
+  &__description {
+    margin: 0 0 var(--spacing-5);
+    font-size: var(--font-size-md);
+    line-height: var(--line-height-base);
+    color: var(--color-text-secondary);
+
+    // clamp to 2 lines so every card keeps a similar height
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    overflow: hidden;
+  }
+
+  &__inclusions {
+    margin: 0 0 var(--spacing-5);
+    padding: var(--spacing-4) 0 0;
+    list-style: none;
+    font-size: var(--font-size-md);
+    border-top: 1px solid var(--color-border-emphasized);
+
+    li {
+      position: relative;
+      padding-left: 2rem;
+      line-height: 1.25rem;
+
+      & + li {
+        margin-top: var(--spacing-3);
+      }
+
+      // round check badge
+      &::before {
+        content: "✓";
+        position: absolute;
+        top: 0;
+        left: 0;
+        display: grid;
+        place-items: center;
+        width: 1.25rem;
+        height: 1.25rem;
+        font-size: 0.7rem;
+        font-weight: var(--font-weight-bold);
+        color: var(--color-on-accent);
+        background: var(--color-accent);
+        border-radius: var(--radius-full);
+      }
+    }
+  }
+
+  &__more {
+    color: var(--color-text-secondary);
+
+    &::before {
+      content: none !important;
+    }
+  }
+
+  // --- footer (price sits left of the notch) ---------------------------
+  &__footer {
+    display: flex;
+    align-items: center;
+    min-height: var(--notch-size);
+    margin-top: auto;
+    padding-right: calc(var(--notch-size) + var(--spacing-2));
+  }
+
+  &__price {
+    font-size: var(--font-size-heading-sm);
+    font-weight: var(--font-weight-bold);
+    letter-spacing: -0.01em;
+  }
+
+  // --- notch + arrow button --------------------------------------------
+  &__action {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    display: grid;
+    place-items: center;
+    width: var(--notch-size);
+    height: var(--notch-size);
+
+  }
+
+  &__arrow {
+    display: grid;
+    place-items: center;
+    width: 3.25rem;
+    height: 3.25rem;
+    color: var(--color-on-accent);
+    background: var(--color-accent);
+    border-radius: var(--radius-full);
+    transition: background-color var(--motion-medium) var(--easing-standard);
+
+    svg {
+      transition: transform var(--motion-medium) var(--easing-standard);
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .package-card,
+  .package-card__media,
+  .package-card__arrow,
+  .package-card__arrow svg {
+    transition: none;
+  }
+
+  .package-card:hover,
+  .package-card:focus-within {
+    transform: none;
+  }
+}

@@ -1,0 +1,78 @@
+@*
+    Barcelle
+    Copyright (c) 2026
+    Modification, redistribution, and commercial use are prohibited.
+*@
+
+@page "/admin/dashboard/settings/auth/sessions"
+@model Althaf.Web.Pages.Admin.Settings.Auth.ActiveSessionsModel
+
+@{
+    ViewData["Title"] = "Sesi Aktif";
+    ViewData["BreadcrumbLast"] = "Sesi Aktif";
+}
+
+<div class="item-detail d-flex flex-column gap-4">
+
+    <div>
+        <a href="/admin/dashboard/settings/auth" hx-boost="false"
+           class="btn bg-white border d-inline-flex align-items-center gap-2">
+            <i class="ph-duotone ph-arrow-left" style="width: 16px; height: 16px;"></i>
+            <span>Kembali</span>
+        </a>
+    </div>
+
+    <div class="row g-4">
+        <div class="col-12 col-xl-8">
+            <section class="card shadow-sm border rounded-4 overflow-hidden">
+                <header
+                    class="card-header bg-transparent p-3 p-md-4 d-flex align-items-center justify-content-between gap-3">
+                    <div class="d-flex align-items-center gap-3">
+                        <span class="item-detail__section-icon"><i class="ph-duotone ph-devices"></i></span>
+                        <div>
+                            <h1 class="h5 fw-semibold mb-1">Sesi Aktif</h1>
+                            <p class="text-muted small mb-0">Daftar perangkat yang saat ini masuk menggunakan akun Anda.
+                            </p>
+                        </div>
+                    </div>
+                    <button type="button" class="btn btn-sm btn-danger" disabled>
+                        Akhiri semua sesi
+                    </button>
+                </header>
+
+                <div class="card-body p-4 d-flex flex-column align-items-center justify-content-center text-center text-muted small gap-2"
+                     style="min-height: 220px;">
+                    <i class="ph-duotone ph-laptop" style="width: 28px; height: 28px;"></i>
+                    <span>Daftar sesi aktif (IP, waktu masuk, perangkat, dan tombol akhiri sesi) masih dalam
+                        pengembangan.</span>
+                    </div>
+                </section>
+            </div>
+
+            <aside class="col-12 col-xl-4">
+                <section class="card shadow-sm border rounded-4 overflow-hidden">
+                    <header class="card-header bg-transparent p-3 p-md-4">
+                        <div class="d-flex align-items-center gap-3">
+                            <span class="item-detail__section-icon"><i class="ph-duotone ph-info"></i></span>
+                            <div>
+                                <h2 class="h6 fw-semibold mb-0">Tentang Sesi Aktif</h2>
+                                <p class="text-muted small mb-0">Kontrol akses perangkat.</p>
+                            </div>
+                        </div>
+                    </header>
+                    <div class="card-body p-4 d-flex flex-column gap-3 small text-muted">
+                        <p class="mb-0">
+                            Setiap kali Anda masuk dari komputer atau ponsel, sistem mencatat detail sesi seperti
+                            <strong>perangkat/browser</strong>, <strong>alamat IP</strong>, dan <strong>waktu
+                            masuk</strong>.
+                        </p>
+                        <p class="mb-0">
+                            Jika Anda melihat perangkat yang tidak dikenal atau lupa keluar di komputer lain, gunakan tombol
+                            <strong>Akhiri sesi</strong> untuk langsung memutus akses perangkat tersebut.
+                        </p>
+                    </div>
+                </section>
+            </aside>
+        </div>
+
+    </div>

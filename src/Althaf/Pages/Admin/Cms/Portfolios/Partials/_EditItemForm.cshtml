@@ -1,0 +1,244 @@
+@using Althaf.Web.Modules.Portfolios.Common.Enums
+@using Althaf.Web.SharedKernel.Models.Views
+@model Althaf.Web.Pages.Admin.Cms.Portfolios.PortfolioProjectDetailModel
+
+<div class="d-flex flex-column gap-4">
+    <div asp-validation-summary="ModelOnly" class="text-danger small"></div>
+
+    @* ---- Section 1: informasi projek ---- *@
+    <section class="form-section">
+        <header class="form-section__header">
+            <span class="form-section__icon"><i class="ph-duotone ph-image"></i></span>
+            <div>
+                <h6 class="form-section__title">Informasi projek</h6>
+                <p class="form-section__desc">Judul, slug, kategori, tagline, dan status projek.</p>
+            </div>
+        </header>
+
+        <div class="form-section__body">
+            <div>
+                <label asp-for="EditRequest.PortfolioCategoryId" class="form-label"></label>
+                @await Html.PartialAsync("~/Pages/Shared/_Dropdown.cshtml", new DropdownViewModel
+                {
+                    Name = "EditRequest.PortfolioCategoryId",
+                    SelectedValue = Model.EditRequest.PortfolioCategoryId,
+                    Placeholder = "Pilih kategori",
+                    SearchPlaceholder = "Cari kategori...",
+                    Items = Model.CategoryOptions.Select(o => new DropdownItem
+                    {
+                        Value = o.Value,
+                        Label = o.Text
+                    }).ToList()
+                })
+                <span asp-validation-for="EditRequest.PortfolioCategoryId" class="text-danger small"></span>
+            </div>
+
+            <div>
+                <label asp-for="EditRequest.Title" class="form-label required"></label>
+                <input asp-for="EditRequest.Title" placeholder="Masukan judul projek" class="form-control" />
+                <span asp-validation-for="EditRequest.Title" class="text-danger small"></span>
+            </div>
+
+            <div class="row g-3">
+                <div class="col-md-7">
+                    <label asp-for="EditRequest.Slug" class="form-label required"></label>
+                    <input asp-for="EditRequest.Slug" placeholder="cth: hris-enterprise" class="form-control" />
+                    <span asp-validation-for="EditRequest.Slug" class="text-danger small"></span>
+                </div>
+                <div class="col-md-5">
+                    <label asp-for="EditRequest.DisplayOrder" class="form-label required"></label>
+                    <input asp-for="EditRequest.DisplayOrder" type="number" min="0" class="form-control" />
+                    <span asp-validation-for="EditRequest.DisplayOrder" class="text-danger small"></span>
+                </div>
+            </div>
+
+            <div>
+                <label asp-for="EditRequest.Tagline" class="form-label required"></label>
+                <input asp-for="EditRequest.Tagline" placeholder="Ringkasan satu kalimat tentang projek" class="form-control" />
+                <span asp-validation-for="EditRequest.Tagline" class="text-danger small"></span>
+            </div>
+
+            <div class="row g-3">
+                <div class="col-md-4">
+                    <label asp-for="EditRequest.Status" class="form-label"></label>
+                    @await Html.PartialAsync("~/Pages/Shared/_Dropdown.cshtml", new DropdownViewModel
+                    {
+                        Name = "EditRequest.Status",
+                        SelectedValue = Model.EditRequest.Status.ToString(),
+                        Placeholder = "Pilih status",
+                        Searchable = false,
+                        Items = Enum.GetNames<ProjectStatus>().Select(s => new DropdownItem { Value = s, Label = s }).ToList()
+                    })
+                    <span asp-validation-for="EditRequest.Status" class="text-danger small"></span>
+                </div>
+                <div class="col-md-4">
+                    <label asp-for="EditRequest.IsFeatured" class="form-label"></label>
+                    @await Html.PartialAsync("~/Pages/Shared/_Dropdown.cshtml", new DropdownViewModel
+                    {
+                        Name = "EditRequest.IsFeatured",
+                        SelectedValue = Model.EditRequest.IsFeatured.ToString().ToLowerInvariant(),
+                        Placeholder = "Unggulan",
+                        Searchable = false,
+                        Items =
+                        [
+                            new() { Value = "false", Label = "Tidak" },
+                            new() { Value = "true", Label = "Ya" }
+                        ]
+                    })
+                    <span asp-validation-for="EditRequest.IsFeatured" class="text-danger small"></span>
+                </div>
+                <div class="col-md-4">
+                    <label asp-for="EditRequest.IsPublished" class="form-label"></label>
+                    @await Html.PartialAsync("~/Pages/Shared/_Dropdown.cshtml", new DropdownViewModel
+                    {
+                        Name = "EditRequest.IsPublished",
+                        SelectedValue = Model.EditRequest.IsPublished?.ToString().ToLowerInvariant(),
+                        Placeholder = "Publikasi",
+                        Searchable = false,
+                        Items =
+                        [
+                            new() { Value = "true", Label = "Dipublikasi" },
+                            new() { Value = "false", Label = "Draft" }
+                        ]
+                    })
+                    <span asp-validation-for="EditRequest.IsPublished" class="text-danger small"></span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    @* ---- Section 2: teknis, klien & timeline ---- *@
+    <section class="form-section">
+        <header class="form-section__header">
+            <span class="form-section__icon"><i class="ph-duotone ph-briefcase"></i></span>
+            <div>
+                <h6 class="form-section__title">Teknis, klien &amp; timeline</h6>
+                <p class="form-section__desc">Klien, peran, tech stack, tautan, dan tanggal pengerjaan.</p>
+            </div>
+        </header>
+
+        <div class="form-section__body">
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <label asp-for="EditRequest.ClientName" class="form-label"></label>
+                    <input asp-for="EditRequest.ClientName" placeholder="cth: PT Maju Jaya / Personal" class="form-control" />
+                    <span asp-validation-for="EditRequest.ClientName" class="text-danger small"></span>
+                </div>
+                <div class="col-md-6">
+                    <label asp-for="EditRequest.Role" class="form-label required"></label>
+                    <input asp-for="EditRequest.Role" placeholder="cth: Full-Stack Developer" class="form-control" />
+                    <span asp-validation-for="EditRequest.Role" class="text-danger small"></span>
+                </div>
+            </div>
+
+            <div data-list-field data-name="EditRequest.TechStack"
+                 data-values="@System.Text.Json.JsonSerializer.Serialize(Model.EditRequest.TechStack)"
+                 data-placeholder="Ketik tech stack lalu Enter (cth: .NET 10)">
+                <label asp-for="EditRequest.TechStack" class="form-label"></label>
+                <div data-list-items></div>
+                <span asp-validation-for="EditRequest.TechStack" class="text-danger small"></span>
+            </div>
+
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <label asp-for="EditRequest.LiveOrRepoUrl" class="form-label"></label>
+                    <input asp-for="EditRequest.LiveOrRepoUrl" type="url" placeholder="https://..." class="form-control" />
+                    <span asp-validation-for="EditRequest.LiveOrRepoUrl" class="text-danger small"></span>
+                </div>
+                <div class="col-md-6">
+                    <label asp-for="EditRequest.VideoDemoUrl" class="form-label"></label>
+                    <input asp-for="EditRequest.VideoDemoUrl" type="url" placeholder="https://..." class="form-control" />
+                    <span asp-validation-for="EditRequest.VideoDemoUrl" class="text-danger small"></span>
+                </div>
+            </div>
+
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <label asp-for="EditRequest.StartedAt" class="form-label"></label>
+                    <input asp-for="EditRequest.StartedAt" type="date" class="form-control" />
+                    <span asp-validation-for="EditRequest.StartedAt" class="text-danger small"></span>
+                </div>
+                <div class="col-md-6">
+                    <label asp-for="EditRequest.CompletedAt" class="form-label"></label>
+                    <input asp-for="EditRequest.CompletedAt" type="date" class="form-control" />
+                    <span asp-validation-for="EditRequest.CompletedAt" class="text-danger small"></span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    @* ---- Section 3: konten rich text ---- *@
+    <section class="form-section">
+        <header class="form-section__header">
+            <span class="form-section__icon"><i class="ph-duotone ph-newspaper"></i></span>
+            <div>
+                <h6 class="form-section__title">Konten projek</h6>
+                <p class="form-section__desc">Deskripsi utama, fitur unggulan, dan studi kasus.</p>
+            </div>
+        </header>
+
+        <div class="form-section__body">
+            <div>
+                <label asp-for="EditRequest.Description" class="form-label required"></label>
+                <textarea asp-for="EditRequest.Description" data-richtext placeholder="Tulis deskripsi projek" class="form-control" rows="4"></textarea>
+                <span asp-validation-for="EditRequest.Description" class="text-danger small"></span>
+            </div>
+
+            <div>
+                <label asp-for="EditRequest.KeyFeatures" class="form-label"></label>
+                <textarea asp-for="EditRequest.KeyFeatures" data-richtext placeholder="Daftar fitur utama yang dibangun" class="form-control" rows="4"></textarea>
+                <span asp-validation-for="EditRequest.KeyFeatures" class="text-danger small"></span>
+            </div>
+
+            <div>
+                <label asp-for="EditRequest.CaseStudy" class="form-label"></label>
+                <textarea asp-for="EditRequest.CaseStudy" data-richtext placeholder="Tantangan, solusi, dan dampak projek" class="form-control" rows="4"></textarea>
+                <span asp-validation-for="EditRequest.CaseStudy" class="text-danger small"></span>
+            </div>
+        </div>
+    </section>
+
+    @* ---- Section 4: SEO ---- *@
+    <section class="form-section">
+        <header class="form-section__header">
+            <span class="form-section__icon"><i class="ph-duotone ph-globe"></i></span>
+            <div>
+                <h6 class="form-section__title">SEO &amp; Metadata</h6>
+                <p class="form-section__desc">Judul dan deskripsi meta untuk mesin pencari.</p>
+            </div>
+        </header>
+
+        <div class="form-section__body">
+            <div>
+                <label asp-for="EditRequest.MetaTitle" class="form-label required"></label>
+                <input asp-for="EditRequest.MetaTitle" placeholder="Judul SEO projek" class="form-control" />
+                <span asp-validation-for="EditRequest.MetaTitle" class="text-danger small"></span>
+            </div>
+
+            <div>
+                <label asp-for="EditRequest.MetaDescription" class="form-label required"></label>
+                <textarea asp-for="EditRequest.MetaDescription" placeholder="Deskripsi singkat untuk mesin pencari" class="form-control" rows="3"></textarea>
+                <span asp-validation-for="EditRequest.MetaDescription" class="text-danger small"></span>
+            </div>
+        </div>
+    </section>
+
+    @* ---- Section 5: foto projek ---- *@
+    <section class="form-section">
+        <header class="form-section__header">
+            <span class="form-section__icon"><i class="ph-duotone ph-camera"></i></span>
+            <div>
+                <h6 class="form-section__title">Foto projek</h6>
+                <p class="form-section__desc">Unggah gambar baru jika ingin mengganti foto projek.</p>
+            </div>
+        </header>
+
+        <div class="form-section__body">
+            <div>
+                <label asp-for="EditRequest.ImageFile" class="form-label"></label>
+                <input asp-for="EditRequest.ImageFile" type="file" accept="image/*" class="form-control" />
+                <span asp-validation-for="EditRequest.ImageFile" class="text-danger small"></span>
+            </div>
+        </div>
+    </section>
+</div>

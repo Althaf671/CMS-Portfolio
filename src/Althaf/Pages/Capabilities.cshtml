@@ -1,0 +1,54 @@
+@page
+@model Althaf.Web.Pages.CapabilitiesModel
+@{
+    Layout = "_PublicLayout";
+    ViewData["PageName"] = "capabilities";
+    ViewData["Title"] = "Jasa Pembuatan Website Padang – Harga & Estimasi | Althaf Mulya";
+    ViewData["Description"] = "Daftar jasa pembuatan website di Padang: landing page, CMS, sistem informasi, HRIS, e-commerce, dan backend API. Lengkap dengan tech stack, estimasi biaya, dan durasi.";
+    ViewData["Canonical"] = "https://althaf-profile.my.id/capabilities";
+}
+
+<!-- Capabilities Table -->
+<section class="py-5 border-bottom" aria-labelledby="capabilities-title">
+    <div class="container py-lg-4">
+        <div class="mb-5 col-lg-8">
+            <h1 id="capabilities-title" class="h2 fw-semibold mb-2"></h1>
+            <p id="capabilities-lead" class="text-secondary mb-0"></p>
+        </div>
+
+        <div class="table-responsive border rounded-4 shadow-sm bg-white" tabindex="0" role="region" aria-label="Tabel capabilities">
+            <table id="capabilities-table" class="table table-hover align-middle mb-0">
+                <caption id="capabilities-caption" class="visually-hidden"></caption>
+                <thead class="table-light">
+                    <tr id="capabilities-head"></tr>
+                </thead>
+            </table>
+        </div>
+
+        <p id="capabilities-note" class="small text-secondary mt-3 mb-0"></p>
+    </div>
+</section>
+
+<!-- FAQ (Bootstrap 5 Accordion) -->
+<section class="py-5 border-bottom" aria-labelledby="faq-title">
+    <div class="container py-lg-4">
+        <div class="d-flex align-items-center justify-content-between mb-4">
+            <h2 id="faq-title" class="h4 fw-medium mb-0"></h2>
+        </div>
+
+        <div id="faq-list" class="accordion"></div>
+    </div>
+</section>
+
+<!-- CTA Contact -->
+<section id="contact" class="py-5">
+    <div class="container py-lg-5 text-center">
+        <h2 class="h3 fw-medium mb-2">Sudah menemukan pilihan mu?</h2>
+        <p class="text-secondary mb-4">
+            Hubungi aku dan tulis detail yang kamu inginkan.
+        </p>
+        <a asp-page="/Contact" class="btn btn-dark btn-lg rounded-pill px-5">
+            Let's start it <span aria-hidden="true">→</span>
+        </a>
+    </div>
+</section>

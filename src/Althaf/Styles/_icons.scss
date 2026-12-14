@@ -1,0 +1,23 @@
+.ph,
+.ph-duotone {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+    font-size: 18px;
+    flex-shrink: 0;
+}
+
+.app-header .ph-duotone.ph-shield-check,
+.ph-duotone[class*="ph-arrow"],
+.ph-duotone[class*="ph-caret"],
+.data-table .ph-duotone,
+.dt-container .ph-duotone {
+    font-size: 14px;
+}
+
+.ph-duotone.ph-caret-right {
+    width: 18px;
+    height: 18px;
+    color: var(--bs-btn-color);
+}

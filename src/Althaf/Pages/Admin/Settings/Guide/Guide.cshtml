@@ -1,0 +1,147 @@
+@*
+    Barcelle
+    Copyright (c) 2026
+    Modification, redistribution, and commercial use are prohibited.
+*@
+
+@page "/admin/dashboard/settings/guide"
+@model Althaf.Web.Pages.Admin.Settings.Guide.GuideModel
+
+@{
+    ViewData["Title"] = $"Panduan — {Model.ActiveTopic.Title}";
+    ViewData["BreadcrumbLast"] = Model.ActiveTopic.Title;
+    var groups = Model.AllTopics.GroupBy(t => t.Group).ToList();
+}
+
+<div class="guide-page d-flex flex-column gap-4">
+
+    <header class="d-flex align-items-center justify-content-between gap-3 flex-wrap pb-3 border-bottom">
+        <div class="d-flex flex-column gap-1">
+            <h1 class="h4 fw-semibold mb-0">Panduan Dashboard</h1>
+            <p class="text-muted mb-0" style="font-size: 0.85rem;">
+                Dokumentasi singkat penggunaan fitur dan alur kerja di Barcelle.
+            </p>
+        </div>
+        <a href="/admin/dashboard/settings" hx-boost="false"
+           class="btn bg-white border d-inline-flex align-items-center gap-2">
+            <i class="ph-duotone ph-arrow-left" style="width: 16px; height: 16px;"></i>
+            <span>Kembali ke Pengaturan</span>
+        </a>
+    </header>
+
+    <div class="row g-4 align-items-start">
+        @* Sidebar navigasi dokumentasi *@
+        <aside class="col-12 col-lg-4 col-xl-3 guide-page__sidebar">
+            <nav class="card shadow-sm border rounded-4 p-3 d-flex flex-column gap-3" aria-label="Navigasi panduan">
+                <input type="search" class="form-control form-control-sm" placeholder="Cari topik panduan..."
+                       aria-label="Cari topik panduan" data-guide-search />
+
+                @foreach (var group in groups)
+                {
+                    <div class="d-flex flex-column gap-1" data-guide-group>
+                        <div class="text-uppercase text-muted fw-regular px-2 mb-1"
+                             style="font-size: 0.68rem; letter-spacing: 0.05em;">
+                            @group.Key
+                        </div>
+                        @foreach (var topic in group)
+                        {
+                            var isActive = topic.Slug == Model.ActiveTopic.Slug;
+                            <a href="/admin/dashboard/settings/guide?section=@Uri.EscapeDataString(topic.Slug)" hx-boost="false"
+                               data-guide-item
+                               data-guide-text="@($"{topic.Title} {topic.Summary} {topic.Group}".ToLowerInvariant())"
+                               class="d-flex align-items-center gap-2 px-2 py-2 rounded-3 text-decoration-none small @(isActive ? "fw-regular text-white" : "text-body")"
+                               style="@(isActive ? "background-color: var(--color-accent);" : "")">
+                                <i class="ph-duotone ph-@topic.Icon" style="width: 15px; height: 15px; flex-shrink: 0;"></i>
+                                <span>@topic.Title</span>
+                            </a>
+                        }
+                    </div>
+                }
+
+                <div class="d-none text-muted small text-center py-2" data-guide-empty>
+                    Topik tidak ditemukan.
+                </div>
+            </nav>
+        </aside>
+
+        @* Konten panduan *@
+        <article class="col-12 col-lg-8 col-xl-9">
+            <section class="card shadow-sm border rounded-4 overflow-hidden">
+                <header class="card-header bg-transparent px-4 py-3">
+                    <div class="d-flex align-items-center gap-4">
+                        <span class="item-detail__section-icon">
+                            <i class="ph-duotone ph-@Model.ActiveTopic.Icon"></i>
+                        </span>
+                        <div>
+                            <div class="text-uppercase text-muted fw-semibold"
+                                 style="font-size: 0.68rem; letter-spacing: 0.04em;">
+                                @Model.ActiveTopic.Group
+                            </div>
+                            <h2 class="h5 fw-semibold mb-0">@Model.ActiveTopic.Title</h2>
+                        </div>
+                    </div>
+                </header>
+
+                <div class="card-body p-4 guide-content">
+                    @Html.Raw(Model.SanitizedContent)
+                </div>
+
+                <footer
+                    class="card-footer bg-body-tertiary px-4 py-3 d-flex justify-content-between align-items-center gap-2">
+                    @if (Model.PreviousTopic is not null)
+                    {
+                        <a href="/admin/dashboard/settings/guide?section=@Uri.EscapeDataString(Model.PreviousTopic.Slug)"
+                           hx-boost="false" class="btn btn-sm bg-white border d-inline-flex align-items-center gap-2">
+                            <i class="ph-duotone ph-arrow-left" style="width: 14px; height: 14px;"></i>
+                            <span>@Model.PreviousTopic.Title</span>
+                        </a>
+                    }
+                    else
+                    {
+                        <span></span>
+                    }
+
+                    @if (Model.NextTopic is not null)
+                    {
+                        <a href="/admin/dashboard/settings/guide?section=@Uri.EscapeDataString(Model.NextTopic.Slug)"
+                           hx-boost="false" class="btn btn-sm bg-white border d-inline-flex align-items-center gap-2">
+                            <span>@Model.NextTopic.Title</span>
+                            <i class="ph-duotone ph-arrow-right" style="width: 14px; height: 14px;"></i>
+                        </a>
+                    }
+                </footer>
+            </section>
+        </article>
+    </div>
+
+</div>
+
+@section Scripts {
+    <script>
+        (() => {
+            const input = document.querySelector("[data-guide-search]");
+            const items = [...document.querySelectorAll("[data-guide-item]")];
+            const groups = [...document.querySelectorAll("[data-guide-group]")];
+            const empty = document.querySelector("[data-guide-empty]");
+            if (!input || !items.length) return;
+
+            input.addEventListener("input", () => {
+                const q = input.value.trim().toLowerCase();
+                let visible = 0;
+
+                items.forEach(el => {
+                    const match = !q || (el.dataset.guideText || "").includes(q);
+                    el.classList.toggle("d-none", !match);
+                    if (match) visible++;
+                });
+
+                groups.forEach(g => {
+                    const hasVisible = g.querySelector("[data-guide-item]:not(.d-none)") !== null;
+                    g.classList.toggle("d-none", !hasVisible);
+                });
+
+                if (empty) empty.classList.toggle("d-none", visible > 0);
+            });
+        })();
+    </script>
+}

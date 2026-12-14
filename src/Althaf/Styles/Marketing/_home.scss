@@ -1,0 +1,253 @@
+//==================//
+// MARKETING HOME   //
+//==================//
+
+.barcelle-home {
+  --home-bg: #f8f7f4;
+  --home-surface: #ffffff;
+  --home-ink: #1e1e1c;
+  --home-muted: #5c5b57;
+  --home-border: rgba(30, 30, 28, 0.1);
+  --home-accent: var(--color-accent, #3A76F0);
+  --home-accent-dark: #486b55;
+
+  background-color: var(--home-bg);
+  color: var(--home-ink);
+  min-height: 100vh;
+
+  // Navbar
+  &__nav {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background-color: var(--home-bg);
+    border-bottom: 1px solid var(--home-border);
+  }
+
+  &__brand {
+    font-size: 1.15rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--home-ink);
+    text-decoration: none;
+  }
+
+  &__nav-link {
+    font-size: 0.9rem;
+    color: var(--home-muted);
+    text-decoration: none;
+    transition: color 0.15s ease;
+
+    &:hover {
+      color: var(--home-ink);
+    }
+  }
+
+  // Eyebrow & Headings
+  &__eyebrow {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--home-accent);
+  }
+
+  &__hero {
+    padding: clamp(3.5rem, 7vw, 6.5rem) 0 clamp(3rem, 6vw, 5.5rem);
+  }
+
+  &__title {
+    font-size: clamp(2.1rem, 4.5vw, 3.5rem);
+    font-weight: 600;
+    line-height: 1.12;
+    letter-spacing: -0.03em;
+    color: var(--home-ink);
+  }
+
+  &__lead {
+    font-size: 1.05rem;
+    line-height: 1.7;
+    color: var(--home-muted);
+    max-width: 50ch;
+  }
+
+  &__hero-frame {
+    position: relative;
+    border-radius: 0.75rem;
+    overflow: hidden;
+    background-color: #e9e6de;
+    aspect-ratio: 4 / 5;
+    border: 1px solid var(--home-border);
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+  }
+
+  &__hero-caption {
+    position: absolute;
+    left: 1rem;
+    right: 1rem;
+    bottom: 1rem;
+    background: var(--home-surface);
+    border: 1px solid var(--home-border);
+    border-radius: 0.5rem;
+    padding: 0.75rem 1rem;
+    font-size: 0.82rem;
+    color: var(--home-muted);
+  }
+
+  &__facts {
+    border-top: 1px solid var(--home-border);
+    padding-top: 1.5rem;
+  }
+
+  &__fact-val {
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: var(--home-ink);
+  }
+
+  &__fact-label {
+    font-size: 0.8rem;
+    color: var(--home-muted);
+  }
+
+  // Section spacing rhythm (deliberately varied)
+  &__section {
+    padding: clamp(3.5rem, 6vw, 5.5rem) 0;
+    border-top: 1px solid var(--home-border);
+
+    &--surface {
+      background-color: var(--home-surface);
+    }
+  }
+
+  // Flagship + supporting services
+  &__flagship {
+    background-color: var(--home-surface);
+    border: 1px solid var(--home-border);
+    border-radius: 0.75rem;
+    padding: 2rem;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  &__service-row {
+    background-color: var(--home-surface);
+    border: 1px solid var(--home-border);
+    border-radius: 0.625rem;
+    padding: 1.25rem 1.5rem;
+    transition: border-color 0.15s ease;
+
+    &:hover {
+      border-color: rgba(93, 134, 108, 0.5);
+    }
+  }
+
+  // Why us numbered list
+  &__principle {
+    padding: 1.5rem 0;
+    border-bottom: 1px solid var(--home-border);
+
+    &:first-child {
+      padding-top: 0;
+    }
+
+    &:last-child {
+      border-bottom: 0;
+      padding-bottom: 0;
+    }
+  }
+
+  &__principle-num {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--home-accent);
+    font-variant-numeric: tabular-nums;
+  }
+
+  // Portfolio strip
+  &__gallery-frame {
+    border-radius: 0.625rem;
+    overflow: hidden;
+    background-color: #e9e6de;
+    border: 1px solid var(--home-border);
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    &--tall {
+      aspect-ratio: 4 / 5;
+    }
+
+    &--wide {
+      aspect-ratio: 4 / 3;
+    }
+  }
+
+  // Testimonials
+  &__quote-featured {
+    background-color: var(--home-surface);
+    border: 1px solid var(--home-border);
+    border-radius: 0.75rem;
+    padding: 2rem;
+    height: 100%;
+  }
+
+  &__quote-text {
+    font-size: 1.1rem;
+    line-height: 1.65;
+    color: var(--home-ink);
+  }
+
+  &__quote-compact {
+    background-color: var(--home-surface);
+    border: 1px solid var(--home-border);
+    border-radius: 0.625rem;
+    padding: 1.5rem;
+  }
+
+  // Closing CTA band
+  &__cta {
+    background-color: var(--home-accent);
+    color: #ffffff;
+    border-radius: 0.875rem;
+    padding: clamp(2.25rem, 5vw, 3.75rem);
+  }
+
+  &__cta-btn {
+    background-color: #ffffff;
+    color: var(--home-ink);
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    font-weight: 600;
+    padding: 0.65rem 1.35rem;
+    border-radius: 0.5rem;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    transition: opacity 0.15s ease;
+
+    &:hover {
+      opacity: 0.92;
+      color: var(--home-ink);
+    }
+  }
+
+  &__footer {
+    border-top: 1px solid var(--home-border);
+    padding: 2rem 0;
+    font-size: 0.85rem;
+    color: var(--home-muted);
+  }
+}

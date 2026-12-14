@@ -1,0 +1,148 @@
+@page
+@model Althaf.Web.Pages.ContactModel
+@{
+    Layout = "_PublicLayout";
+    ViewData["PageName"] = "contact";
+    ViewData["IsDark"] = true;
+    ViewData["Title"] = "Hubungi Web Developer Padang | Althaf Mulya";
+    ViewData["Description"] = "Hubungi Althaf Mulya untuk konsultasi pembuatan website atau aplikasi. Ceritakan kebutuhanmu, dapatkan estimasi biaya dan durasi.";
+    ViewData["Canonical"] = "https://althaf-profile.my.id/contact";
+}
+
+<!-- Breadcrumb -->
+<div class="border-bottom border-secondary py-2">
+    <div class="container">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb mb-0 small">
+                <li class="breadcrumb-item"><a asp-page="/Index" class="text-decoration-none text-secondary">Home</a></li>
+                <li class="breadcrumb-item active text-light fw-medium" aria-current="page">Contact</li>
+            </ol>
+        </nav>
+    </div>
+</div>
+
+<section class="py-5" aria-labelledby="contact-title">
+    <div class="container py-lg-4">
+        <div class="row g-5">
+            <!-- Left: Contact Information + Google Maps Embed -->
+            <div class="col-12 col-lg-5">
+                <h1 id="contact-title" class="h2 fw-semibold mb-3">Mari <span class="text-secondary">Berbincang</span></h1>
+                <p id="contact-intro" class="text-secondary mb-4">
+                    Ceritakan kebutuhan website, CMS, atau sistem informasi yang ingin kamu bangun.
+                </p>
+
+                <dl class="row g-3 mb-4">
+                    <div class="col-12">
+                        <dt class="small text-uppercase text-secondary fw-semibold mb-1">Alamat</dt>
+                        <dd id="contact-location" class="text-light mb-0">Padang, Sumatera Barat, Indonesia</dd>
+                    </div>
+                    <div class="col-12">
+                        <dt class="small text-uppercase text-secondary fw-semibold mb-1">Nomor Telepon / WhatsApp</dt>
+                        <dd class="mb-0">
+                            <a href="tel:+6282260902732" class="link-light text-decoration-none">+62 822-6090-2732</a>
+                        </dd>
+                    </div>
+                    <div class="col-12">
+                        <dt class="small text-uppercase text-secondary fw-semibold mb-1">Email</dt>
+                        <dd class="mb-0">
+                            <a id="contact-email" href="mailto:althafmain@gmail.com" class="link-light text-decoration-none">althafmain@gmail.com</a>
+                        </dd>
+                    </div>
+                    <div class="col-12">
+                        <dt class="small text-uppercase text-secondary fw-semibold mb-2">Media Sosial</dt>
+                        <dd class="d-flex flex-wrap gap-2 mb-0">
+                            <a href="https://github.com/Althaf671" target="_blank" rel="noopener" class="btn btn-sm btn-outline-light rounded-pill px-3">GitHub ↗</a>
+                            <a href="https://www.linkedin.com/in/muhammad-althaf-mulya-9a2682319" target="_blank" rel="noopener" class="btn btn-sm btn-outline-light rounded-pill px-3">LinkedIn ↗</a>
+                        </dd>
+                    </div>
+                </dl>
+
+                <!-- Google Maps Embed -->
+                <div class="ratio ratio-16x9 rounded-4 overflow-hidden border border-secondary">
+                    <iframe
+                        src="https://www.google.com/maps?q=Padang,+Sumatera+Barat,+Indonesia&output=embed"
+                        title="Lokasi Padang, Sumatera Barat"
+                        loading="lazy"
+                        referrerpolicy="no-referrer-when-downgrade"
+                        allowfullscreen
+                    ></iframe>
+                </div>
+            </div>
+
+            <!-- Right: Contact Form with Full Bootstrap 5 Validation & Alerts -->
+            <div class="col-12 col-lg-7">
+                <form id="contact-form" class="card bg-dark border-secondary rounded-4 p-4 p-lg-5" novalidate>
+                    <h2 class="h5 fw-medium text-light mb-1">Kirim Pesan</h2>
+                    <p class="small text-secondary mb-4">Field bertanda <span class="text-danger">*</span> wajib diisi.</p>
+
+                    <!-- Alert Messages (Success & Error) -->
+                    <div id="contact-alert-success" class="alert alert-success alert-dismissible fade show d-none" role="alert">
+                        <strong>Berhasil!</strong> Pesan kamu valid dan siap dikirim melalui aplikasi email.
+                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                    </div>
+                    <div id="contact-alert-error" class="alert alert-danger d-none" role="alert">
+                        <strong>Periksa kembali!</strong> Mohon lengkapi semua field yang wajib diisi dengan format yang benar.
+                    </div>
+
+                    <div class="row g-3 mb-3">
+                        <div class="col-12 col-md-6">
+                            <label for="contact-name" class="form-label small text-light">Nama Lengkap <span class="text-danger">*</span></label>
+                            <input id="contact-name" name="name" type="text" autocomplete="name" required minlength="2" placeholder="Nama kamu" class="form-control bg-dark text-light border-secondary" />
+                            <div class="valid-feedback">Nama terlihat baik.</div>
+                            <div class="invalid-feedback">Nama wajib diisi (minimal 2 karakter).</div>
+                        </div>
+
+                        <div class="col-12 col-md-6">
+                            <label for="contact-mail" class="form-label small text-light">Email <span class="text-danger">*</span></label>
+                            <input id="contact-mail" name="email" type="email" autocomplete="email" required placeholder="nama@email.com" class="form-control bg-dark text-light border-secondary" />
+                            <div class="valid-feedback">Format email valid.</div>
+                            <div class="invalid-feedback">Masukkan alamat email yang valid.</div>
+                        </div>
+                    </div>
+
+                    <div class="row g-3 mb-3">
+                        <div class="col-12 col-md-6">
+                            <label for="contact-phone" class="form-label small text-light">Nomor Telepon / WA <span class="text-danger">*</span></label>
+                            <input id="contact-phone" name="phone" type="tel" autocomplete="tel" required minlength="9" placeholder="0812xxxxxxxx" class="form-control bg-dark text-light border-secondary" />
+                            <div class="valid-feedback">Nomor telepon valid.</div>
+                            <div class="invalid-feedback">Masukkan nomor telepon yang valid (min. 9 digit).</div>
+                        </div>
+
+                        <div class="col-12 col-md-6">
+                            <label for="contact-subject" class="form-label small text-light">Subjek / Kebutuhan <span class="text-danger">*</span></label>
+                            <select id="contact-subject" name="subject" required class="form-select bg-dark text-light border-secondary">
+                                <option value="" selected disabled>Pilih subjek...</option>
+                                <option value="Pembuatan Landing Page">Pembuatan Landing Page</option>
+                                <option value="Pembuatan CMS / Company Profile">Pembuatan CMS / Company Profile</option>
+                                <option value="Sistem Informasi / Web App">Sistem Informasi / Web App</option>
+                                <option value="Backend API & Integrasi">Backend API &amp; Integrasi</option>
+                                <option value="Konsultasi / Lainnya">Konsultasi / Lainnya</option>
+                            </select>
+                            <div class="valid-feedback">Subjek dipilih.</div>
+                            <div class="invalid-feedback">Silakan pilih subjek pesan.</div>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="contact-message" class="form-label small text-light">Pesan <span class="text-danger">*</span></label>
+                        <textarea id="contact-message" name="message" rows="4" required minlength="10" placeholder="Ceritakan detail kebutuhan, target waktu, atau pertanyaanmu..." class="form-control bg-dark text-light border-secondary"></textarea>
+                        <div class="valid-feedback">Pesan cukup jelas.</div>
+                        <div class="invalid-feedback">Pesan wajib diisi (minimal 10 karakter).</div>
+                    </div>
+
+                    <div class="form-check mb-4">
+                        <input id="contact-terms" name="terms" type="checkbox" required class="form-check-input" />
+                        <label for="contact-terms" class="form-check-label small text-secondary">
+                            I agree to terms and conditions <span class="text-danger">*</span>
+                        </label>
+                        <div class="invalid-feedback">Kamu harus menyetujui syarat dan ketentuan terlebih dahulu.</div>
+                    </div>
+
+                    <button id="contact-submit" class="btn btn-light btn-lg rounded-pill px-5 fw-medium" type="submit" disabled>
+                        Kirim Pesan →
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>

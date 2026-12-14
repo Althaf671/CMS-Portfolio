@@ -1,0 +1,76 @@
+@*
+    Barcelle
+    Copyright (c) 2026
+    Modification, redistribution, and commercial use are prohibited.
+*@
+
+@page "/admin/dashboard/settings/system"
+
+@using Althaf.Web.Pages.Admin.Settings.SystemInfra
+
+@model IndexModel
+
+@{
+    ViewData["Title"] = "Sistem & Infrastruktur";
+    ViewData["BreadcrumbLast"] = "Sistem & Infrastruktur";
+
+    var items = new List<(string Icon, string Title, string Desc, string Url, string Meta)>
+    {
+        ("pulse", "Traffic & Performa", "Pantau volume request, rata-rata waktu respons, error rate, dan status rate limiter.", "/admin/dashboard/settings/system/traffic", "Dummy"),
+        ("database", "Server & Database", "Cek kesehatan aplikasi .NET, koneksi PostgreSQL, ukuran tabel, dan antrean storage.",
+"/admin/dashboard/settings/system/infrastructure", "Dummy"),
+        ("cloud", "Penyimpanan Media", "Pantau kuota credits/bandwidth, jelajahi aset per folder, dan bersihkan file yatim (orphan).", "/admin/dashboard/settings/system/storage", "Dummy")
+    };
+}
+
+<div class="settings-page item-detail d-flex flex-column gap-4">
+
+    @* Page heading *@
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3">
+        <a href="/admin/dashboard/settings" hx-boost="false"
+           class="btn bg-white border shadow-sm d-inline-flex align-items-center gap-2 align-self-start">
+            <i class="ph-duotone ph-arrow-left" style="width: 16px; height: 16px;"></i>
+            <span>Kembali</span>
+        </a>
+
+        <span
+            class="badge bg-warning-subtle text-warning-emphasis border border-warning-subtle px-3 py-2 align-self-start align-self-md-center d-inline-flex align-items-center gap-2">
+            <i class="ph-duotone ph-shield-warning" style="width: 14px; height: 14px;"></i>
+            <span class="fw-normal">Restricted Area </span>
+        </span>
+    </div>
+
+    <section class="settings-hub card shadow-sm border rounded-4 overflow-hidden">
+        <header class="settings-hub__head">
+            <h1 class="settings-hub__title">Sistem &amp; Infrastruktur</h1>
+            <p class="settings-hub__desc">
+                Area khusus Super Admin untuk memantau traffic aplikasi, kesehatan server &amp; database, serta
+                manajemen
+                penyimpanan media.
+            </p>
+        </header>
+
+        <nav class="settings-hub__list" aria-label="Menu sistem dan infrastruktur">
+            @foreach (var item in items)
+            {
+                <a href="@item.Url" hx-boost="false" class="settings-hub__item">
+                    <span class="settings-hub__icon">
+                        <i class="ph-duotone ph-@item.Icon"></i>
+                    </span>
+
+                    <span class="settings-hub__text">
+                        <span class="settings-hub__label">@item.Title</span>
+                        <span class="settings-hub__sub">@item.Desc</span>
+                    </span>
+
+                    <span class="settings-hub__meta badge rounded-pill bg-body-secondary text-body fw-medium">
+                        @item.Meta
+                    </span>
+
+                    <i class="ph-duotone ph-caret-right settings-hub__chevron"></i>
+                </a>
+            }
+        </nav>
+    </section>
+
+</div>

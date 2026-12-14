@@ -1,0 +1,115 @@
+@*
+    Barcelle
+    Copyright (c) 2026
+    Modification, redistribution, and commercial use are prohibited.
+*@
+
+@page "/admin/dashboard/settings/system/infrastructure"
+
+@using Althaf.Web.Pages.Admin.Settings.SystemInfra
+
+@model InfrastructureModel
+
+@{
+    ViewData["Title"] = "Server & Database";
+    ViewData["BreadcrumbLast"] = "Server & Database";
+}
+
+<div class="item-detail d-flex flex-column gap-4">
+
+    @* Page heading *@
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3">
+        <a href="/admin/dashboard/settings/system" hx-boost="false"
+           class="btn bg-white border shadow-sm d-inline-flex align-items-center gap-2 align-self-start">
+            <i class="ph-duotone ph-arrow-left" style="width: 16px; height: 16px;"></i>
+            <span>Kembali</span>
+        </a>
+
+        <span class="badge bg-light text-muted border px-3 py-2 align-self-start align-self-md-center">
+            Placeholder &bull; Data Dummy
+        </span>
+    </div>
+
+    <div class="row g-4">
+
+        @* App Health *@
+        <div class="col-12 col-xl-6">
+            <section class="card h-100">
+                <header class="card-header bg-transparent p-4">
+                    <div class="d-flex align-items-center justify-content-between gap-3">
+                        <div class="d-flex align-items-center gap-3">
+                            <span class="item-detail__section-icon">
+                                <i class="ph-duotone ph-cpu"></i>
+                            </span>
+                            <div>
+                                <h1 class="h5 fw-semibold mb-1">Kesehatan Aplikasi (.NET 10)</h1>
+                                <p class="text-muted mb-0" style="font-size: 0.9rem;">
+                                    Status runtime, uptime, dan pemakaian memori container.
+                                </p>
+                            </div>
+                        </div>
+                        <span class="badge bg-success-subtle text-success-emphasis">Healthy</span>
+                    </div>
+                </header>
+
+                <div class="card-body p-4 d-flex flex-column gap-3">
+                    <div class="d-flex justify-content-between small">
+                        <span class="text-muted">Uptime</span>
+                        <span class="fw-medium">14 hari 6 jam</span>
+                    </div>
+                    <div class="d-flex justify-content-between small">
+                        <span class="text-muted">Penggunaan RAM</span>
+                        <span class="fw-medium">412 MB / 2,5 GB (16%)</span>
+                    </div>
+                    <div class="progress" style="height: 8px;">
+                        <div class="progress-bar bg-success" role="progressbar" style="width: 16%;" aria-valuenow="16"
+                             aria-valuemin="0" aria-valuemax="100"></div>
+                    </div>
+                    <div class="d-flex justify-content-between small pt-2 border-top">
+                        <span class="text-muted">Antrean PendingFileDeletions</span>
+                        <span class="fw-medium">0 file tertunda</span>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        @* PostgreSQL Health *@
+        <div class="col-12 col-xl-6">
+            <section class="card h-100">
+                <header class="card-header bg-transparent p-4">
+                    <div class="d-flex align-items-center justify-content-between gap-3">
+                        <div class="d-flex align-items-center gap-3">
+                            <span class="item-detail__section-icon">
+                                <i class="ph-duotone ph-database"></i>
+                            </span>
+                            <div>
+                                <h2 class="h5 fw-semibold mb-1">PostgreSQL 17</h2>
+                                <p class="text-muted mb-0" style="font-size: 0.9rem;">
+                                    Koneksi aktif, ukuran database, dan tabel terbesar.
+                                </p>
+                            </div>
+                        </div>
+                        <span class="badge bg-success-subtle text-success-emphasis">Connected</span>
+                    </div>
+                </header>
+
+                <div class="card-body p-4 d-flex flex-column gap-3">
+                    <div class="d-flex justify-content-between small">
+                        <span class="text-muted">Ukuran Total Database</span>
+                        <span class="fw-medium">48,6 MB</span>
+                    </div>
+                    <div class="d-flex justify-content-between small">
+                        <span class="text-muted">Koneksi Aktif</span>
+                        <span class="fw-medium">4 / 100</span>
+                    </div>
+                    <div class="d-flex justify-content-between small pt-2 border-top">
+                        <span class="text-muted">Tabel Terbesar (Dummy)</span>
+                        <span class="fw-medium font-monospace">AuditLogs (21,4 MB)</span>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+    </div>
+
+</div>

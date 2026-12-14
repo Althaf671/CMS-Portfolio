@@ -1,0 +1,93 @@
+@*
+    Barcelle
+    Copyright (c) 2026
+    Modification, redistribution, and commercial use are prohibited.
+*@
+
+@page "/admin/dashboard/settings"
+
+@using System.Reflection
+@using Althaf.Web.Extensions
+@using Althaf.Web.Pages.Admin.Settings
+
+@model IndexModel
+
+@{
+    ViewData["Title"] = "Pengaturan";
+
+    const string appVersion = "1.0.0";
+    var isSuperAdmin = User.IsSuperAdmin();
+
+    var items = new List<(string Icon, string Title, string Desc, string Url, bool IsDisabled, string? Meta)>
+    {
+        ("user", "Profil Saya", "Identitas yang tampil di dashboard.", "/admin/dashboard/settings/profile", false, null),
+        ("shield-check", "Login & Keamanan", "Kata sandi, sesi aktif, dan verifikasi dua langkah.",
+"/admin/dashboard/settings/auth", false, null)
+    };
+
+    if (isSuperAdmin)
+    {
+        items.Add(("bell", "Notifikasi", "Atur pemberitahuan global sistem.", "/admin/dashboard/settings/notifications", true,
+null));
+    }
+
+    if (isSuperAdmin)
+    {
+        items.Add(("clock-counter-clockwise", "Log Aktivitas", "Riwayat aksi yang dilakukan di dashboard.",
+"/admin/dashboard/settings/audit-log", true, null));
+        items.Add(("hard-drives", "Sistem & Infrastruktur", "Monitoring traffic, kesehatan server & database, serta penyimpanan Cloudinary.", "/admin/dashboard/settings/system", false, null));
+    }
+
+    items.Add(("info", "Tentang Aplikasi", "Versi dan informasi aplikasi.", "/admin/dashboard/settings/about", false,
+$"v{appVersion}"));
+}
+
+<div class="settings-page item-detail d-flex flex-column gap-4">
+
+    <section class="settings-hub card shadow-sm border rounded-4 overflow-hidden">
+        <header class="settings-hub__head">
+            <h1 class="settings-hub__title">Pengaturan</h1>
+            <p class="settings-hub__desc">Kelola akun, keamanan, dan preferensi dashboard.</p>
+        </header>
+
+        <nav class="settings-hub__list" aria-label="Menu pengaturan">
+            @foreach (var item in items)
+            {
+                <a href="@(item.IsDisabled ? null : item.Url)" hx-boost="false"
+                   class="settings-hub__item @(item.IsDisabled ? "disabled" : null)"
+                   aria-disabled="@(item.IsDisabled ? "true" : null)" tabindex="@(item.IsDisabled ? "0" : null)"
+                   data-bs-toggle="@(item.IsDisabled ? "tooltip" : null)" data-bs-placement="left"
+                   title="@(item.IsDisabled ? "Fitur ini masih dalam pengembangan." : null)">
+
+                    <span class="settings-hub__icon">
+                        <i class="ph-duotone ph-@item.Icon"></i>
+                    </span>
+
+                    <span class="settings-hub__text">
+                        <span class="settings-hub__label">@item.Title</span>
+                        <span class="settings-hub__sub">@item.Desc</span>
+                    </span>
+
+                    @if (item.Meta is not null)
+                    {
+                        <span class="settings-hub__meta badge rounded-pill bg-body-secondary text-body fw-medium">
+                            @item.Meta
+                        </span>
+                    }
+
+                    @if (item.IsDisabled)
+                    {
+                        <span class="settings-hub__status" aria-hidden="true">
+                            <i class="ph-duotone ph-lock text-muted"></i>
+                        </span>
+                    }
+                    else
+                    {
+                        <i class="ph-duotone ph-caret-right settings-hub__chevron"></i>
+                    }
+                </a>
+            }
+        </nav>
+    </section>
+
+</div>

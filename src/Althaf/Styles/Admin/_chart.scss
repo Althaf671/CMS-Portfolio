@@ -1,0 +1,211 @@
+//==================//
+// DASHBOARD - CHART //
+//==================//
+
+.dash-chart {
+    min-width: 0;
+
+    &__header {
+        display: flex;
+        align-items: center;
+        padding: var(--spacing-4) var(--spacing-4);
+    }
+
+    &__heading {
+        display: flex;
+        min-width: 0;
+        align-items: center;
+        gap: var(--spacing-3);
+    }
+
+    &__filters {
+        display: flex;
+        flex-direction: column;
+        gap: var(--spacing-3);
+        padding: var(--spacing-4);
+        border-top: 1px solid var(--bs-border-color);
+        border-bottom: 1px solid var(--bs-border-color);
+    }
+
+    &__filter-group {
+        display: flex;
+        min-width: 0;
+        align-items: center;
+        justify-content: space-between;
+        gap: var(--spacing-4);
+    }
+
+    &__filter-label {
+        flex: 0 0 110px;
+        color: var(--bs-secondary-color);
+        font-size: var(--font-size-sm);
+        font-weight: var(--font-weight-medium);
+    }
+
+    &__filter-options {
+        display: flex;
+        min-width: 0;
+        flex-wrap: wrap;
+        justify-content: flex-end;
+        gap: var(--spacing-2);
+
+        .btn {
+            min-height: 34px;
+            padding: var(--spacing-1) var(--spacing-3);
+            white-space: nowrap;
+        }
+    }
+
+    &__summary {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        border-bottom: 1px solid var(--bs-border-color);
+    }
+
+    &__stat {
+        min-width: 0;
+        padding: var(--spacing-4);
+        border-right: 1px solid var(--bs-border-color);
+
+        &:last-child {
+            border-right: 0;
+        }
+
+        .fs-5 {
+            margin-top: var(--spacing-1);
+        }
+    }
+
+    &__plot {
+        position: relative;
+        min-width: 0;
+        padding: var(--spacing-3) var(--spacing-3) var(--spacing-2);
+    }
+
+    &__footer {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: var(--spacing-2);
+        padding: var(--spacing-3) var(--spacing-4);
+        border-top: 1px solid var(--bs-border-color);
+        font-size: var(--font-size-sm);
+    }
+
+    &__legend {
+        display: inline-flex;
+        align-items: center;
+        gap: var(--spacing-2);
+    }
+
+    &__legend-dot {
+        width: 10px;
+        height: 10px;
+        flex: 0 0 10px;
+        border-radius: 50%;
+        background: var(--chart-primary, #5f8068);
+    }
+}
+
+//==================//
+// DASHBOARD - CHART MOBILE //
+//==================//
+
+@media (max-width: 767.98px) {
+    .dash-chart {
+        width: 100%;
+        min-width: 0;
+        border-radius: var(--radius-container) !important;
+
+        &__header {
+            padding: var(--spacing-3) var(--spacing-4);
+        }
+
+        &__heading {
+            flex-wrap: wrap;
+            gap: var(--spacing-2);
+        }
+
+        &__filters {
+            gap: var(--spacing-4);
+            padding: var(--spacing-3) var(--spacing-4);
+        }
+
+        &__filter-group {
+            display: flex;
+            flex-direction: column;
+            align-items: stretch;
+            gap: var(--spacing-2);
+        }
+
+        &__filter-label {
+            flex: none;
+            font-size: var(--font-size-xs);
+            font-weight: var(--font-weight-semibold);
+        }
+
+        &__filter-options {
+            display: flex;
+            width: 100%;
+            flex-wrap: nowrap;
+            justify-content: flex-start;
+            gap: var(--spacing-2);
+
+            overflow-x: auto;
+            overflow-y: hidden;
+            padding-bottom: 2px;
+
+            scrollbar-width: none;
+            -webkit-overflow-scrolling: touch;
+
+            &::-webkit-scrollbar {
+                display: none;
+            }
+
+            .btn {
+                flex: 0 0 auto;
+                min-height: 36px;
+                padding: var(--spacing-2) var(--spacing-3);
+                font-size: var(--font-size-xs);
+                white-space: nowrap;
+            }
+        }
+
+        &__summary {
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+
+        &__stat {
+            padding: var(--spacing-3) var(--spacing-2);
+
+            > .small {
+                font-size: var(--font-size-xs);
+                line-height: var(--line-height-base);
+            }
+
+            .fs-5 {
+                font-size: var(--font-size-sm) !important;
+                line-height: 1.4;
+                overflow-wrap: anywhere;
+            }
+        }
+
+        &__plot {
+            padding: var(--spacing-2) var(--spacing-1);
+
+            #trendChart {
+                height: 280px !important;
+                width: 100%;
+            }
+        }
+
+        &__footer {
+            align-items: flex-start;
+            flex-direction: column;
+            gap: var(--spacing-2);
+            padding: var(--spacing-3) var(--spacing-4);
+            font-size: var(--font-size-xs);
+        }
+    }
+}

@@ -1,0 +1,248 @@
+@*
+    Barcelle
+    Copyright (c) 2026
+    Modification, redistribution, and commercial use are prohibited.
+*@
+
+@page "/admin/dashboard/blog-portfolios"
+
+@using Althaf.Web.Extensions
+@using Althaf.Web.Infrastructures.Identity
+@using Althaf.Web.SharedKernel.Models.Views
+
+@model PortfoliosModel
+
+@{
+    ViewData["Title"] = "Manajemen Blog Portfolio";
+
+    var canCreate = User.HasPermissions(AppPermissions.Portfolios.Create);
+    var canReadDetail = User.HasPermissions(AppPermissions.Portfolios.ReadDetail);
+
+    var itemActions = canReadDetail
+        ? new object[] { new { name = "detail", label = "Detail", icon = "eye", href =
+"/admin/dashboard/blog-portfolios/items/{id}" } }
+        : Array.Empty<object>();
+
+    var categoryActions = canReadDetail
+        ? new object[] { new { name = "detail", label = "Detail", icon = "eye", href =
+"/admin/dashboard/blog-portfolios/categories/{id}" } }
+        : Array.Empty<object>();
+
+    var itemToolbar = Array.Empty<object>();
+    var categoryToolbar = Array.Empty<object>();
+}
+
+<div class="gallery-management d-flex flex-column gap-4">
+
+    <header class="d-flex align-items-center justify-content-between gap-3 flex-wrap pb-3 border-bottom">
+        <div class="d-flex flex-column gap-1">
+            <div class="d-flex align-items-center gap-2">
+                <h1 class="h4 fw-semibold mb-0">Blog Portfolio</h1>
+                <span class="badge rounded-pill text-bg-light border text-muted fw-normal" style="font-size: 0.75rem;">
+                    @Model.Categories.TotalCount kategori · @Model.Items.TotalCount projek
+                </span>
+            </div>
+            <p class="text-muted mb-0" style="font-size: 0.85rem;">
+                Kelola kategori dan projek yang ditampilkan di etalase situs.
+            </p>
+        </div>
+        @if (canCreate)
+        {
+            <div class="dropdown">
+                <button type="button" class="btn btn-primary d-inline-flex align-items-center gap-2 shadow-sm"
+                        data-bs-toggle="dropdown" aria-expanded="false">
+                    <i class="ph-duotone ph-plus-circle" style="width: 16px; height: 16px;"></i>
+                    <span>Tambah</span>
+                    <i class="ph-duotone ph-caret-down" style="width: 14px; height: 14px;"></i>
+                </button>
+                <ul class="dropdown-menu dropdown-menu-end shadow-sm border rounded-3 p-1 mt-1">
+                    <li>
+                        <button type="button" class="dropdown-item rounded-2 d-flex align-items-center gap-2 py-2"
+                                data-bs-toggle="offcanvas" data-bs-target="#createCategoryDrawer"
+                                aria-controls="createCategoryDrawer">
+                            <i class="ph-duotone ph-folder-plus" style="width: 15px; height: 15px;"></i>
+                            <span>Tambah Kategori</span>
+                        </button>
+                    </li>
+                    <li>
+                        <button type="button" class="dropdown-item rounded-2 d-flex align-items-center gap-2 py-2"
+                                data-bs-toggle="offcanvas" data-bs-target="#createItemDrawer" aria-controls="createItemDrawer">
+                            <i class="ph-duotone ph-kanban" style="width: 15px; height: 15px;"></i>
+                            <span>Tambah Projek</span>
+                        </button>
+                    </li>
+                </ul>
+            </div>
+        }
+    </header>
+
+    @if (Model.MetricItems.Count > 0)
+    {
+        <div class="row g-4">
+            @foreach (var item in Model.MetricItems)
+            {
+                <div class="col-12 col-sm-6 col-lg-3 d-flex">
+                    @await Html.PartialAsync("~/Pages/Shared/_MetricCard.cshtml", item)
+                </div>
+            }
+        </div>
+    }
+
+    <ul class="nav shadow-sm page-tabs bg-light" role="tablist">
+        <li class="nav-item" role="presentation">
+            <button class="page-tabs__btn active" data-bs-toggle="tab" data-bs-target="#tabItems" type="button"
+                    role="tab">
+                <i class="ph-duotone ph-kanban"></i>
+                Projek
+            </button>
+        </li>
+        <li class="nav-item" role="presentation">
+            <button class="page-tabs__btn" data-bs-toggle="tab" data-bs-target="#tabCategories" type="button"
+                    role="tab">
+                <i class="ph-duotone ph-tag"></i>
+                Kategori
+            </button>
+        </li>
+    </ul>
+
+    @if (canCreate)
+    {
+        @* form drawer: kategori *@
+        @await Html.PartialAsync(
+            "~/Pages/Shared/_FormDrawer.cshtml",
+            new FormDrawerViewModel
+            {
+                Id = "createCategoryDrawer",
+                Title = "Tambah Kategori",
+                Handler = "CreateCategory",
+                Width = "540px",
+                Multipart = true,
+                OpenOnLoad = ModelState.Keys.Any(k => k.StartsWith("CreateCategoryRequest")),
+                BodyPartial = "Partials/_CreateCategoryForm",
+                BodyModel = Model
+            })
+
+        @* form drawer: item *@
+        @await Html.PartialAsync(
+            "~/Pages/Shared/_FormDrawer.cshtml",
+            new FormDrawerViewModel
+            {
+                Id = "createItemDrawer",
+                Title = "Tambah Projek",
+                Handler = "CreateItem",
+                Width = "540px",
+                Multipart = true,
+                OpenOnLoad = ModelState.Keys.Any(k => k.StartsWith("CreateItemRequest")),
+                BodyPartial = "Partials/_CreateItemForm",
+                BodyModel = Model
+            })
+    }
+
+    <div class="tab-content">
+        <div class="tab-pane fade show active" id="tabItems">
+            @await Html.PartialAsync("~/Pages/Shared/_DataTable.cshtml",
+                Model.Items,
+                new ViewDataDictionary(ViewData)
+                {
+                    ["DataTable"] = new
+                    {
+                        columns = new[]
+                        {
+                            "title",
+                            "portfolioCategoryName",
+                            "isPublished",
+                            "createdAt"
+                        },
+                        filters = new[] { "portfolioCategoryName", "isPublished", "createdAt" },
+                        labels = new Dictionary<string, string>
+                        {
+                            ["isPublished"] = "Status"
+                        },
+                        badges = new
+                        {
+                            isPublished = new
+                            {
+                                labels = new Dictionary<string, string> { ["true"] = "Dipublikasi", ["false"] = "Draft" },
+                                variants = new Dictionary<string, string> { ["true"] = "active", ["false"] = "inactive" }
+                            }
+                        },
+                        options = new Dictionary<string, string[]>
+                        {
+                            ["portfolioCategoryName"] = Model.Categories.Items.Select(c => c.Name).ToArray()
+                        },
+                        actions = itemActions,
+                        serverUrl = "/admin/dashboard/blog-portfolios?handler=Items",
+                        toolbar = itemToolbar
+                    }
+                })
+        </div>
+
+        <div class="tab-pane fade" id="tabCategories">
+            @await Html.PartialAsync("~/Pages/Shared/_DataTable.cshtml",
+                Model.Categories,
+                new ViewDataDictionary(ViewData)
+                {
+                    ["DataTable"] = new
+                    {
+                        columns = new[]
+                        {
+                            "name",
+                            "shortCode",
+                            "slug",
+                            "displayOrder",
+                            "isFeatured",
+                            "badgeText",
+                            "isActive",
+                            "relatedOfferingCategoryName"
+                        },
+                        filters = new[] { "isActive", "isFeatured", "createdAt" },
+                        labels = new Dictionary<string, string>
+                        {
+                            ["isActive"] = "Status",
+                            ["isFeatured"] = "Unggulan"
+                        },
+                        badges = new
+                        {
+                            isActive = new
+                            {
+                                labels = new Dictionary<string, string> { ["true"] = "Aktif", ["false"] = "Nonaktif" },
+                                variants = new Dictionary<string, string> { ["true"] = "active", ["false"] = "inactive" }
+                            },
+                            isFeatured = new
+                            {
+                                labels = new Dictionary<string, string> { ["true"] = "Ya", ["false"] = "Tidak" },
+                                variants = new Dictionary<string, string> { ["true"] = "active", ["false"] = "inactive" }
+                            }
+                        },
+                        actions = categoryActions,
+                        serverUrl = "/admin/dashboard/blog-portfolios?handler=Categories",
+                        toolbar = categoryToolbar
+                    }
+                })
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        (() => {
+            const KEY = "activeTab:" + location.pathname;
+            const buttons = document.querySelectorAll('.page-tabs__btn[data-bs-toggle="tab"]');
+
+            try {
+                const saved = sessionStorage.getItem(KEY);
+                const btn = saved
+                    ? document.querySelector(`.page-tabs__btn[data-bs-target="${saved}"]`)
+                    : null;
+                if (btn) bootstrap.Tab.getOrCreateInstance(btn).show();
+            } catch (err) {
+                console.warn("Gagal memulihkan tab:", err);
+            }
+
+            buttons.forEach(btn =>
+                btn.addEventListener("shown.bs.tab", e => {
+                    try { sessionStorage.setItem(KEY, e.target.dataset.bsTarget); } catch { }
+                }));
+        })();
+    </script>
+}

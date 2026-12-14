@@ -1,0 +1,380 @@
+@*
+    Barcelle
+    Copyright (c) 2026
+    Modification, redistribution, and commercial use are prohibited.
+*@
+
+@page "/admin/dashboard/offerings/services/{id}"
+
+@using System.Globalization
+@using Althaf.Web.Extensions
+@using Althaf.Web.Infrastructures.Identity
+@using Althaf.Web.Pages.Admin.Cms.Offerings
+@using Althaf.Web.SharedKernel.Extensions
+@using Althaf.Web.SharedKernel.Models.Views
+
+@model OfferingServiceDetailModel
+
+@{
+    var pkg = Model.Package;
+    var idCulture = CultureInfo.GetCultureInfo("id-ID");
+
+    var canEdit = User.HasPermissions(AppPermissions.OfferingCategories.Edit);
+    var canDelete = User.HasPermissions(AppPermissions.OfferingCategories.Delete);
+    var hasImage = !string.IsNullOrWhiteSpace(pkg.ImageUrl);
+
+    ViewData["Title"] = $"Detail paket: {pkg.Name}";
+    ViewData["BreadcrumbLast"] = pkg.Name;
+}
+
+<div class="item-detail d-flex flex-column gap-4">
+
+    @* Top Action Bar *@
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2">
+        <a href="/admin/dashboard/offerings" hx-boost="false"
+           class="btn bg-white border d-inline-flex align-items-center gap-2">
+            <i class="ph-duotone ph-arrow-left" style="width: 16px; height: 16px;"></i>
+            <span>Kembali</span>
+        </a>
+
+        <div class="d-flex align-items-stretch gap-2">
+            @if (canEdit)
+            {
+                <button type="button" class="btn btn-primary d-inline-flex align-items-center gap-2"
+                        data-bs-toggle="offcanvas" data-bs-target="#editPackageDrawer">
+                    <i class="ph-duotone ph-pencil-simple" style="width: 15px; height: 15px;"></i>
+                    <span>Edit Jasa</span>
+                </button>
+            }
+
+            @if (canDelete)
+            {
+                <div class="dropdown d-flex">
+                    <button type="button"
+                            class="btn bg-white border d-inline-flex align-items-center justify-content-center px-2 h-100"
+                            data-bs-toggle="dropdown" aria-expanded="false" aria-label="Aksi lainnya">
+                        <i class="ph-duotone ph-dots-three-vertical" style="width: 16px; height: 16px;"></i>
+                    </button>
+                    <ul class="dropdown-menu dropdown-menu-end shadow-sm">
+                        <li>
+                            <button type="button" class="dropdown-item text-danger d-flex align-items-center gap-2"
+                                    data-bs-toggle="modal" data-bs-target="#deletePackageModal">
+                                <i class="ph-duotone ph-trash text-danger" style="width: 15px; height: 15px;"></i>
+                                <span>Hapus Paket</span>
+                            </button>
+                        </li>
+                    </ul>
+                </div>
+            }
+        </div>
+    </div>
+
+    @* Hero Summary Card *@
+    <section class="card">
+        <div class="card-body p-4 d-flex flex-column gap-4">
+            <div class="d-flex flex-column flex-lg-row justify-content-between align-items-lg-start gap-3">
+                <div class="d-flex flex-column gap-1">
+                    <div class="d-flex flex-wrap align-items-center gap-2">
+                        <h1 class="h4 fw-semibold mb-0">@pkg.Name</h1>
+                        <span class="badge fw-medium"
+                              style="font-size: 0.8125rem; background: @(pkg.IsActive ? "#d1e7dd" : "#f3f4f6"); color: @(pkg.IsActive ? "#0a3622" : "#374151");">
+                            @(pkg.IsActive ? "Aktif" : "Nonaktif")
+                        </span>
+                    </div>
+                    @if (!string.IsNullOrWhiteSpace(pkg.Tagline))
+                    {
+                        <div class="text-muted small">@pkg.Tagline</div>
+                    }
+                    <div class="d-flex flex-wrap align-items-center gap-3 small text-muted mt-1">
+                        <a href="/admin/dashboard/offerings/categories/@Uri.EscapeDataString(pkg.OfferingCategoryId)"
+                           hx-boost="false"
+                           class="text-muted text-decoration-none d-inline-flex align-items-center gap-1">
+                            <i class="ph-duotone ph-tag"></i>
+                            <span>@pkg.OfferingCategoryName</span>
+                            <i class="ph-duotone ph-arrow-up-right"></i>
+                        </a>
+                        <span class="font-monospace">/@pkg.Slug</span>
+                    </div>
+                </div>
+
+                <div class="text-lg-end flex-shrink-0">
+                    <div class="text-muted small">Harga Jasa</div>
+                    <div class="h4 fw-bold mb-0">@(pkg.Price is not null ? pkg.PriceFormatted : "-")</div>
+                </div>
+            </div>
+
+            <div class="row g-3 pt-3 border-top">
+                <div class="col-12 col-md-4">
+                    <div class="text-muted small mb-1">Estimasi Pengerjaan</div>
+                    <div class="fw-medium d-flex align-items-center gap-2">
+                        <i class="ph-duotone ph-clock text-muted"></i>
+                        <span>@(string.IsNullOrWhiteSpace(pkg.DeliveryEstimate) ? "-" : pkg.DeliveryEstimate)</span>
+                    </div>
+                </div>
+                <div class="col-6 col-md-4">
+                    <div class="text-muted small mb-1">Batas Revisi</div>
+                    <div class="fw-medium d-flex align-items-center gap-2">
+                        <i class="ph-duotone ph-arrows-clockwise text-muted"></i>
+                        <span>@pkg.RevisionLimitFormatted</span>
+                    </div>
+                </div>
+                <div class="col-6 col-md-4">
+                    <div class="text-muted small mb-1">Garansi / Support</div>
+                    <div class="fw-medium d-flex align-items-center gap-2">
+                        <i class="ph-duotone ph-shield-check text-muted"></i>
+                        <span>@pkg.SupportDurationFormatted</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    @* Main 2-Column Area *@
+    <div class="row g-4">
+        <div class="col-12 col-xl-8 d-flex flex-column">
+            <section class="card flex-grow-1">
+                <header class="card-header bg-transparent px-4 pt-3 pb-0 border-bottom">
+                    <ul class="nav nav-tabs card-header-tabs" role="tablist">
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link active" data-bs-toggle="tab" data-bs-target="#svcTabDesc"
+                                    type="button" role="tab">
+                                Deskripsi
+                            </button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link" data-bs-toggle="tab" data-bs-target="#svcTabDeliverables"
+                                    type="button" role="tab">
+                                Deliverables
+                            </button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link" data-bs-toggle="tab" data-bs-target="#svcTabTerms" type="button"
+                                    role="tab">
+                                Syarat &amp; Ketentuan
+                            </button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link" data-bs-toggle="tab" data-bs-target="#svcTabSeo" type="button"
+                                    role="tab">
+                                SEO
+                            </button>
+                        </li>
+                    </ul>
+                </header>
+
+                <div class="card-body p-4 tab-content">
+                    <div class="tab-pane fade show active" id="svcTabDesc" role="tabpanel">
+                        <div class="d-flex flex-column gap-4">
+                            @if (!string.IsNullOrWhiteSpace(pkg.Description))
+                            {
+                                <div class="rt-content">@Html.Raw(RichTextHelper.ToSafeHtml(pkg.Description))</div>
+                            }
+                            else
+                            {
+                                <p class="mb-0 text-muted">Tidak ada deskripsi.</p>
+                            }
+
+                            @if (pkg.TechStack.Count > 0)
+                            {
+                                <div class="pt-3 border-top">
+                                    <div class="small text-muted fw-medium mb-2">Tech Stack</div>
+                                    <div class="d-flex flex-wrap gap-2">
+                                        @foreach (var tech in pkg.TechStack)
+                                        {
+                                            <span class="badge text-bg-light border fw-medium">@tech</span>
+                                        }
+                                    </div>
+                                </div>
+                            }
+
+                            @if (pkg.Inclusions.Count > 0)
+                            {
+                                <div class="pt-3 border-top">
+                                    <div class="small text-muted fw-medium mb-2">Fasilitas Termasuk</div>
+                                    <ul class="mb-0 ps-3 d-flex flex-column gap-1">
+                                        @foreach (var inc in pkg.Inclusions)
+                                        {
+                                            <li>@inc</li>
+                                        }
+                                    </ul>
+                                </div>
+                            }
+                        </div>
+                    </div>
+
+                    <div class="tab-pane fade" id="svcTabDeliverables" role="tabpanel">
+                        @if (!string.IsNullOrWhiteSpace(pkg.Deliverables))
+                        {
+                            <div class="rt-content">@Html.Raw(RichTextHelper.ToSafeHtml(pkg.Deliverables))</div>
+                        }
+                        else
+                        {
+                            <p class="mb-0 text-muted small">Belum ada deliverables.</p>
+                        }
+                    </div>
+
+                    <div class="tab-pane fade" id="svcTabTerms" role="tabpanel">
+                        @if (!string.IsNullOrWhiteSpace(pkg.TermsAndConditions))
+                        {
+                            <div class="rt-content">@Html.Raw(RichTextHelper.ToSafeHtml(pkg.TermsAndConditions))</div>
+                        }
+                        else
+                        {
+                            <p class="mb-0 text-muted small">Belum ada syarat &amp; ketentuan.</p>
+                        }
+                    </div>
+
+                    <div class="tab-pane fade" id="svcTabSeo" role="tabpanel">
+                        <div class="d-flex flex-column gap-3">
+                            <div>
+                                <div class="text-muted small mb-1">Meta Title</div>
+                                <div class="fw-medium">@(string.IsNullOrWhiteSpace(pkg.MetaTitle) ? "-" : pkg.MetaTitle)
+                                </div>
+                            </div>
+                            <div>
+                                <div class="text-muted small mb-1">Meta Description</div>
+                                <div class="text-muted small">@(string.IsNullOrWhiteSpace(pkg.MetaDescription) ? "-" :
+                                                                        pkg.MetaDescription)</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <aside class="col-12 col-xl-4 d-flex flex-column gap-4">
+                <section class="card">
+                    <header class="card-header bg-transparent px-4 py-3">
+                        <h2 class="h6 fw-semibold mb-0">Thumbnail Jasa</h2>
+                    </header>
+                    <div>
+                        @if (hasImage)
+                        {
+                            <button type="button" class="item-detail__image-thumb" data-bs-toggle="modal"
+                                    data-bs-target="#packageImageModal" aria-label="Lihat gambar jasa">
+                                <img src="@pkg.ImageUrl" alt="@pkg.ImageAltText" loading="lazy" />
+                                <span class="item-detail__image-thumb-overlay">
+                                    <i class="ph-duotone ph-arrows-out-simple" style="width: 18px; height: 18px;"></i>
+                                    Perbesar
+                                </span>
+                            </button>
+                        }
+                        else
+                        {
+                            <div class="p-4 text-muted small d-flex flex-column align-items-center text-center gap-2">
+                                <i style="width: 24px; height: 24px;" class="ph-duotone ph-image-broken opacity-50"></i>
+                                <span>Belum ada gambar jasa.</span>
+                            </div>
+                        }
+                    </div>
+                </section>
+
+                <section class="card">
+                    <header class="card-header bg-transparent px-4 py-3">
+                        <h2 class="h6 fw-semibold mb-0">Kontak</h2>
+                    </header>
+                    <div class="card-body px-4 py-3 d-flex flex-column gap-2 small">
+                        <div class="d-flex justify-content-between gap-2">
+                            <span class="text-muted">Email</span>
+                            <span class="text-end fw-medium">@(string.IsNullOrWhiteSpace(pkg.ContactEmail) ? "-" :
+                                                            pkg.ContactEmail)</span>
+                            </div>
+                            <div class="d-flex justify-content-between gap-2">
+                                <span class="text-muted">WhatsApp</span>
+                                <span class="text-end fw-medium">@pkg.ContactPhoneNumberFormatted</span>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="card">
+                        <header class="card-header bg-transparent px-4 py-3">
+                            <h2 class="h6 fw-semibold mb-0">Info Pencatatan</h2>
+                        </header>
+                        <div class="card-body px-4 py-3 d-flex flex-column gap-2 small">
+                            <div class="d-flex justify-content-between gap-2">
+                                <span class="text-muted">Dibuat</span>
+                                <span class="text-end">@pkg.CreatedAt.ToLocalTime().ToString("dd MMM yyyy, HH:mm",
+                                                                                            idCulture)</span>
+                                </div>
+                                <div class="d-flex justify-content-between gap-2">
+                                    <span class="text-muted">Diperbarui</span>
+                                    <span class="text-end">
+                                        @(pkg.UpdatedAt.HasValue
+                                            ? pkg.UpdatedAt.Value.ToLocalTime().ToString("dd MMM yyyy, HH:mm", idCulture)
+                                            : "-")
+                                    </span>
+                                </div>
+                                <div class="d-flex justify-content-between align-items-center gap-2 pt-2 mt-1 border-top">
+                                    <span class="text-muted">Kode ID</span>
+                                    <code class="text-muted" style="font-size: 0.75rem;">@pkg.Id</code>
+                                </div>
+                            </div>
+                        </section>
+                    </aside>
+                </div>
+
+                @if (canDelete)
+                {
+                    <div class="modal fade" id="deletePackageModal" tabindex="-1" aria-hidden="true">
+                        <div class="modal-dialog">
+                            <div class="modal-content">
+                                <div class="modal-header">
+                                    <h5 class="modal-title fw-semibold">Hapus paket?</h5>
+                                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
+                                </div>
+                                <div class="modal-body">
+                                    Paket <strong>@pkg.Name</strong> akan dihapus. Tindakan ini tidak dapat dibatalkan.
+                                </div>
+                                <div class="modal-footer">
+                                    <button type="button" class="btn btn-light" data-bs-dismiss="modal">Batal</button>
+                                    <form method="post" hx-boost="false" asp-page-handler="Delete" asp-route-id="@pkg.Id">
+                                        <button type="submit" class="btn btn-danger">Ya, hapus</button>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                }
+
+                @if (hasImage)
+                {
+                    <div class="modal fade" id="packageImageModal" style="margin-top: -2rem;" tabindex="-1" aria-hidden="true">
+                        <div class="modal-dialog item-detail__image-dialog">
+                            <div class="modal-content item-detail__image-modal">
+                                <header class="modal-header bg-transparent p-3 gap-3">
+                                    <div class="d-flex align-items-center gap-3">
+                                        <span class="item-detail__section-icon">
+                                            <i class="ph-duotone ph-image"></i>
+                                        </span>
+                                        <div>
+                                            <h2 class="h5 fw-semibold mb-1">Gambar paket</h2>
+                                            <p class="text-muted mb-0" style="font-size: 0.9rem;">@pkg.Name</p>
+                                        </div>
+                                    </div>
+                                    <button type="button" class="btn-close ms-auto" data-bs-dismiss="modal" aria-label="Tutup"></button>
+                                </header>
+                                <div class="modal-body p-3">
+                                    <img src="@pkg.ImageUrl" alt="@pkg.ImageAltText" class="item-detail__image-full" />
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                }
+
+                @if (canEdit)
+                {
+                    @await Html.PartialAsync(
+                        "~/Pages/Shared/_FormDrawer.cshtml",
+                        new FormDrawerViewModel
+                        {
+                            Id = "editPackageDrawer",
+                            Title = "Edit Jasa",
+                            Handler = "Edit",
+                            Width = "520px",
+                            Multipart = true,
+                            OpenOnLoad = !ModelState.IsValid,
+                            BodyPartial = "Partials/_EditPackageForm",
+                            BodyModel = Model
+                        })
+                }
+            </div>

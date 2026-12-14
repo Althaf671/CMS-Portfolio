@@ -1,0 +1,194 @@
+@using Althaf.Web.Modules.Offerings.Common.Enums
+@using Althaf.Web.SharedKernel.Models.Views
+@model Althaf.Web.Pages.Admin.Cms.Offerings.OfferingCategoryDetailModel
+
+<div class="d-flex flex-column gap-4">
+    <div asp-validation-summary="ModelOnly" class="text-danger small"></div>
+
+    <section class="form-section">
+        <header class="form-section__header">
+            <span class="form-section__icon"><i class="ph-duotone ph-briefcase"></i></span>
+            <div>
+                <h6 class="form-section__title">Informasi kategori jasa</h6>
+                <p class="form-section__desc">Nama, kode singkatan, slug, tagline, dan deskripsi.</p>
+            </div>
+        </header>
+
+        <div class="form-section__body">
+            <div>
+                <label asp-for="EditRequest.Name" class="form-label required"></label>
+                <input asp-for="EditRequest.Name" placeholder="Masukan nama kategori jasa" class="form-control" />
+                <span asp-validation-for="EditRequest.Name" class="text-danger small"></span>
+            </div>
+
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <label asp-for="EditRequest.ShortCode" class="form-label required"></label>
+                    <input asp-for="EditRequest.ShortCode" placeholder="cth: WEB, APP, UIUX" class="form-control" />
+                    <span asp-validation-for="EditRequest.ShortCode" class="text-danger small"></span>
+                </div>
+                <div class="col-md-6">
+                    <label asp-for="EditRequest.Slug" class="form-label required"></label>
+                    <input asp-for="EditRequest.Slug" placeholder="cth: web-development" class="form-control" />
+                    <span asp-validation-for="EditRequest.Slug" class="text-danger small"></span>
+                </div>
+            </div>
+
+            <div>
+                <label asp-for="EditRequest.Tagline" class="form-label required"></label>
+                <input asp-for="EditRequest.Tagline" placeholder="Ringkasan satu kalimat untuk card" class="form-control" />
+                <span asp-validation-for="EditRequest.Tagline" class="text-danger small"></span>
+            </div>
+
+            <div>
+                <label asp-for="EditRequest.Description" class="form-label required"></label>
+                <textarea asp-for="EditRequest.Description" data-richtext placeholder="Tulis deskripsi kategori jasa" class="form-control" rows="4"></textarea>
+                <span asp-validation-for="EditRequest.Description" class="text-danger small"></span>
+            </div>
+        </div>
+    </section>
+
+    <section class="form-section">
+        <header class="form-section__header">
+            <span class="form-section__icon"><i class="ph-duotone ph-list-numbers"></i></span>
+            <div>
+                <h6 class="form-section__title">Konfigurasi &amp; komersial</h6>
+                <p class="form-section__desc">Urutan, ikon, harga mulai, estimasi, CTA, status, dan target audiens.</p>
+            </div>
+        </header>
+
+        <div class="form-section__body">
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <label asp-for="EditRequest.DisplayOrder" class="form-label required"></label>
+                    <input asp-for="EditRequest.DisplayOrder" type="number" min="0" class="form-control" />
+                    <span asp-validation-for="EditRequest.DisplayOrder" class="text-danger small"></span>
+                </div>
+                <div class="col-md-6">
+                    <label asp-for="EditRequest.IconName" class="form-label required"></label>
+                    <input asp-for="EditRequest.IconName" placeholder="cth: code, globe, briefcase" class="form-control" />
+                    <span asp-validation-for="EditRequest.IconName" class="text-danger small"></span>
+                </div>
+            </div>
+
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <label asp-for="EditRequest.StartingPrice" class="form-label"></label>
+                    <div class="input-group">
+                        <span class="input-group-text">Rp</span>
+                        <input asp-for="EditRequest.StartingPrice" data-currency-id placeholder="0" class="form-control" />
+                    </div>
+                    <span asp-validation-for="EditRequest.StartingPrice" class="text-danger small"></span>
+                </div>
+                <div class="col-md-6">
+                    <label asp-for="EditRequest.DeliveryEstimate" class="form-label"></label>
+                    <input asp-for="EditRequest.DeliveryEstimate" placeholder="cth: 1–3 minggu" class="form-control" />
+                    <span asp-validation-for="EditRequest.DeliveryEstimate" class="text-danger small"></span>
+                </div>
+            </div>
+
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <label asp-for="EditRequest.CtaLabel" class="form-label"></label>
+                    <input asp-for="EditRequest.CtaLabel" placeholder="cth: Konsultasi Gratis" class="form-control" />
+                    <span asp-validation-for="EditRequest.CtaLabel" class="text-danger small"></span>
+                </div>
+                <div class="col-md-6">
+                    <label asp-for="EditRequest.CtaUrl" class="form-label"></label>
+                    <input asp-for="EditRequest.CtaUrl" placeholder="https://..." class="form-control" />
+                    <span asp-validation-for="EditRequest.CtaUrl" class="text-danger small"></span>
+                </div>
+            </div>
+
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <label asp-for="EditRequest.BadgeText" class="form-label"></label>
+                    <input asp-for="EditRequest.BadgeText" placeholder="cth: Populer, Baru" class="form-control" />
+                    <span asp-validation-for="EditRequest.BadgeText" class="text-danger small"></span>
+                </div>
+                <div class="col-md-6">
+                    <label asp-for="EditRequest.TargetAudience" class="form-label"></label>
+                    <input asp-for="EditRequest.TargetAudience" placeholder="cth: UMKM, Startup" class="form-control" />
+                    <span asp-validation-for="EditRequest.TargetAudience" class="text-danger small"></span>
+                </div>
+            </div>
+
+            <div class="row g-3">
+                <div class="col-md-4">
+                    <label asp-for="EditRequest.IsActive" class="form-label"></label>
+                    @await Html.PartialAsync("~/Pages/Shared/_Dropdown.cshtml", new DropdownViewModel
+                    {
+                        Name = "EditRequest.IsActive",
+                        SelectedValue = Model.EditRequest.IsActive?.ToString().ToLowerInvariant(),
+                        Placeholder = "Status",
+                        Searchable = false,
+                        Items = [new() { Value = "true", Label = "Aktif" }, new() { Value = "false", Label = "Nonaktif" }]
+                    })
+                </div>
+                <div class="col-md-4">
+                    <label asp-for="EditRequest.IsFeatured" class="form-label"></label>
+                    @await Html.PartialAsync("~/Pages/Shared/_Dropdown.cshtml", new DropdownViewModel
+                    {
+                        Name = "EditRequest.IsFeatured",
+                        SelectedValue = Model.EditRequest.IsFeatured.ToString().ToLowerInvariant(),
+                        Placeholder = "Unggulan",
+                        Searchable = false,
+                        Items = [new() { Value = "false", Label = "Tidak" }, new() { Value = "true", Label = "Ya" }]
+                    })
+                </div>
+                <div class="col-md-4">
+                    <label asp-for="EditRequest.RequiresSchedule" class="form-label"></label>
+                    @await Html.PartialAsync("~/Pages/Shared/_Dropdown.cshtml", new DropdownViewModel
+                    {
+                        Name = "EditRequest.RequiresSchedule",
+                        SelectedValue = Model.EditRequest.RequiresSchedule.ToString().ToLowerInvariant(),
+                        Placeholder = "Jadwal",
+                        Searchable = false,
+                        Items = [new() { Value = "false", Label = "Tidak" }, new() { Value = "true", Label = "Ya" }]
+                    })
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="form-section">
+        <header class="form-section__header">
+            <span class="form-section__icon"><i class="ph-duotone ph-globe"></i></span>
+            <div>
+                <h6 class="form-section__title">SEO &amp; Metadata</h6>
+                <p class="form-section__desc">Judul dan deskripsi meta untuk mesin pencari.</p>
+            </div>
+        </header>
+
+        <div class="form-section__body">
+            <div>
+                <label asp-for="EditRequest.MetaTitle" class="form-label required"></label>
+                <input asp-for="EditRequest.MetaTitle" placeholder="Judul SEO kategori jasa" class="form-control" />
+                <span asp-validation-for="EditRequest.MetaTitle" class="text-danger small"></span>
+            </div>
+            <div>
+                <label asp-for="EditRequest.MetaDescription" class="form-label required"></label>
+                <textarea asp-for="EditRequest.MetaDescription" placeholder="Deskripsi meta untuk mesin pencari" class="form-control" rows="3"></textarea>
+                <span asp-validation-for="EditRequest.MetaDescription" class="text-danger small"></span>
+            </div>
+        </div>
+    </section>
+
+    <section class="form-section">
+        <header class="form-section__header">
+            <span class="form-section__icon"><i class="ph-duotone ph-image"></i></span>
+            <div>
+                <h6 class="form-section__title">Foto kategori jasa</h6>
+                <p class="form-section__desc">Unggah gambar baru jika ingin mengganti sampul.</p>
+            </div>
+        </header>
+
+        <div class="form-section__body">
+            <div>
+                <label asp-for="EditRequest.ImageFile" class="form-label"></label>
+                <input asp-for="EditRequest.ImageFile" type="file" accept="image/*" class="form-control" />
+                <span asp-validation-for="EditRequest.ImageFile" class="text-danger small"></span>
+            </div>
+        </div>
+    </section>
+</div>

@@ -1,0 +1,183 @@
+@using Althaf.Web.Modules.Offerings.Common.Enums
+@using Althaf.Web.SharedKernel.Models.Views
+@model Althaf.Web.Pages.Admin.Cms.Offerings.OfferingsModel
+
+<div class="d-flex flex-column gap-4">
+    <div asp-validation-summary="ModelOnly" class="text-danger small"></div>
+
+    <section class="form-section">
+        <header class="form-section__header">
+            <span class="form-section__icon"><i class="ph-duotone ph-briefcase"></i></span>
+            <div>
+                <h6 class="form-section__title">Informasi kategori jasa</h6>
+                <p class="form-section__desc">Nama, kode singkatan, slug, tagline, dan deskripsi.</p>
+            </div>
+        </header>
+
+        <div class="form-section__body">
+            <div>
+                <label asp-for="CreateServiceRequest.Name" class="form-label required"></label>
+                <input asp-for="CreateServiceRequest.Name" placeholder="Masukan nama kategori jasa" class="form-control" />
+                <span asp-validation-for="CreateServiceRequest.Name" class="text-danger small"></span>
+            </div>
+
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <label asp-for="CreateServiceRequest.ShortCode" class="form-label required"></label>
+                    <input asp-for="CreateServiceRequest.ShortCode" placeholder="cth: WEB, APP, UIUX" class="form-control" />
+                    <span asp-validation-for="CreateServiceRequest.ShortCode" class="text-danger small"></span>
+                </div>
+                <div class="col-md-6">
+                    <label asp-for="CreateServiceRequest.Slug" class="form-label required"></label>
+                    <input asp-for="CreateServiceRequest.Slug" placeholder="cth: web-development" class="form-control" />
+                    <span asp-validation-for="CreateServiceRequest.Slug" class="text-danger small"></span>
+                </div>
+            </div>
+
+            <div>
+                <label asp-for="CreateServiceRequest.Tagline" class="form-label required"></label>
+                <input asp-for="CreateServiceRequest.Tagline" placeholder="Ringkasan satu kalimat untuk card" class="form-control" />
+                <span asp-validation-for="CreateServiceRequest.Tagline" class="text-danger small"></span>
+            </div>
+
+            <div>
+                <label asp-for="CreateServiceRequest.Description" class="form-label required"></label>
+                <textarea asp-for="CreateServiceRequest.Description" data-richtext placeholder="Tulis deskripsi kategori jasa" class="form-control" rows="4"></textarea>
+                <span asp-validation-for="CreateServiceRequest.Description" class="text-danger small"></span>
+            </div>
+        </div>
+    </section>
+
+    <section class="form-section">
+        <header class="form-section__header">
+            <span class="form-section__icon"><i class="ph-duotone ph-list-numbers"></i></span>
+            <div>
+                <h6 class="form-section__title">Konfigurasi &amp; komersial</h6>
+                <p class="form-section__desc">Urutan, ikon, harga mulai, estimasi, CTA, dan target audiens.</p>
+            </div>
+        </header>
+
+        <div class="form-section__body">
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <label asp-for="CreateServiceRequest.DisplayOrder" class="form-label required"></label>
+                    <input asp-for="CreateServiceRequest.DisplayOrder" type="number" min="0" class="form-control" />
+                    <span asp-validation-for="CreateServiceRequest.DisplayOrder" class="text-danger small"></span>
+                </div>
+                <div class="col-md-6">
+                    <label asp-for="CreateServiceRequest.IconName" class="form-label required"></label>
+                    <input asp-for="CreateServiceRequest.IconName" placeholder="cth: code, globe, briefcase" class="form-control" />
+                    <span asp-validation-for="CreateServiceRequest.IconName" class="text-danger small"></span>
+                </div>
+            </div>
+
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <label asp-for="CreateServiceRequest.StartingPrice" class="form-label"></label>
+                    <div class="input-group">
+                        <span class="input-group-text">Rp</span>
+                        <input asp-for="CreateServiceRequest.StartingPrice" data-currency-id placeholder="0" class="form-control" />
+                    </div>
+                    <span asp-validation-for="CreateServiceRequest.StartingPrice" class="text-danger small"></span>
+                </div>
+                <div class="col-md-6">
+                    <label asp-for="CreateServiceRequest.DeliveryEstimate" class="form-label"></label>
+                    <input asp-for="CreateServiceRequest.DeliveryEstimate" placeholder="cth: 1–3 minggu" class="form-control" />
+                    <span asp-validation-for="CreateServiceRequest.DeliveryEstimate" class="text-danger small"></span>
+                </div>
+            </div>
+
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <label asp-for="CreateServiceRequest.CtaLabel" class="form-label"></label>
+                    <input asp-for="CreateServiceRequest.CtaLabel" placeholder="cth: Konsultasi Gratis" class="form-control" />
+                    <span asp-validation-for="CreateServiceRequest.CtaLabel" class="text-danger small"></span>
+                </div>
+                <div class="col-md-6">
+                    <label asp-for="CreateServiceRequest.CtaUrl" class="form-label"></label>
+                    <input asp-for="CreateServiceRequest.CtaUrl" placeholder="https://..." class="form-control" />
+                    <span asp-validation-for="CreateServiceRequest.CtaUrl" class="text-danger small"></span>
+                </div>
+            </div>
+
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <label asp-for="CreateServiceRequest.BadgeText" class="form-label"></label>
+                    <input asp-for="CreateServiceRequest.BadgeText" placeholder="cth: Populer, Baru" class="form-control" />
+                    <span asp-validation-for="CreateServiceRequest.BadgeText" class="text-danger small"></span>
+                </div>
+                <div class="col-md-6">
+                    <label asp-for="CreateServiceRequest.TargetAudience" class="form-label"></label>
+                    <input asp-for="CreateServiceRequest.TargetAudience" placeholder="cth: UMKM, Startup" class="form-control" />
+                    <span asp-validation-for="CreateServiceRequest.TargetAudience" class="text-danger small"></span>
+                </div>
+            </div>
+
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <label asp-for="CreateServiceRequest.IsFeatured" class="form-label"></label>
+                    @await Html.PartialAsync("~/Pages/Shared/_Dropdown.cshtml", new DropdownViewModel
+                    {
+                        Name = "CreateServiceRequest.IsFeatured",
+                        SelectedValue = Model.CreateServiceRequest.IsFeatured.ToString().ToLowerInvariant(),
+                        Placeholder = "Unggulan",
+                        Searchable = false,
+                        Items = [new() { Value = "false", Label = "Tidak" }, new() { Value = "true", Label = "Ya" }]
+                    })
+                </div>
+                <div class="col-md-6">
+                    <label asp-for="CreateServiceRequest.RequiresSchedule" class="form-label"></label>
+                    @await Html.PartialAsync("~/Pages/Shared/_Dropdown.cshtml", new DropdownViewModel
+                    {
+                        Name = "CreateServiceRequest.RequiresSchedule",
+                        SelectedValue = Model.CreateServiceRequest.RequiresSchedule.ToString().ToLowerInvariant(),
+                        Placeholder = "Butuh jadwal?",
+                        Searchable = false,
+                        Items = [new() { Value = "false", Label = "Tidak" }, new() { Value = "true", Label = "Ya" }]
+                    })
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="form-section">
+        <header class="form-section__header">
+            <span class="form-section__icon"><i class="ph-duotone ph-globe"></i></span>
+            <div>
+                <h6 class="form-section__title">SEO &amp; Metadata</h6>
+                <p class="form-section__desc">Judul dan deskripsi meta untuk mesin pencari.</p>
+            </div>
+        </header>
+
+        <div class="form-section__body">
+            <div>
+                <label asp-for="CreateServiceRequest.MetaTitle" class="form-label required"></label>
+                <input asp-for="CreateServiceRequest.MetaTitle" placeholder="Judul SEO kategori jasa" class="form-control" />
+                <span asp-validation-for="CreateServiceRequest.MetaTitle" class="text-danger small"></span>
+            </div>
+            <div>
+                <label asp-for="CreateServiceRequest.MetaDescription" class="form-label required"></label>
+                <textarea asp-for="CreateServiceRequest.MetaDescription" placeholder="Deskripsi meta untuk mesin pencari" class="form-control" rows="3"></textarea>
+                <span asp-validation-for="CreateServiceRequest.MetaDescription" class="text-danger small"></span>
+            </div>
+        </div>
+    </section>
+
+    <section class="form-section">
+        <header class="form-section__header">
+            <span class="form-section__icon"><i class="ph-duotone ph-image"></i></span>
+            <div>
+                <h6 class="form-section__title">Foto kategori jasa</h6>
+                <p class="form-section__desc">Unggah gambar sampul kategori jasa.</p>
+            </div>
+        </header>
+
+        <div class="form-section__body">
+            <div>
+                <label asp-for="CreateServiceRequest.ImageFile" class="form-label required"></label>
+                <input asp-for="CreateServiceRequest.ImageFile" type="file" accept="image/*" class="form-control" />
+                <span asp-validation-for="CreateServiceRequest.ImageFile" class="text-danger small"></span>
+            </div>
+        </div>
+    </section>
+</div>

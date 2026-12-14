@@ -1,0 +1,275 @@
+@page
+@model Althaf.Web.Pages.AboutModel
+@{
+    Layout = "_PublicLayout";
+    ViewData["PageName"] = "about";
+    ViewData["Title"] = "Tentang Althaf Mulya | Web Developer Padang";
+    ViewData["Description"] = "Profil Althaf Mulya, riwayat pendidikan, pengalaman, pencapaian, serta keahlian teknis dalam pengembangan web ASP.NET Core dan .NET.";
+    ViewData["Canonical"] = "https://althaf-profile.my.id/about";
+}
+
+<!-- Breadcrumb -->
+<div class="bg-light border-bottom py-2">
+    <div class="container">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb mb-0 small">
+                <li class="breadcrumb-item"><a asp-page="/Index" class="text-decoration-none text-secondary">Home</a></li>
+                <li class="breadcrumb-item active text-dark fw-medium" aria-current="page">About</li>
+            </ol>
+        </nav>
+    </div>
+</div>
+
+<!-- Personal Info -->
+<section class="py-5 border-bottom">
+    <div class="container py-lg-4">
+        <div class="row align-items-center g-5">
+            <div class="col-12 col-lg-7">
+                <span class="badge rounded-pill text-bg-light border text-dark mb-3 px-3 py-2 fw-normal">About Me</span>
+                <h1 class="h2 fw-semibold mb-3">Althaf Mulya</h1>
+                <p id="about-description" class="text-secondary mb-4">
+                    Halo aku Althaf, junior software engineer dari Padang, Indonesia, yang berfokus pada web development menggunakan C# dan .NET. Aku tertarik pada software architecture dan membangun sistem yang andal serta mudah dikembangkan.
+                </p>
+
+                <div class="row g-3 mb-4">
+                    <div class="col-12 col-md-6">
+                        <div class="card h-100 border rounded-4 p-3 bg-light">
+                            <h2 class="h6 fw-medium mb-1">Visi</h2>
+                            <p class="small text-secondary mb-0">
+                                Merancang perangkat lunak yang terstruktur, mudah dirawat jangka panjang, dan memberi dampak nyata bagi pengguna.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="col-12 col-md-6">
+                        <div class="card h-100 border rounded-4 p-3 bg-light">
+                            <h2 class="h6 fw-medium mb-1">Misi</h2>
+                            <p class="small text-secondary mb-0">
+                                Menerapkan Domain-Driven Design, Clean Architecture, dan standar keamanan modern pada setiap sistem web yang dibangun.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="d-flex flex-wrap gap-2">
+                    <a href="https://github.com/Althaf671" target="_blank" rel="noopener" class="btn btn-dark rounded-pill px-4">GitHub ↗</a>
+                    <a href="https://www.linkedin.com/in/muhammad-althaf-mulya-9a2682319" target="_blank" rel="noopener" class="btn btn-outline-dark rounded-pill px-4">LinkedIn ↗</a>
+                    <a asp-page="/Contact" class="btn btn-light border rounded-pill px-4">Hubungi Saya</a>
+                </div>
+            </div>
+
+            <div class="col-12 col-lg-5">
+                <div id="about-image" class="rounded-4 overflow-hidden shadow-sm border">
+                    <img src="~/assets/my-photo.webp" alt="Althaf Mulya" class="img-fluid w-100 object-fit-cover" />
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Education Timeline -->
+<section class="py-5 border-bottom">
+    <div class="container py-lg-3">
+        <div class="d-flex align-items-center gap-3 mb-4">
+            <span class="small font-monospace text-secondary fw-semibold">[01] Education</span>
+            <hr class="flex-grow-1 my-0" />
+        </div>
+        <h2 class="h4 fw-medium mb-4">Riwayat Pendidikan</h2>
+
+        <div class="row g-3">
+            <div class="col-12 col-md-4">
+                <div class="card h-100 border rounded-4 p-4 feature-card">
+                    <div class="d-flex align-items-center gap-3 mb-3">
+                        <img src="~/assets/logo-unand.webp" alt="Universitas Andalas" width="44" height="44" class="rounded-3 border bg-white p-1 object-fit-contain" />
+                        <div>
+                            <span class="badge text-bg-dark mb-1">2025 – 2029</span>
+                            <h3 class="h6 fw-medium mb-0">Universitas Andalas</h3>
+                        </div>
+                    </div>
+                    <p class="small text-secondary mb-0">S1 Informatika — Fakultas Teknologi Informasi, Padang.</p>
+                </div>
+            </div>
+
+            <div class="col-12 col-md-4">
+                <div class="card h-100 border rounded-4 p-4 feature-card">
+                    <div class="d-flex align-items-center gap-3 mb-3">
+                        <img src="~/assets/logo-sma.webp" alt="SMA Negeri 2 Harau" width="44" height="44" class="rounded-3 border bg-white p-1 object-fit-contain" />
+                        <div>
+                            <span class="badge text-bg-secondary mb-1">2021 – 2024</span>
+                            <h3 class="h6 fw-medium mb-0">SMA Negeri 2 Harau</h3>
+                        </div>
+                    </div>
+                    <p class="small text-secondary mb-0">Pendidikan Menengah Atas — mulai mendalami pemrograman dan pengembangan web.</p>
+                </div>
+            </div>
+
+            <div class="col-12 col-md-4">
+                <div class="card h-100 border rounded-4 p-4 feature-card">
+                    <div class="d-flex align-items-center gap-3 mb-3">
+                        <img src="~/assets/logo-smp.webp" alt="SMPI Raudhatul Jannah" width="44" height="44" class="rounded-3 border bg-white p-1 object-fit-contain" />
+                        <div>
+                            <span class="badge text-bg-secondary mb-1">2019 – 2021</span>
+                            <h3 class="h6 fw-medium mb-0">SMPI Raudhatul Jannah</h3>
+                        </div>
+                    </div>
+                    <p class="small text-secondary mb-0">Pendidikan Menengah Pertama — pengenalan dasar logika dan teknologi.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Experience & Achievement Timeline (Accordion) -->
+<section class="py-5 border-bottom">
+    <div class="container py-lg-3">
+        <div class="row g-5">
+            <div class="col-12 col-lg-6">
+                <div class="d-flex align-items-center gap-3 mb-3">
+                    <span class="small font-monospace text-secondary fw-semibold">[02] Experience</span>
+                    <hr class="flex-grow-1 my-0" />
+                </div>
+                <h2 class="h4 fw-medium mb-4">Pengalaman</h2>
+
+                <div class="accordion" id="experienceAccordion">
+                    <div class="accordion-item">
+                        <h3 class="accordion-header" id="expHead1">
+                            <button class="accordion-button fw-medium" type="button" data-bs-toggle="collapse" data-bs-target="#expBody1" aria-expanded="true" aria-controls="expBody1">
+                                Freelance Full-Stack Web Developer (2024 – Sekarang)
+                            </button>
+                        </h3>
+                        <div id="expBody1" class="accordion-collapse collapse show" aria-labelledby="expHead1" data-bs-parent="#experienceAccordion">
+                            <div class="accordion-body small text-secondary">
+                                Merancang dan membangun website company profile, CMS kustom, sistem informasi, dan backend API menggunakan ASP.NET Core, EF Core, PostgreSQL, serta Bootstrap 5.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item">
+                        <h3 class="accordion-header" id="expHead2">
+                            <button class="accordion-button collapsed fw-medium" type="button" data-bs-toggle="collapse" data-bs-target="#expBody2" aria-expanded="false" aria-controls="expBody2">
+                                Independent Software Architecture Projects (2023 – Sekarang)
+                            </button>
+                        </h3>
+                        <div id="expBody2" class="accordion-collapse collapse" aria-labelledby="expHead2" data-bs-parent="#experienceAccordion">
+                            <div class="accordion-body small text-secondary">
+                                Membangun berbagai aplikasi modular seperti portal manajemen studio (CMS &amp; CRM), utilitas pemrosesan PDF/gambar, serta eksperimen Domain-Driven Design dan Outbox Pattern.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-12 col-lg-6">
+                <div class="d-flex align-items-center gap-3 mb-3">
+                    <span class="small font-monospace text-secondary fw-semibold">[03] Achievements</span>
+                    <hr class="flex-grow-1 my-0" />
+                </div>
+                <h2 class="h4 fw-medium mb-4">Pencapaian</h2>
+
+                <div class="accordion" id="achievementAccordion">
+                    <div class="accordion-item">
+                        <h3 class="accordion-header" id="achHead1">
+                            <button class="accordion-button fw-medium" type="button" data-bs-toggle="collapse" data-bs-target="#achBody1" aria-expanded="true" aria-controls="achBody1">
+                                Membangun CMS &amp; Portfolio Platform Mandiri (.NET 10)
+                            </button>
+                        </h3>
+                        <div id="achBody1" class="accordion-collapse collapse show" aria-labelledby="achHead1" data-bs-parent="#achievementAccordion">
+                            <div class="accordion-body small text-secondary">
+                                Berhasil mengembangkan CMS kustom lengkap dengan RBAC, Audit Log, Outbox Pattern, RichText Editor (Quill + HtmlSanitizer), dan manajemen portofolio secara penuh.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item">
+                        <h3 class="accordion-header" id="achHead2">
+                            <button class="accordion-button collapsed fw-medium" type="button" data-bs-toggle="collapse" data-bs-target="#achBody2" aria-expanded="false" aria-controls="achBody2">
+                                Peluncuran Suite Utilitas Web Publik (Shinee Tools)
+                            </button>
+                        </h3>
+                        <div id="achBody2" class="accordion-collapse collapse" aria-labelledby="achHead2" data-bs-parent="#achievementAccordion">
+                            <div class="accordion-body small text-secondary">
+                                Merilis aplikasi web utilitas pemrosesan PDF dan konversi gambar WebP yang dapat diakses secara publik.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Skills (Progress Bars) -->
+<section class="py-5">
+    <div class="container py-lg-3">
+        <div class="d-flex align-items-center gap-3 mb-3">
+            <span class="small font-monospace text-secondary fw-semibold">[04] Technical Skills</span>
+            <hr class="flex-grow-1 my-0" />
+        </div>
+        <h2 class="h4 fw-medium mb-4">Keahlian Teknis</h2>
+
+        <div class="row g-4">
+            <div class="col-12 col-md-6">
+                <div class="mb-3">
+                    <div class="d-flex justify-content-between small fw-medium mb-1">
+                        <span>C# &amp; ASP.NET Core (.NET 10)</span>
+                        <span>90%</span>
+                    </div>
+                    <div class="progress" role="progressbar" aria-label="C# and ASP.NET Core" aria-valuenow="90" aria-valuemin="0" aria-valuemax="100" style="height: 8px;">
+                        <div class="progress-bar bg-dark" style="width: 90%"></div>
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <div class="d-flex justify-content-between small fw-medium mb-1">
+                        <span>PostgreSQL &amp; Entity Framework Core</span>
+                        <span>85%</span>
+                    </div>
+                    <div class="progress" role="progressbar" aria-label="PostgreSQL and EF Core" aria-valuenow="85" aria-valuemin="0" aria-valuemax="100" style="height: 8px;">
+                        <div class="progress-bar bg-dark" style="width: 85%"></div>
+                    </div>
+                </div>
+
+                <div class="mb-0">
+                    <div class="d-flex justify-content-between small fw-medium mb-1">
+                        <span>Domain-Driven Design &amp; Clean Architecture</span>
+                        <span>85%</span>
+                    </div>
+                    <div class="progress" role="progressbar" aria-label="DDD and Clean Architecture" aria-valuenow="85" aria-valuemin="0" aria-valuemax="100" style="height: 8px;">
+                        <div class="progress-bar bg-dark" style="width: 85%"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-12 col-md-6">
+                <div class="mb-3">
+                    <div class="d-flex justify-content-between small fw-medium mb-1">
+                        <span>HTML5, CSS3, SCSS &amp; Bootstrap 5</span>
+                        <span>88%</span>
+                    </div>
+                    <div class="progress" role="progressbar" aria-label="HTML CSS Bootstrap" aria-valuenow="88" aria-valuemin="0" aria-valuemax="100" style="height: 8px;">
+                        <div class="progress-bar bg-dark" style="width: 88%"></div>
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <div class="d-flex justify-content-between small fw-medium mb-1">
+                        <span>JavaScript (ES6+) &amp; HTMX</span>
+                        <span>80%</span>
+                    </div>
+                    <div class="progress" role="progressbar" aria-label="JavaScript and HTMX" aria-valuenow="80" aria-valuemin="0" aria-valuemax="100" style="height: 8px;">
+                        <div class="progress-bar bg-dark" style="width: 80%"></div>
+                    </div>
+                </div>
+
+                <div class="mb-0">
+                    <div class="d-flex justify-content-between small fw-medium mb-1">
+                        <span>Docker, Nginx &amp; Linux Deployment</span>
+                        <span>78%</span>
+                    </div>
+                    <div class="progress" role="progressbar" aria-label="Docker and Nginx" aria-valuenow="78" aria-valuemin="0" aria-valuemax="100" style="height: 8px;">
+                        <div class="progress-bar bg-dark" style="width: 78%"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

@@ -1,0 +1,228 @@
+@using Althaf.Web.Modules.Portfolios.Common.Enums
+@using Althaf.Web.SharedKernel.Models.Views
+@model Althaf.Web.Pages.Admin.Cms.Portfolios.PortfoliosModel
+
+<div class="d-flex flex-column gap-4">
+    <div asp-validation-summary="ModelOnly" class="text-danger small"></div>
+
+    @* ---- Section 1: informasi projek ---- *@
+    <section class="form-section">
+        <header class="form-section__header">
+            <span class="form-section__icon"><i class="ph-duotone ph-image"></i></span>
+            <div>
+                <h6 class="form-section__title">Informasi projek</h6>
+                <p class="form-section__desc">Judul, slug, kategori, tagline, dan status projek.</p>
+            </div>
+        </header>
+
+        <div class="form-section__body">
+            <div>
+                <label asp-for="CreateItemRequest.PortfolioCategoryId" class="form-label required"></label>
+                @await Html.PartialAsync("~/Pages/Shared/_Dropdown.cshtml", new DropdownViewModel
+                {
+                    Name = "CreateItemRequest.PortfolioCategoryId",
+                    SelectedValue = Model.CreateItemRequest.PortfolioCategoryId,
+                    Placeholder = "Pilih kategori",
+                    SearchPlaceholder = "Cari kategori...",
+                    Items = Model.CategoryOptions.Select(o => new DropdownItem
+                    {
+                        Value = o.Value,
+                        Label = o.Text
+                    }).ToList()
+                })
+                <span asp-validation-for="CreateItemRequest.PortfolioCategoryId" class="text-danger small"></span>
+            </div>
+
+            <div>
+                <label asp-for="CreateItemRequest.Title" class="form-label required"></label>
+                <input asp-for="CreateItemRequest.Title" placeholder="Masukan judul projek" class="form-control" />
+                <span asp-validation-for="CreateItemRequest.Title" class="text-danger small"></span>
+            </div>
+
+            <div class="row g-3">
+                <div class="col-md-7">
+                    <label asp-for="CreateItemRequest.Slug" class="form-label required"></label>
+                    <input asp-for="CreateItemRequest.Slug" placeholder="cth: hris-enterprise" class="form-control" />
+                    <span asp-validation-for="CreateItemRequest.Slug" class="text-danger small"></span>
+                </div>
+                <div class="col-md-5">
+                    <label asp-for="CreateItemRequest.DisplayOrder" class="form-label required"></label>
+                    <input asp-for="CreateItemRequest.DisplayOrder" type="number" min="0" class="form-control" />
+                    <span asp-validation-for="CreateItemRequest.DisplayOrder" class="text-danger small"></span>
+                </div>
+            </div>
+
+            <div>
+                <label asp-for="CreateItemRequest.Tagline" class="form-label required"></label>
+                <input asp-for="CreateItemRequest.Tagline" placeholder="Ringkasan satu kalimat tentang projek" class="form-control" />
+                <span asp-validation-for="CreateItemRequest.Tagline" class="text-danger small"></span>
+            </div>
+
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <label asp-for="CreateItemRequest.Status" class="form-label"></label>
+                    @await Html.PartialAsync("~/Pages/Shared/_Dropdown.cshtml", new DropdownViewModel
+                    {
+                        Name = "CreateItemRequest.Status",
+                        SelectedValue = Model.CreateItemRequest.Status.ToString(),
+                        Placeholder = "Pilih status projek",
+                        Searchable = false,
+                        Items = Enum.GetNames<ProjectStatus>().Select(s => new DropdownItem { Value = s, Label = s }).ToList()
+                    })
+                    <span asp-validation-for="CreateItemRequest.Status" class="text-danger small"></span>
+                </div>
+                <div class="col-md-6">
+                    <label asp-for="CreateItemRequest.IsFeatured" class="form-label"></label>
+                    @await Html.PartialAsync("~/Pages/Shared/_Dropdown.cshtml", new DropdownViewModel
+                    {
+                        Name = "CreateItemRequest.IsFeatured",
+                        SelectedValue = Model.CreateItemRequest.IsFeatured.ToString().ToLowerInvariant(),
+                        Placeholder = "Pilih status unggulan",
+                        Searchable = false,
+                        Items =
+                        [
+                            new() { Value = "false", Label = "Tidak" },
+                            new() { Value = "true", Label = "Ya, Unggulan" }
+                        ]
+                    })
+                    <span asp-validation-for="CreateItemRequest.IsFeatured" class="text-danger small"></span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    @* ---- Section 2: teknis, klien & timeline ---- *@
+    <section class="form-section">
+        <header class="form-section__header">
+            <span class="form-section__icon"><i class="ph-duotone ph-briefcase"></i></span>
+            <div>
+                <h6 class="form-section__title">Teknis, klien &amp; timeline</h6>
+                <p class="form-section__desc">Klien, peran, tech stack, tautan, dan tanggal pengerjaan.</p>
+            </div>
+        </header>
+
+        <div class="form-section__body">
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <label asp-for="CreateItemRequest.ClientName" class="form-label"></label>
+                    <input asp-for="CreateItemRequest.ClientName" placeholder="cth: PT Maju Jaya / Personal" class="form-control" />
+                    <span asp-validation-for="CreateItemRequest.ClientName" class="text-danger small"></span>
+                </div>
+                <div class="col-md-6">
+                    <label asp-for="CreateItemRequest.Role" class="form-label required"></label>
+                    <input asp-for="CreateItemRequest.Role" placeholder="cth: Full-Stack Developer" class="form-control" />
+                    <span asp-validation-for="CreateItemRequest.Role" class="text-danger small"></span>
+                </div>
+            </div>
+
+            <div data-list-field data-name="CreateItemRequest.TechStack"
+                 data-values="@System.Text.Json.JsonSerializer.Serialize(Model.CreateItemRequest.TechStack)"
+                 data-placeholder="Ketik tech stack lalu Enter (cth: .NET 10)">
+                <label asp-for="CreateItemRequest.TechStack" class="form-label"></label>
+                <div data-list-items></div>
+                <span asp-validation-for="CreateItemRequest.TechStack" class="text-danger small"></span>
+            </div>
+
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <label asp-for="CreateItemRequest.LiveOrRepoUrl" class="form-label"></label>
+                    <input asp-for="CreateItemRequest.LiveOrRepoUrl" type="url" placeholder="https://..." class="form-control" />
+                    <span asp-validation-for="CreateItemRequest.LiveOrRepoUrl" class="text-danger small"></span>
+                </div>
+                <div class="col-md-6">
+                    <label asp-for="CreateItemRequest.VideoDemoUrl" class="form-label"></label>
+                    <input asp-for="CreateItemRequest.VideoDemoUrl" type="url" placeholder="https://..." class="form-control" />
+                    <span asp-validation-for="CreateItemRequest.VideoDemoUrl" class="text-danger small"></span>
+                </div>
+            </div>
+
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <label asp-for="CreateItemRequest.StartedAt" class="form-label"></label>
+                    <input asp-for="CreateItemRequest.StartedAt" type="date" class="form-control" />
+                    <span asp-validation-for="CreateItemRequest.StartedAt" class="text-danger small"></span>
+                </div>
+                <div class="col-md-6">
+                    <label asp-for="CreateItemRequest.CompletedAt" class="form-label"></label>
+                    <input asp-for="CreateItemRequest.CompletedAt" type="date" class="form-control" />
+                    <span asp-validation-for="CreateItemRequest.CompletedAt" class="text-danger small"></span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    @* ---- Section 3: konten rich text ---- *@
+    <section class="form-section">
+        <header class="form-section__header">
+            <span class="form-section__icon"><i class="ph-duotone ph-newspaper"></i></span>
+            <div>
+                <h6 class="form-section__title">Konten projek</h6>
+                <p class="form-section__desc">Deskripsi utama, fitur unggulan, dan studi kasus.</p>
+            </div>
+        </header>
+
+        <div class="form-section__body">
+            <div>
+                <label asp-for="CreateItemRequest.Description" class="form-label required"></label>
+                <textarea asp-for="CreateItemRequest.Description" data-richtext placeholder="Tulis deskripsi projek" class="form-control" rows="4"></textarea>
+                <span asp-validation-for="CreateItemRequest.Description" class="text-danger small"></span>
+            </div>
+
+            <div>
+                <label asp-for="CreateItemRequest.KeyFeatures" class="form-label"></label>
+                <textarea asp-for="CreateItemRequest.KeyFeatures" data-richtext placeholder="Daftar fitur utama yang dibangun" class="form-control" rows="4"></textarea>
+                <span asp-validation-for="CreateItemRequest.KeyFeatures" class="text-danger small"></span>
+            </div>
+
+            <div>
+                <label asp-for="CreateItemRequest.CaseStudy" class="form-label"></label>
+                <textarea asp-for="CreateItemRequest.CaseStudy" data-richtext placeholder="Tantangan, solusi, dan dampak projek" class="form-control" rows="4"></textarea>
+                <span asp-validation-for="CreateItemRequest.CaseStudy" class="text-danger small"></span>
+            </div>
+        </div>
+    </section>
+
+    @* ---- Section 4: SEO ---- *@
+    <section class="form-section">
+        <header class="form-section__header">
+            <span class="form-section__icon"><i class="ph-duotone ph-globe"></i></span>
+            <div>
+                <h6 class="form-section__title">SEO &amp; Metadata</h6>
+                <p class="form-section__desc">Judul dan deskripsi meta untuk mesin pencari.</p>
+            </div>
+        </header>
+
+        <div class="form-section__body">
+            <div>
+                <label asp-for="CreateItemRequest.MetaTitle" class="form-label required"></label>
+                <input asp-for="CreateItemRequest.MetaTitle" placeholder="Judul SEO projek" class="form-control" />
+                <span asp-validation-for="CreateItemRequest.MetaTitle" class="text-danger small"></span>
+            </div>
+
+            <div>
+                <label asp-for="CreateItemRequest.MetaDescription" class="form-label required"></label>
+                <textarea asp-for="CreateItemRequest.MetaDescription" placeholder="Deskripsi singkat untuk mesin pencari" class="form-control" rows="3"></textarea>
+                <span asp-validation-for="CreateItemRequest.MetaDescription" class="text-danger small"></span>
+            </div>
+        </div>
+    </section>
+
+    @* ---- Section 5: foto projek ---- *@
+    <section class="form-section">
+        <header class="form-section__header">
+            <span class="form-section__icon"><i class="ph-duotone ph-camera"></i></span>
+            <div>
+                <h6 class="form-section__title">Foto projek</h6>
+                <p class="form-section__desc">Unggah gambar utama projek.</p>
+            </div>
+        </header>
+
+        <div class="form-section__body">
+            <div>
+                <label asp-for="CreateItemRequest.ImageFile" class="form-label required"></label>
+                <input asp-for="CreateItemRequest.ImageFile" type="file" accept="image/*" class="form-control" />
+                <span asp-validation-for="CreateItemRequest.ImageFile" class="text-danger small"></span>
+            </div>
+        </div>
+    </section>
+</div>

@@ -1,0 +1,203 @@
+@page
+@model Althaf.Web.Pages.IndexModel
+@{
+    Layout = "_PublicLayout";
+    ViewData["PageName"] = "home";
+    ViewData["Title"] = "Althaf Mulya | Web Developer Padang – ASP.NET Core & .NET";
+    ViewData["Description"] = "Althaf Mulya, web developer di Padang. Jasa pembuatan website, CMS, sistem informasi, dan backend API dengan ASP.NET Core. Estimasi biaya transparan, bisa remote.";
+    ViewData["Canonical"] = "https://althaf-profile.my.id/";
+}
+
+@section Head {
+    <meta name="geo.region" content="ID-SB" />
+    <meta name="geo.placename" content="Padang" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Althaf Mulya" />
+    <meta property="og:title" content="Althaf Mulya | Web Developer Padang" />
+    <meta property="og:description" content="Web developer di Padang. Website, CMS, sistem informasi, dan backend API dengan ASP.NET Core." />
+    <meta property="og:url" content="https://althaf-profile.my.id/" />
+    <meta property="og:locale" content="id_ID" />
+    <meta name="twitter:card" content="summary_large_image" />
+}
+
+<!-- Hero Section (Gradient + Heading + Subheading + 2+ CTA Buttons) -->
+<section class="hero-gradient py-5 border-bottom">
+    <div class="container py-lg-5">
+        <span class="badge rounded-pill text-bg-dark mb-3 px-3 py-2 fw-normal">Web Developer · ASP.NET Core &amp; .NET</span>
+        <h1 id="hero-name" class="display-5 fw-semibold mb-3">Althaf Mulya</h1>
+        <p id="short-description" class="fs-6 text-secondary mb-4 col-lg-7">
+            Ada untuk membangun sesuatu yang bermanfaat. Dengan .NET apa saja bisa dibuat.
+        </p>
+
+        <div class="d-flex flex-wrap gap-3 mb-5">
+            <a asp-page="/Portfolio" class="btn btn-dark btn-lg rounded-pill px-4">
+                Lihat Portfolio <span aria-hidden="true">→</span>
+            </a>
+            <a asp-page="/Contact" class="btn btn-outline-dark btn-lg rounded-pill px-4">
+                Hubungi Saya
+            </a>
+            <a id="hero-linkedin" class="btn btn-light border btn-lg rounded-pill px-4 d-inline-flex align-items-center gap-2" target="_blank" rel="noopener" aria-label="LinkedIn">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <rect x="1.5" y="1.5" width="21" height="21" rx="1" fill="none" stroke="currentColor" stroke-width="2" />
+                    <circle cx="7" cy="7.4" r="1.5" />
+                    <rect x="5.8" y="10" width="2.4" height="8" />
+                    <path d="M10.5 10h2.3v1.1c.5-.8 1.4-1.3 2.6-1.3 2.2 0 3.1 1.4 3.1 3.6V18h-2.4v-4.2c0-1.1-.4-1.8-1.4-1.8s-1.5.7-1.5 1.8V18h-2.4z" />
+                </svg>
+                <span>LinkedIn</span>
+            </a>
+        </div>
+
+        <div class="list-role-domicile pt-3 border-top">
+            <ol class="list-unstyled d-flex flex-wrap gap-4 mb-0"></ol>
+        </div>
+    </div>
+</section>
+
+<!-- Features / Services Section (3-Column Grid + Icon Cards + Hover Effects) -->
+<section id="skills" class="py-5">
+    <div class="container py-lg-3">
+        <div class="section-label d-flex align-items-center gap-3 mb-4">
+            <span class="small font-monospace text-secondary fw-semibold">[01] Capabilities &amp; Services</span>
+            <hr class="flex-grow-1 my-0" />
+        </div>
+        <div class="skills-grid row g-4"></div>
+    </div>
+</section>
+
+<!-- Tech Stack -->
+<section class="py-4 bg-light border-top border-bottom">
+    <div class="container">
+        <div id="tech-marquee-track" class="d-flex flex-wrap justify-content-center gap-2"></div>
+    </div>
+</section>
+
+<!-- Carousel / Slider (Wajib: Min 3 Slides, Prev/Next Controls, Indicators) -->
+<section id="highlights" class="py-5 border-bottom">
+    <div class="container py-lg-4">
+        <div class="section-label d-flex align-items-center gap-3 mb-4">
+            <span class="small font-monospace text-secondary fw-semibold">[02] Featured Gallery</span>
+            <hr class="flex-grow-1 my-0" />
+        </div>
+
+        <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-end gap-3 mb-4">
+            <div>
+                <h2 class="h3 fw-medium mb-1">Sorotan Proyek &amp; Arsitektur</h2>
+                <p class="small text-secondary mb-0">Cuplikan beberapa sistem dan aplikasi web yang telah dibangun.</p>
+            </div>
+            <a asp-page="/Portfolio" class="btn btn-outline-dark btn-sm rounded-pill px-3 align-self-start">
+                Semua Portfolio →
+            </a>
+        </div>
+
+        <div id="highlightCarousel" class="carousel slide rounded-4 overflow-hidden border shadow-sm" data-bs-ride="carousel">
+            <div class="carousel-indicators">
+                <button type="button" data-bs-target="#highlightCarousel" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+                <button type="button" data-bs-target="#highlightCarousel" data-bs-slide-to="1" aria-label="Slide 2"></button>
+                <button type="button" data-bs-target="#highlightCarousel" data-bs-slide-to="2" aria-label="Slide 3"></button>
+            </div>
+
+            <div class="carousel-inner">
+                <div class="carousel-item active">
+                    <div class="ratio ratio-21x9 bg-dark">
+                        <img src="~/assets/shinee-tools.webp" class="w-100 h-100 object-fit-cover opacity-75" alt="Shinee Tools Web Utility" />
+                    </div>
+                    <div class="carousel-caption d-none d-md-block text-start">
+                        <div class="carousel-caption-box rounded-3 p-3 d-inline-block">
+                            <span class="badge text-bg-light mb-2">Web Utility · ASP.NET Core</span>
+                            <h5 class="h6 fw-medium mb-1">Shinee Tools</h5>
+                            <p class="small mb-0">Suite utilitas PDF dan konversi gambar ringan berbasis web.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="carousel-item">
+                    <div class="ratio ratio-21x9 bg-dark">
+                        <img src="~/assets/noir.webp" class="w-100 h-100 object-fit-cover opacity-75" alt="Noir Studio CMS & CRM" />
+                    </div>
+                    <div class="carousel-caption d-none d-md-block text-start">
+                        <div class="carousel-caption-box rounded-3 p-3 d-inline-block">
+                            <span class="badge text-bg-light mb-2">CMS &amp; CRM · .NET 10</span>
+                            <h5 class="h6 fw-medium mb-1">Studio Management &amp; Customer Portal</h5>
+                            <p class="small mb-0">Platform booking, penagihan, manajemen konten, dan granular RBAC.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="carousel-item">
+                    <div class="ratio ratio-21x9 bg-dark">
+                        <img src="~/assets/saranin.webp" class="w-100 h-100 object-fit-cover opacity-75" alt="Saranin Feedback System" />
+                    </div>
+                    <div class="carousel-caption d-none d-md-block text-start">
+                        <div class="carousel-caption-box rounded-3 p-3 d-inline-block">
+                            <span class="badge text-bg-light mb-2">Information System · Clean Architecture</span>
+                            <h5 class="h6 fw-medium mb-1">Saranin</h5>
+                            <p class="small mb-0">Sistem pengelolaan saran dan aspirasi berbasis web dengan pelacakan status.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <button class="carousel-control-prev" type="button" data-bs-target="#highlightCarousel" data-bs-slide="prev">
+                <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Previous</span>
+            </button>
+            <button class="carousel-control-next" type="button" data-bs-target="#highlightCarousel" data-bs-slide="next">
+                <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Next</span>
+            </button>
+        </div>
+    </div>
+</section>
+
+<!-- How I Engineer -->
+<section id="design-principle" class="approach-card py-5 border-bottom" aria-labelledby="approach-title">
+    <div class="container py-lg-3">
+        <div class="section-label d-flex align-items-center gap-3 mb-4">
+            <span class="small font-monospace text-secondary fw-semibold">[03] How I Engineer</span>
+            <hr class="flex-grow-1 my-0" />
+        </div>
+
+        <div class="mb-4 col-lg-8">
+            <h2 class="approach-card__title h3 fw-medium mb-2" id="approach-title">kode yang bicara bahasa bisnis.</h2>
+            <p class="approach-card__lead small text-secondary mb-0">
+                Pendekatan aku dalam membangun backend: dimulai dari memahami aturan bisnis, lalu menuangkannya ke model domain yang jelas, bukan dari tabel database.
+            </p>
+        </div>
+
+        <div class="card border rounded-4 shadow-sm overflow-hidden">
+            <div class="card-body p-4 p-lg-5">
+                <div class="row align-items-center g-4">
+                    <div class="col-12 col-lg-6">
+                        <p class="approach-card__description text-secondary mb-4" id="approach-description"></p>
+                        <ul class="approach-card__details ps-3 mb-0" id="approach-details"></ul>
+                    </div>
+                    <div class="col-12 col-lg-6">
+                        <div class="approach-stack" id="approach-stack"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="approach-card__footer card-footer bg-light d-flex justify-content-between align-items-center px-4 py-3 small text-secondary">
+                <span id="approach-footer-label" class="fw-medium"></span>
+                <span class="approach-card__index font-monospace" id="approach-footer-hint"></span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA Contact -->
+<section id="contact" class="py-5">
+    <div class="container py-lg-5 text-center">
+        <h2 class="h3 fw-medium mb-2">Mencari web developer berikutnya?</h2>
+        <p class="text-secondary mb-4 mx-auto col-lg-6">
+            Aku senang mendengar apa yang sedang kamu bangun dan bagaimana aku bisa berkontribusi.
+        </p>
+        <div class="d-flex justify-content-center flex-wrap gap-3">
+            <a asp-page="/Contact" class="btn btn-dark btn-lg rounded-pill px-5">
+                Let's get in touch <span aria-hidden="true">→</span>
+            </a>
+            <a asp-page="/Capabilities" class="btn btn-outline-dark btn-lg rounded-pill px-4">
+                Lihat Estimasi Harga
+            </a>
+        </div>
+    </div>
+</section>

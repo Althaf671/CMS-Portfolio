@@ -1,0 +1,93 @@
+//==================//
+// ABOUT SETTINGS  //
+//==================//
+
+@media (max-width: 767.98px) {
+  .item-detail {
+    min-width: 0;
+    width: 100%;
+    gap: var(--spacing-3) !important;
+  }
+
+  .item-detail > .card {
+    min-width: 0;
+    width: 100%;
+    border-radius: var(--radius-inner) !important;
+    box-shadow: var(--shadow-low) !important;
+  }
+
+  // Header
+  .item-detail > .card > .card-header {
+    padding: var(--spacing-4) !important;
+
+    > .d-flex {
+      gap: var(--spacing-3) !important;
+    }
+
+    .item-detail__section-icon {
+      width: 40px;
+      height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      background-color: var(--bs-secondary-bg);
+      border-radius: 100%;
+    }
+
+    h1 {
+      font-size: var(--font-size-md);
+      line-height: var(--line-height-tight);
+    }
+
+    p {
+      font-size: var(--font-size-xs);
+      line-height: var(--line-height-base);
+    }
+  }
+
+  // Application information
+  .item-detail > .card > .list-group {
+    min-width: 0;
+
+    .list-group-item {
+      display: flex;
+      flex-direction: column;
+      align-items: stretch !important;
+      gap: var(--spacing-2) !important;
+
+      min-width: 0;
+      padding: var(--spacing-3) var(--spacing-4) !important;
+
+      // Labels
+      > span:first-child,
+      > div:first-child {
+        min-width: 0;
+        font-size: var(--font-size-xs);
+        font-weight: var(--font-weight-medium);
+        color: var(--color-text-secondary);
+      }
+
+      // Values
+      > span:nth-child(2),
+      > code {
+        min-width: 0;
+        max-width: 100%;
+
+        font-size: var(--font-size-sm);
+        font-weight: var(--font-weight-semibold);
+        line-height: var(--line-height-base);
+        text-align: left !important;
+        overflow-wrap: anywhere;
+      }
+
+      // Usage guide
+      > a.btn {
+        align-self: flex-start;
+        min-height: 36px;
+        padding: var(--spacing-2) var(--spacing-3);
+        font-size: var(--font-size-xs);
+      }
+    }
+  }
+}

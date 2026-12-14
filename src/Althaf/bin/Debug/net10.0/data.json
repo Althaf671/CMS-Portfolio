@@ -1,0 +1,371 @@
+{
+    "about": {
+        "name": "Althaf Mulya",
+        "role": ["Web Developer"],
+        "short-description": "Ada untuk membangun sesuatu yang bermanfaat. Dengan .NET apa saja bisa dibuat.",
+        "description": "Halo aku Althaf, junior software engineer dari Padang, Indonesia, yang berfokus pada web development menggunakan C# dan .NET. Aku tertarik pada software architecture dan membangun sistem yang andal serta mudah dikembangkan.",
+        "domicile": "Padang, IDN",
+        "yoe": "2 YEARS",
+        "image": "",
+        "contact": [
+            { "email": "althafmain@gmail.com" },
+            { "linkedIn": "https://www.linkedin.com/in/muhammad-althaf-mulya-9a2682319?utm_source=share_via&utm_content=profile&utm_medium=member_android" }, 
+            { "github": "https://github.com/Althaf671" }
+        ]
+    },
+    "skills": [
+        {
+            "name": "Frontend Application",
+            "description": "Menggunakan Razor Pages, Bootstrap 5, jQuery, dan SCSS untuk membangun antarmuka web yang responsif, intuitif, dan delightful.",
+            "icon": "frontend"
+        },
+        {
+            "name": "Backend Application",
+            "description": "Menggunakan ASP.NET Core untuk membangun aplikasi backend dengan pendekatan arsitektur yang disesuaikan dengan kompleksitas dan kebutuhan bisnis.",
+            "icon": "backend"
+        },
+        {
+            "name": "Database Design",
+            "description": "Menggunakan POCO (Plain Old CLR Object) untuk memodelkan entity dalam domain yang dipetakan oleh ORM menjadi tabel pada database.",
+            "icon": "database"
+        }
+    ],
+    "techstacks": ["ASP.NET Core", "Entity Framework Core", "PostgreSQL", "Docker", "jQuery", "Bootstrap", "SCSS"],
+    "showcase": [
+        {
+            "name": "Saranin",
+            "description": "Kotak Saran Digital Anonim untuk Organisasi",
+            "project-url": "https://github.com/Althaf671/Saranin-Showcase",
+            "project-status": "On Progress",
+            "images": "saranin",
+            "type": "SaaS",
+            "techstacks": [
+                {
+                    "name": "",
+                    "description": "",
+                    "icon": ""
+                }
+            ],
+            "architecture-or-pattern-or-principle": ["Domain-Driven Design", "Outbox Pattern", "Modular Monolith", "Result Pattern"]
+        },
+        {
+            "name": "Shinee Personal Tools",
+            "description": "Kumpulan alat online gratis untuk mengolah gambar, PDF, dan berbagai kebutuhan file langsung dari browser.",
+            "project-url": "http://shinee-tools.runasp.net/",
+            "project-status": "Completed",
+            "images": "shinee-tools",
+            "type": "Utility Tools",
+            "techstacks": [
+                {
+                    "name": "",
+                    "description": "",
+                    "icon": ""
+                }
+            ],
+            "architecture-or-pattern-or-principle": ["MVC"]
+        },
+        {
+            "name": "Noir Core",
+            "description": "Boilerplate aplikasi full-stack yang dirancang dengan Domain-Driven Design, arsitektur modular, dan pola desain perangkat lunak yang dapat digunakan kembali.",
+            "project-url": "https://github.com/Althaf671/Noir-Core",
+            "project-status": "Completed",
+            "images": "noir",
+            "type": "Boilerplate",
+            "techstacks": [
+                {
+                    "name": "",
+                    "description": "",
+                    "icon": ""
+                }
+            ],
+            "architecture-or-pattern-or-principle": ["Domain-Driven Design", "Modular Monolith", "Result Pattern", "Command-Query Separation"]
+        },
+        {
+            "name": "Leyley Handcraft",
+            "description": "Toko online kecil yang menjual kerajinan tangan, menyediakan produk siap kirim dan kreasi yang dibuat sesuai pesanan.",
+            "project-url": "https://illustrious-tartufo-ac8081.netlify.app/",
+            "project-status": "On Progress",
+            "images": "leyley",
+            "type": "E-Commerce",
+            "techstacks": [
+                {
+                    "name": "",
+                    "description": "",
+                    "icon": ""
+                }
+            ],
+            "architecture-or-pattern-or-principle": ["Domain-Driven Design", "Modular Monolith", "Result Pattern", "Outbox Pattern"]
+        }
+    ],
+    "design-approach": [
+        {
+            "header": {
+                "title": "kode yang bicara bahasa bisnis.",
+                "lead": "Untuk sistem dengan kompleksitas bisnis yang tinggi, aku memulai perancangan dari pemahaman terhadap aturan bisnis, lalu menerjemahkannya ke model domain yang jelas."
+            },
+            "description": "Ketika kompleksitas bisnis menuntutnya, Domain-Driven Design membantuku membangun perangkat lunak yang berpusat pada aturan bisnis, menjaga invariant, dan menetapkan batas tanggung jawab yang jelas. Aku menerapkan pendekatan ini untuk mengelola kompleksitas domain, bukan sekadar menambahkan lapisan arsitektur.",
+            "highlight": "Domain-Driven Design",
+            "details": [
+                "Domain modeling & business invariants",
+                "Aggregate roots & transactional consistency",
+                "Domain events & bounded contexts"
+            ],
+            "images": [
+                { "name": "ddd-2", "alt": "ddd example" },
+                { "name": "ddd", "alt": "ddd example" },
+                { "name": "error-domain", "alt": "ddd example" }
+            ],
+            "footer": {
+                "label": "Domain-Driven Design",
+                "hint": "Klik kode untuk berganti"
+            }
+        },
+        {
+            "header": {
+                "title": "aplikasi yang andal.",
+                "lead": "aku merancang backend dengan mempertimbangkan konsistensi data, penanganan kegagalan, dan pemrosesan operasi yang terkontrol."
+            },
+            "description": "Keandalan aplikasi tidak cukup hanya dengan memastikan kode berjalan sesuai harapan. aku menerapkan pola desain Outbox dan Result yang membantu menjaga konsistensi transaksi, memastikan event tercatat bersama perubahan data, serta menangani kegagalan secara eksplisit agar alur operasi lebih terprediksi.",
+            "highlight": "Outbox dan Result",
+            "details": [
+                "Transactional Outbox Pattern",
+                "Result Pattern",
+                "Retry strategies & idempotent processing"
+            ],
+            "images": [
+                { "name": "outbox", "alt": "outbox example" },
+                { "name": "result", "alt": "result example" }
+            ],
+            "footer": { "label": "Outbox Pattern & Result Pattern", "hint": "Klik kode untuk berganti" }
+        },
+        {
+            "header": {
+                "title": "dirancang dengan dokumentasi.",
+                "lead": "aku mendokumentasikan kebutuhan, rancangan, dan keputusan arsitektur, serta menerapkan pola yang mendukung konsistensi data dan penanganan kegagalan."
+            },
+            "description": "Pengembangan perangkat lunak yang terstruktur membutuhkan Dokumentasi yang jelas. aku menggunakan Software Requirements Specification (SRS) untuk mendefinisikan kebutuhan sistem, Software Design Document (SDD) untuk menjelaskan rancangan teknis, dan Architecture Decision Records (ADR) untuk mencatat alasan di balik keputusan arsitektur. ",
+            "highlight": "Dokumentasi yang jelas",
+            "details": [
+                "SRS · Software Requirements Specification",
+                "SDD · Software Design Document",
+                "ADR · Architecture Decision Records"
+            ],
+            "images": [
+                { "name": "adr", "alt": "adr example" },
+                { "name": "srs", "alt": "srs example" },
+                { "name": "sdd", "alt": "sdd example" }
+            ],
+            "footer": { "label": "SRS · SDD · ADR", "hint": "Klik kode untuk berganti" }
+        },
+        {
+            "header": {
+                "title": "arsitektur sesuai kebutuhan.",
+                "lead": "Tidak semua proyek membutuhkan arsitektur yang kompleks. Aku memilih pendekatan berdasarkan kebutuhan bisnis, menjaga struktur tetap jelas tanpa menambah abstraksi yang belum diperlukan."
+            },
+            "description": "Arsitektur yang baik bukan tentang menerapkan sebanyak mungkin pola desain, melainkan memilih solusi yang sepadan dengan kompleksitas masalah. Untuk aplikasi bisnis yang relatif sederhana, aku mengutamakan struktur aplikasi yang jelas dan sesuai kadar (Pragmatic Architecture) serta Result Pattern untuk menangani keberhasilan dan kegagalan operasi secara eksplisit. Dengan pendekatan pragmatis ini, kode tetap terstruktur, mudah dipahami, dan dapat dikembangkan tanpa beban arsitektur yang berlebihan.",
+            "highlight": "Pragmatic Architecture",
+            "details": [
+                "ASP.NET Core Razor Pages",
+                "Result Pattern & explicit error handling",
+                "Simplicity over unnecessary abstractions"
+            ],
+            "images": [
+                { "name": "page-model", "alt": "model example" },
+                { "name": "page-view", "alt": "view example" }
+            ],
+            "footer": {
+                "label": "Pragmatic Architecture · Result Pattern",
+                "hint": "Klik kode untuk berganti"
+            }
+        }
+    ],
+    "contact-page": {
+        "title": ["Say", "Hi"],
+        "intro": "Ceritakan sedikit tentang apa yang sedang kamu bangun. Aku akan membalas dengan beberapa pertanyaan dan perkiraan kasar biayanya.",
+        "email-label": "Email",
+        "location-label": "Based In",
+        "location": "Padang, Indonesia. Open for remote.",
+        "need": {
+            "legend": "Apa yang kamu butuhkan?",
+            "options": ["CMS", "Landing Page", "SiMS", "HRIS", "Backend API Only", "E-Commerce", "Lainnya"]
+        },
+        "budget": {
+            "legend": "Perkiraan budget",
+            "options": ["Di bawah Rp 2 juta", "Rp 2–5 juta", "Rp 7–15 juta", "Di atas Rp 20 juta", "Belum yakin"]
+        },
+        "fields": {
+            "name": "Nama kamu",
+            "email": "Alamat email",
+            "message": "Apa yang kamu buat?"
+        },
+        "submit": "Kirim Pesan →",
+        "success": "Terima kasih! Aplikasi email kamu akan terbuka untuk mengirim pesan ini.",
+        "errors": {
+            "need": "Pilih salah satu kebutuhan.",
+            "budget": "Pilih perkiraan budget.",
+            "name-required": "Nama wajib diisi.",
+            "name-short": "Nama minimal 2 karakter.",
+            "email-required": "Email wajib diisi.",
+            "email-invalid": "Format email tidak valid, contoh: nama@email.com.",
+            "message-required": "Ceritakan sedikit tentang proyekmu.",
+            "message-short": "Deskripsi minimal 10 karakter."
+        }
+    },
+    "capabilities-page": {
+        "title": "yang bisa kubangun untukmu.",
+        "lead": "Daftar tipe aplikasi yang kukerjakan, pilihan teknologinya, serta perkiraan biaya dan durasinya. Halaman ini hanya berisi informasi.",
+        "caption": "Daftar tipe aplikasi beserta tech stack, estimasi biaya, estimasi durasi, dan hasil yang didapat",
+        "note": "Semua angka adalah perkiraan kasar dan bergantung pada cakupan fitur. Rincian pasti disepakati setelah kebutuhan dibahas.",
+        "columns": {
+            "type": "Tipe Aplikasi",
+            "stack": "Tech Stack",
+            "cost": "Estimasi Biaya",
+            "duration": "Estimasi Durasi",
+            "deliverable": "Yang Kamu Dapat"
+        },
+        "items": [
+            {
+                "type": "Landing Page ",
+                "summary": " Satu atau lebih halaman untuk memperkenalkan produk, jasa, atau acara.",
+                "options": [
+                    {
+                        "label": "Statis murni",
+                        "stack": ["HTML", "CSS", "JavaScript"],
+                        "cost": "Rp 750 rb – 2 juta",
+                        "duration": "3–7 hari",
+                        "deliverable": "Satu atau lebih halaman responsif, formulir kontak, dan SEO dasar."
+                    },
+                    {
+                        "label": "Astro",
+                        "stack": ["Astro.js", "CSS"],
+                        "cost": "Rp 1,5 – 3 juta",
+                        "duration": "3–7 hari",
+                        "deliverable": "Beberapa halaman dengan komponen yang bisa dipakai ulang, performa tinggi, dan mudah ditambah halaman baru."
+                    }
+                ]
+            },
+            {
+                "type": "CMS",
+                "summary": "Situs dengan konten yang bisa diperbarui sendiri.",
+                "options": [
+                    {
+                        "label": "Dengan panel admin",
+                        "stack": ["ASP.NET Core Razor Pages", "Bootstrap 5", "jQuery", "CSS"],
+                        "cost": "Rp 5 – 8 juta",
+                        "duration": "3-4 minggu",
+                        "deliverable": "Panel admin, manajemen artikel dan halaman, login, serta 4 halaman publik."
+                    },
+                    {
+                        "label": "Konten berbasis file",
+                        "stack": ["Astro.js", "CSS"],
+                        "cost": "Rp 2,5 – 5 juta",
+                        "duration": "2-3 minggu",
+                        "deliverable": "Beberapa halaman statis dengan konten yang diperbarui lewat file Markdown."
+                    }
+                ]
+            },
+            {
+                "type": "SiMS",
+                "summary": "Sistem informasi untuk mengelola data dan layanan sekolah.",
+                "options": [
+                    {
+                        "label": "Aplikasi web penuh",
+                        "stack": ["ASP.NET Core Razor Pages", "Entity Framework Core", "PostgreSQL", "Bootstrap 5", "jQuery"],
+                        "cost": "Rp 15 – 30 juta",
+                        "duration": "12-18 minggu",
+                        "deliverable": "Dashboard admin, manajemen pengguna dan peran, modul data inti, laporan dasar, dan dokumen SRS serta SDD."
+                    }
+                ]
+            },
+            {
+                "type": "HRIS",
+                "summary": " Sistem informasi untuk mengelola karyawan dan kehadiran.",
+                "options": [
+                    {
+                        "label": "Aplikasi web penuh",
+                        "stack": ["ASP.NET Core Razor Pages", "Entity Framework Core", "PostgreSQL", "Bootstrap 5", "jQuery"],
+                        "cost": "Rp 15 – 30 juta",
+                        "duration": "12-18 minggu",
+                        "deliverable": "Dashboard admin, data karyawan, absensi dan cuti, laporan, dan hak akses berbasis peran."
+                    }
+                ]
+            },
+            {
+                "type": "Backend API Only",
+                "summary": "Server aplikasi tanpa antarmuka, siap dipakai oleh aplikasi lain.",
+                "options": [
+                    {
+                        "label": "REST API",
+                        "stack": ["ASP.NET Core Web API", "Entity Framework Core", "PostgreSQL", "Docker"],
+                        "cost": "Rp 7,5 – 30 juta",
+                        "duration": "4-18 minggu",
+                        "deliverable": "REST API terdokumentasi, autentikasi, migrasi database, dan Dockerfile siap deploy."
+                    }
+                ]
+            },
+            {
+                "type": "E-Commerce",
+                "summary": "Toko online dengan katalog, keranjang, dan pesanan.",
+                "options": [
+                    {
+                        "label": "Toko kustom",
+                        "stack": ["ASP.NET Core Razor Pages", "Entity Framework Core", "PostgreSQL", "Bootstrap 5", "jQuery"],
+                        "cost": "Rp 10 – 20 juta",
+                        "duration": "8-12 minggu",
+                        "deliverable": "Katalog produk, keranjang dan checkout, panel admin untuk pesanan, serta beberapa halaman statis."
+                    }
+                ]
+            },
+            {
+                "type": "Custom",
+                "summary": "Aku juga tersedia untuk membuat aplikasi lainnya sesuai permintaan mu.",
+                "options": [
+                    {
+                        "label": "Aplikasi kustom",
+                        "stack": ["ASP.NET Core Razor Pages", "Entity Framework Core", "PostgreSQL", "Bootstrap 5", "jQuery"],
+                        "cost": "Dimulai dari Rp 5 juta",
+                        "duration": "Dimulai dari 4 minggu",
+                        "deliverable": "Fitur-fitur yang sesuai dengan kesepakatan."
+                    }
+                ]
+            }
+        ],
+        "faq": {
+            "title": "Jawaban untuk Pertanyaan Populer",
+            "items": [
+                {
+                    "question": "Berapa biaya buat website di Padang?",
+                    "answer": "Tergantung jenis dan cakupan fitur. Landing page mulai sekitar Rp 750 ribu, sedangkan sistem informasi atau HRIS bisa mencapai puluhan juta rupiah. Rinciannya ada di tabel di atas, dan angka pasti disepakati setelah kebutuhanmu dibahas."
+                },
+                {
+                    "question": "Berapa lama pengerjaannya?",
+                    "answer": "Landing page sekitar 3–7 hari, CMS 2–4 minggu, sedangkan sistem informasi dan e-commerce 4–18 minggu. Durasi bisa bergeser sesuai jumlah fitur dan kecepatan umpan balik darimu."
+                },
+                {
+                    "question": "Apakah aku dapat source code dan domain?",
+                    "answer": "Ya. Source code diserahkan setelah pelunasan. Domain dan hosting sebaiknya didaftarkan atas namamu supaya kamu tetap menjadi pemilik penuh. Biayanya dibayar langsung ke penyedia dan tidak termasuk dalam estimasi di tabel."
+                },
+                {
+                    "question": "Bagaimana sistem pembayarannya?",
+                    "answer": "Umumnya dibagi dua atau tiga tahap: DP di awal, lalu pelunasan setelah proyek selesai dan kamu setujui. Skema pastinya disepakati sebelum pengerjaan dimulai."
+                },
+                {
+                    "question": "Apakah ada maintenance setelah selesai?",
+                    "answer": "Ada masa perbaikan bug setelah serah terima, dengan lama yang disepakati di awal. Untuk penambahan fitur atau perawatan rutin, tersedia sebagai layanan terpisah."
+                },
+                {
+                    "question": "Apakah diurus sampai deploy?",
+                    "answer": "Ya. Aku mengurus sampai aplikasimu online: konfigurasi hosting atau server, database, domain, dan HTTPS. Untuk backend, tersedia Dockerfile siap deploy."
+                },
+                {
+                    "question": "Apakah bisa kerja remote?",
+                    "answer": "Bisa. Aku berbasis di Padang dan terbuka untuk kerja remote ke seluruh Indonesia. Komunikasi lewat WhatsApp, email, atau video call."
+                },
+                {
+                    "question": "Bagaimana kalau ada revisi atau fitur tambahan?",
+                    "answer": "Revisi kecil di dalam cakupan yang disepakati sudah termasuk. Fitur di luar kesepakatan dihitung terpisah supaya biaya dan jadwal tetap jelas bagi kedua pihak."
+                }
+            ]
+        }
+    }
+}

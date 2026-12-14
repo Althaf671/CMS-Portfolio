@@ -1,0 +1,192 @@
+@*
+    Barcelle
+    Copyright (c) 2026
+    Modification, redistribution, and commercial use are prohibited.
+*@
+
+@using System.Security.Claims
+@using Althaf.Web.Extensions
+@using Althaf.Web.Infrastructures.Identity
+@using Althaf.Web.SharedKernel.Models.Views
+
+@{
+    var path = (Context.Request.Path.Value ?? "/").TrimEnd('/');
+
+    var baseUrl = "/admin/dashboard";
+
+    bool IsActive(string url) =>
+        path.Equals(url, StringComparison.OrdinalIgnoreCase)
+        || path.StartsWith(url + "/", StringComparison.OrdinalIgnoreCase);
+
+    var userName = User.Identity?.Name ?? "User";
+    var userEmail = User.FindFirst(ClaimTypes.Email)?.Value;
+    
+    var initial = userName.Length > 0
+        ? char.ToUpperInvariant(userName[0]).ToString()
+        : "U";
+
+    var navigations = new[]
+    {
+        new NavMenu
+        {
+            Title = "Main",
+            NavItems = new()
+            {
+                new NavItem
+                {
+                    Label = "Dashboard",
+                    Icon = "house",
+                    Url = $"{baseUrl}",
+                    RequiredPermission = AppPermissions.Dashboard.Read
+                }
+            }
+        },
+        new NavMenu
+        {
+            Title = "CMS",
+            NavItems = new()
+            {
+                new NavItem
+                {
+                    Label = "Jasa Developer",
+                    Icon = "briefcase",
+                    Url = $"{baseUrl}/offerings",
+                    RequiredPermission = AppPermissions.OfferingCategories.ReadOverview
+                },
+                new NavItem
+                {
+                    Label = "Blog Portfolio",
+                    Icon = "newspaper",
+                    Url = $"{baseUrl}/blog-portfolios",
+                    RequiredPermission = AppPermissions.Portfolios.ReadOverview
+                }
+            }
+        },
+        new NavMenu
+        {
+            Title = "Account",
+            NavItems = new()
+            {
+                new NavItem
+                {
+                    Label = "Utilitas File",
+                    Icon = "file-dashed",
+                    Url = $"{baseUrl}/file-tools",
+                    RequiredPermission = AppPermissions.Dashboard.Read
+                },
+                new NavItem
+                {
+                    Label = "Pengaturan",
+                    Icon = "gear",
+                    Url = $"{baseUrl}/settings",
+                    RequiredPermission = AppPermissions.Setting.ReadMyProfile
+                }
+            }
+        },
+    };
+}
+
+<aside class="sb-aside d-flex flex-column h-100">
+
+    @* brand *@
+    <div class="sb-brand d-flex align-items-center gap-2 flex-shrink-0">
+        <img src="https://res.cloudinary.com/hmh0m4ge/image/upload/v1796615411/THIS.png" alt="Barcelle"
+             class="sb-logo-full img-fluid rounded-pill"
+             style="max-width: 120px; max-height: 120px; margin-left: -0.75rem; object-fit: contain;" />
+
+        <img src="https://res.cloudinary.com/hmh0m4ge/image/upload/v1796615583/logo.png" alt="Barcelle"
+             class="sb-logo-icon" style="width: 35px; height: 35px; object-fit: contain;" />
+    </div>
+
+    @* menu *@
+    <nav class="sb-nav flex-grow-1 overflow-y-auto overflow-x-hidden" aria-label="Sidebar">
+        @foreach (var group in navigations)
+        {
+            var visibleItems = group.NavItems
+                .Where(item => item.RequiredPermission is null || User.HasPermissions(item.RequiredPermission))
+                .ToList();
+
+            if (visibleItems.Count == 0)
+            {
+                continue;
+            }
+
+            <div class="sb-group">
+                <div class="sb-label sb-group__title">
+                    @group.Title
+                </div>
+                <ul class="nav flex-column gap-1">
+                    @foreach (var item in visibleItems)
+                    {
+                        var isExternal = item.Url.StartsWith("http", StringComparison.OrdinalIgnoreCase);
+                        <li class="nav-item">
+                            <a href="@item.Url" data-sidebar-link data-sb-tooltip="@item.Label" class="sb-link"
+                               hx-boost="@(item.Url == "#" || isExternal ? "false" : null)"
+                               target="@(isExternal ? "_blank" : null)"
+                               rel="@(isExternal ? "noopener noreferrer" : null)"
+                               aria-current="@(!isExternal && item.Url != "#" && IsActive(item.Url) ? "page" : null)">
+                                <i class="ph-duotone ph-@item.Icon flex-shrink-0" style="width: 18px; height: 18px;"></i>
+                                <span class="sb-label text-nowrap">@item.Label</span>
+
+                                @if (item.Badge is not null)
+                                {
+                                    <span class="sb-label badge text-bg-light border ms-auto">@item.Badge</span>
+                                }
+                                @if (item.Beta)
+                                {
+                                    <span class="sb-label badge bg-primary-subtle text-primary-emphasis ms-auto"
+                                          style="font-size: .65rem;">BETA</span>
+                                }
+                            </a>
+                        </li>
+                    }
+                </ul>
+            </div>
+        }
+    </nav>
+
+    <div class="sb-footer">
+        <div class="sb-account-menu">
+            <form method="post" asp-page="/Identity/Logout" hx-boost="false">
+                <button type="submit" class="sb-logout-btn" data-sb-tooltip="Log out" aria-label="Log out">
+                    <i class="ph-duotone ph-sign-out flex-shrink-0" style="width: 18px; height: 18px;"></i>
+                    <span class="sb-label text-nowrap">Log out</span>
+                </button>
+            </form>
+        </div>
+    </div>
+</aside>
+
+<script>
+    (function () {
+        function initSidebarTooltips() {
+            if (!window.bootstrap || !bootstrap.Tooltip) return;
+
+            document.querySelectorAll('[data-sb-tooltip]').forEach(function (el) {
+                if (bootstrap.Tooltip.getInstance(el)) return;
+
+                new bootstrap.Tooltip(el, {
+                    title: el.getAttribute('data-sb-tooltip'),
+                    placement: 'right',
+                    trigger: 'hover',
+                    container: 'body'
+                });
+            });
+        }
+
+        function hideSidebarTooltips() {
+            document.querySelectorAll('.tooltip').forEach(function (t) { t.remove(); });
+        }
+
+        // listener dipasang sekali saja, walau partial ini dirender ulang oleh hx-boost
+        if (!window.__sbTooltipBound) {
+            window.__sbTooltipBound = true;
+            document.addEventListener('click', hideSidebarTooltips);
+            document.addEventListener('htmx:beforeRequest', hideSidebarTooltips);
+            document.addEventListener('htmx:afterSettle', initSidebarTooltips);
+            window.addEventListener('load', initSidebarTooltips);
+        }
+
+        initSidebarTooltips();
+    })();
+</script>

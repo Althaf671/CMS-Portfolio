@@ -1,0 +1,299 @@
+// ============================================================================
+// Light Mode Monochrome (shadcn/ui Light — Zinc)
+// Sidebar & Header: #ffffff | Main BG: #fafafa | Cards: #ffffff
+// Borders: #e4e4e7 | Primary: #18181b | Text: #09090b | Muted: #71717a
+// ============================================================================
+
+:root {
+  --bs-body-bg: #f5f5f4;
+  --bs-body-color: #1c1917;
+  --bs-secondary-color: #78716c;
+  --bs-tertiary-bg: #f0efed;
+  --bs-border-color: #e7e5e4;
+  --bs-card-bg: #ffffff;
+  --bs-card-border-color: #e7e5e4;
+  --bs-list-group-bg: #ffffff;
+  --bs-list-group-border-color: #e7e5e4;
+  --bs-list-group-action-hover-bg: #fafaf9;
+  --bs-primary: #292524;
+  --bs-primary-rgb: 41, 37, 36;
+}
+
+body {
+  background-color: #f5f5f4 !important;
+  color: #1c1917 !important;
+}
+
+// Shell, Sidebar & Header
+.dashboard-shell {
+  --ds-bg: #f5f5f4;
+  --ds-surface: #ffffff;
+  --ds-sidebar-bg: #fafaf9;
+  --ds-header-bg: #fafaf9;
+  --ds-border: #e7e5e4;
+  --ds-text: #1c1917;
+  --ds-muted: #78716c;
+  --ds-hover: #f0efed;
+  --ds-active: #e7e5e4;
+
+  &__sidebar {
+    background-color: #fafaf9 !important;
+    border-right: 1px solid #e7e5e4 !important;
+  }
+
+  &__main {
+    background-color: #f5f5f4 !important;
+  }
+
+  &__toggle-button {
+    background-color: #ffffff !important;
+    color: #52525b !important;
+    border: 1px solid #e4e4e7 !important;
+
+    &:hover {
+      background-color: #f4f4f5 !important;
+      color: #09090b !important;
+    }
+  }
+}
+
+.sb-aside {
+  background-color: #fafaf9 !important;
+  color: #57534e !important;
+}
+
+.sb-brand,
+.sb-footer,
+.sb-group + .sb-group {
+  border-color: #e7e5e4 !important;
+}
+
+a.sb-link {
+  color: #52525b !important;
+  background-color: transparent !important;
+
+  svg,
+  i {
+    color: #71717a !important;
+  }
+
+  &:hover {
+    background-color: #f4f4f5 !important;
+    color: #09090b !important;
+
+    svg,
+    i {
+      color: #09090b !important;
+    }
+  }
+
+  &[aria-current="page"] {
+    background-color: #f4f4f5 !important;
+    color: #09090b !important;
+    font-weight: 500 !important;
+
+    svg,
+    i {
+      color: #09090b !important;
+    }
+  }
+}
+
+.sb-footer,
+.sb-account-menu,
+.sb-account-menu form,
+.sb-logout-btn {
+  background: transparent !important;
+  background-color: transparent !important;
+}
+
+.sb-logout-btn {
+  color: #71717a !important;
+  border: 1px solid transparent !important;
+
+  svg,
+  i {
+    color: #71717a !important;
+  }
+
+  &:hover {
+    background-color: rgba(220, 38, 38, 0.08) !important;
+    color: #dc2626 !important;
+
+    svg,
+    i {
+      color: #dc2626 !important;
+    }
+  }
+}
+
+// Header & Breadcrumbs
+.dashboard-shell__header,
+header.app-header,
+.app-header {
+  background: #fafaf9 !important;
+  background-color: #fafaf9 !important;
+  border-bottom: 1px solid #e7e5e4 !important;
+  color: #1c1917 !important;
+}
+
+.hdr-btn {
+  color: #52525b !important;
+
+  &:hover {
+    background: #f4f4f5 !important;
+    color: #09090b !important;
+  }
+}
+
+.hdr-search {
+  background: #f4f4f5 !important;
+  color: #52525b !important;
+  border-color: #e4e4e7 !important;
+
+  kbd {
+    background: #ffffff !important;
+    color: #71717a !important;
+    border-color: #e4e4e7 !important;
+  }
+}
+
+.breadcrumb {
+  a,
+  .text-dark {
+    color: #71717a !important;
+
+    &:hover {
+      color: #09090b !important;
+    }
+  }
+
+  .breadcrumb-item.active,
+  .breadcrumb__last {
+    color: #09090b !important;
+  }
+
+  .breadcrumb__separator {
+    color: #a1a1aa !important;
+  }
+}
+
+// Buttons (Soft Charcoal Monochrome)
+.btn-primary {
+  background-color: #292524 !important;
+  border-color: #292524 !important;
+  color: #fafaf9 !important;
+  font-weight: 500;
+
+  &:hover,
+  &:focus-visible {
+    background-color: #44403c !important;
+    border-color: #44403c !important;
+    color: #ffffff !important;
+  }
+}
+
+// Tabs
+.page-tabs {
+  background-color: #eeecea !important;
+  border: 1px solid #e7e5e4 !important;
+
+  &__btn {
+    color: #78716c !important;
+
+    &.active {
+      background-color: #292524 !important;
+      color: #fafaf9 !important;
+    }
+
+    &:hover:not(.active) {
+      color: #1c1917 !important;
+    }
+  }
+}
+
+// Cards & Detail layout
+.card,
+.metric-card,
+.data-table-card,
+.data-grid-card,
+.dg-container,
+.dt-container,
+.item-detail__hero,
+.item-detail__card,
+.item-detail__panel {
+  background-color: #ffffff !important;
+  border-color: #e4e4e7 !important;
+  color: #09090b !important;
+}
+
+.item-detail__grid,
+.item-detail__body {
+  align-items: start !important;
+}
+
+.item-detail__description,
+.item-detail__card {
+  min-height: auto !important;
+}
+
+.list-group-item {
+  background-color: #ffffff !important;
+  border-color: #e7e5e4 !important;
+  color: #1c1917 !important;
+
+  &.list-group-item-action:hover {
+    background-color: #fafaf9 !important;
+  }
+}
+
+// Card header tabs (Clean Monochrome Underline — zero overlap, zero blue)
+.nav-tabs,
+.card-header-tabs {
+  --bs-nav-link-color: #78716c;
+  --bs-nav-link-hover-color: #1c1917;
+  --bs-nav-tabs-border-width: 0;
+  --bs-nav-tabs-link-active-color: #1c1917;
+  --bs-nav-tabs-link-active-bg: transparent;
+  margin-bottom: 0 !important;
+  border-bottom: 0 !important;
+  gap: 0.25rem;
+
+  .nav-link {
+    color: #78716c !important;
+    background: transparent !important;
+    font-weight: 500;
+    font-size: 0.875rem;
+    padding: 0.55rem 0.9rem;
+    border: 0 !important;
+    border-bottom: 2px solid transparent !important;
+    border-radius: 0 !important;
+    margin-bottom: -1px;
+
+    &:hover,
+    &:focus {
+      color: #1c1917 !important;
+      background: transparent !important;
+      border-bottom-color: #d6d3d1 !important;
+    }
+
+    &.active {
+      color: #1c1917 !important;
+      background: transparent !important;
+      border-bottom: 2px solid #1c1917 !important;
+    }
+  }
+}
+
+// Status badges in DataTable & DataGrid (Bootstrap 5 default badge radius)
+.status-badge {
+  border-radius: var(--bs-badge-border-radius, 0.375rem) !important;
+  font-weight: 500 !important;
+}
+
+// Custom Dropdown (Monochrome)
+.app-dropdown__item.is-selected {
+  background-color: #f4f4f5 !important;
+  color: #09090b !important;
+  font-weight: 500;
+}

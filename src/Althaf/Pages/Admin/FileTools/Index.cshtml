@@ -1,0 +1,44 @@
+@page "/admin/dashboard/file-tools"
+
+@using Althaf.Web.Pages.Admin.FileTools
+@model IndexModel
+
+@{
+    ViewData["Title"] = "Utilitas File";
+
+    var items = new List<(string Icon, string Title, string Desc, string Url)>
+    {
+        ("file-image", "Image to PDF", "Konversi gambar (JPG, PNG, WebP) menjadi dokumen PDF.", "https://shinee-tools.runasp.net/file-tools/image-to-pdf"),
+        ("file-arrow-down", "Compress PDF", "Perkecil ukuran file PDF tanpa mengurangi kualitas baca.", "https://shinee-tools.runasp.net/file-tools/compress-pdf"),
+        ("folder-plus", "Merge PDF", "Gabungkan beberapa dokumen PDF menjadi satu file.", "https://shinee-tools.runasp.net/file-tools/merge-pdf"),
+        ("scissors", "Split PDF", "Pisahkan halaman tertentu dari dokumen PDF.", "https://shinee-tools.runasp.net/file-tools/split-pdf"),
+        ("arrow-counter-clockwise", "Rotate PDF", "Putar orientasi halaman dokumen PDF.", "https://shinee-tools.runasp.net/file-tools/rotate-pdf"),
+        ("file-magnifying-glass", "PDF Metadata", "Lihat dan ubah metadata dokumen PDF.", "https://shinee-tools.runasp.net/file-tools/pdf-metadata"),
+        ("images", "Convert to WebP", "Konversi gambar ke format WebP yang ringan untuk web.", "https://shinee-tools.runasp.net/file-tools/convert-to-webp"),
+    };
+}
+
+<div class="settings-page item-detail d-flex flex-column gap-4">
+    <section class="settings-hub card shadow-sm border rounded-4 overflow-hidden">
+        <header class="settings-hub__head">
+            <h1 class="settings-hub__title">Utilitas File</h1>
+            <p class="settings-hub__desc">Kumpulan alat pengolah PDF dan gambar melalui Shinee Tools.</p>
+        </header>
+
+        <nav class="settings-hub__list" aria-label="Menu utilitas file">
+            @foreach (var item in items)
+            {
+                <a href="@item.Url" target="_blank" rel="noopener noreferrer" hx-boost="false" class="settings-hub__item">
+                    <span class="settings-hub__icon">
+                        <i class="ph-duotone ph-@item.Icon"></i>
+                    </span>
+                    <span class="settings-hub__text">
+                        <span class="settings-hub__label">@item.Title</span>
+                        <span class="settings-hub__sub">@item.Desc</span>
+                    </span>
+                    <i class="ph-duotone ph-arrow-square-out settings-hub__chevron"></i>
+                </a>
+            }
+        </nav>
+    </section>
+</div>

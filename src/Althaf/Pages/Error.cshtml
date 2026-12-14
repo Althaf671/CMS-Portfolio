@@ -1,0 +1,105 @@
+﻿@*
+    Barcelle
+    Copyright (c) 2026
+    Modification, redistribution, and commercial use are prohibited.
+*@
+
+@page "/Error/{statusCode:int?}"
+
+@model ErrorModel
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>@Model.StatusCode - @Model.Title</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <style>
+            body {
+                min-height: 100vh;
+                display: grid;
+                place-items: center;
+                background: #f6f7fb;
+            }
+
+            .code {
+                font-size: clamp(5rem, 18vw, 9rem);
+                font-weight: 800;
+                line-height: 1;
+                background: linear-gradient(135deg, #000000, #000000);
+                -webkit-background-clip: text;
+                color: transparent;
+            }
+
+            pre {
+                max-height: 50vh;
+                font-size: .8rem;
+                white-space: pre-wrap;
+            }
+    </style>
+</head>
+
+<body>
+    <main class="container text-center py-5">
+        <div class="code">@Model.StatusCode</div>
+        <h1 class="h3 fw-bold mt-3">@Model.Title</h1>
+        <p class="text-muted mx-auto" style="max-width: 460px">@Model.Message</p>
+
+        <div class="d-flex gap-2 justify-content-center mt-4">
+            <a href="/" class="btn btn-primary">Kembali ke beranda</a>
+            <button class="btn btn-outline-secondary" onclick="history.back()">Halaman sebelumnya</button>
+            @if (Model.ShowDetails)
+            {
+                <button class="btn btn-outline-danger" data-bs-toggle="modal" data-bs-target="#errorDetailModal">
+                    Lihat detail error
+                </button>
+            }
+        </div>
+
+        <p class="small text-muted mt-4">ID Permintaan: <code>@Model.RequestId</code></p>
+    </main>
+
+    @if (Model.ShowDetails)
+    {
+        <div class="modal fade" id="errorDetailModal" tabindex="-1" aria-hidden="true">
+            <div class="modal-dialog modal-xl modal-dialog-scrollable">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title">Detail Exception (Development)</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                    </div>
+                    <div class="modal-body">
+                        <dl class="row mb-3">
+                            <dt class="col-sm-2">Tipe</dt>
+                            <dd class="col-sm-10"><code>@Model.ExceptionType</code></dd>
+                            <dt class="col-sm-2">Pesan</dt>
+                            <dd class="col-sm-10">@Model.ExceptionMessage</dd>
+                            <dt class="col-sm-2">Path</dt>
+                            <dd class="col-sm-10"><code>@Model.RequestPath</code></dd>
+                        </dl>
+                        <pre id="stackTrace" class="bg-dark text-light p-3 rounded">@Model.StackTrace</pre>
+                    </div>
+                    <div class="modal-footer">
+                        <button class="btn btn-outline-secondary" id="copyStack">Salin stack trace</button>
+                        <button class="btn btn-primary" data-bs-dismiss="modal">Tutup</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+            document.getElementById('copyStack')?.addEventListener('click', e => {
+                navigator.clipboard.writeText(document.getElementById('stackTrace').innerText);
+                e.target.textContent = 'Tersalin!';
+            });
+    </script>
+</body>
+
+</html>
