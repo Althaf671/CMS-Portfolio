@@ -51,7 +51,7 @@ jobs:
     steps:
       # Ambil kode repo ke mesin
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       # Pasang .NET SDK sesuai global.json, jadi versi tidak ditulis dua kali.
       # Cache paket NuGet dikunci ke Directory.Packages.props: cache baru
@@ -89,7 +89,7 @@ jobs:
 
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Setup .NET
         uses: actions/setup-dotnet@v4
@@ -110,7 +110,7 @@ jobs:
 
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       # ShellCheck sudah terpasang di ubuntu-latest.
       # SC1090 dan SC1091: path `source` dinamis (common.sh)
